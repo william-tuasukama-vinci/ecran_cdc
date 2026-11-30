@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Espace Professeur | HE Vinci - My Internship</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  
+
   <script>
     tailwind.config = {
       theme: {
@@ -44,7 +44,12 @@
     }
   </script>
 
-  <link rel="stylesheet" href="style.css">
+  <style>
+    .glow-bg { filter: blur(70px); opacity: 0.55; }
+    .menu-item.active { background: rgba(59, 130, 246, 0.16); color: #ffffff; border-left: 3px solid #60a5fa; }
+    .drawer-closed { transform: translateX(100%); }
+    .drawer-open { transform: translateX(0); }
+  </style>
 </head>
 <body class="bg-[#0b1220] text-slate-800 font-sans min-h-screen flex items-center justify-center p-3 sm:p-6 antialiased selection:bg-blue-500 selection:text-white">
 
@@ -63,22 +68,22 @@
         Corps enseignant et superviseurs de stages, connectez-vous avec votre compte Microsoft 365 (@vinci.be).
       </p>
 
-      <button 
-        onclick="loginAsProfessor()" 
+      <button
+        onclick="loginAsProfessor()"
         class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-electric-600 to-electric-700 hover:from-electric-500 hover:to-electric-600 text-white font-semibold text-xs transition-all duration-300 shadow-neon hover:shadow-neon-strong active:scale-[0.98] flex items-center justify-center gap-2 mb-6"
       >
         <i data-lucide="log-in" class="w-4 h-4"></i>
         <span>Se connecter en tant que Professeur</span>
       </button>
 
-      <!-- Encart U.E & Planning 2026-2027 -->
+      <!-- Encart U.E & Planning 2024-2025 -->
       <div class="w-full bg-slate-50 rounded-2xl p-4 sm:p-5 text-left border border-slate-200 space-y-3 mb-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600">Unité d'Enseignement (U.E)</span>
             <h2 class="text-xs sm:text-sm font-extrabold text-slate-900">BINV2160-1 Analyse et modélisation - Cahier des charges</h2>
           </div>
-          <span class="self-start sm:self-auto px-2.5 py-0.5 bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-extrabold rounded-full">2026-2027</span>
+          <span class="self-start sm:self-auto px-2.5 py-0.5 bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-extrabold rounded-full">2024-2025</span>
         </div>
 
         <div class="overflow-x-auto">
@@ -126,7 +131,7 @@
     <!-- 1. SIDEBAR -->
     <aside class="sidebar w-72 sm:w-80 bg-navy-900 flex flex-col p-6 relative z-20 border-r border-slate-800/40 select-none flex-shrink-0">
       <div class="absolute -top-10 -left-10 w-48 h-48 bg-blue-600/20 rounded-full glow-bg pointer-events-none"></div>
-      
+
       <div class="logo flex items-center gap-3.5 mb-6 relative z-10 cursor-pointer" onclick="switchTab('dashboard')">
         <div class="logo-icon-wrapper w-11 h-11 bg-gradient-to-br from-electric-500 to-electric-700 rounded-2xl flex items-center justify-center shadow-neon">
           <i data-lucide="box" class="logo-icon w-6 h-6 text-white"></i>
@@ -141,7 +146,7 @@
 
       <div class="search-box relative mb-6 z-10">
         <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
-        <input type="text" id="prof-company-search" placeholder="Accès rapide entreprise..." class="w-full bg-slate-800/60 border border-slate-700/60 rounded-xl py-2.5 pl-10 pr-4 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-electric-500">
+        <input type="text" id="prof-company-search" placeholder="Entreprise ou responsable..." class="w-full bg-slate-800/60 border border-slate-700/60 rounded-xl py-2.5 pl-10 pr-4 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-electric-500">
       </div>
 
       <nav class="sidebar-menu flex flex-col gap-2.5 z-10">
@@ -152,8 +157,14 @@
 
         <button id="nav-entreprises" onclick="switchTab('entreprises')" class="menu-item glass-sidebar-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white text-left">
           <i data-lucide="building-2" class="w-4 h-4"></i>
-          <span class="flex-1">Entreprises & Stages</span>
+          <span class="flex-1">Entreprises & Responsables</span>
           <span id="companies-count-badge" class="badge bg-gradient-to-r from-electric-500 to-electric-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">10</span>
+        </button>
+
+        <button id="nav-users" onclick="switchTab('users')" class="menu-item glass-sidebar-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white text-left">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span class="flex-1">Utilisateurs HE Vinci</span>
+          <span id="prof-users-badge" class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full">25</span>
         </button>
 
         <button id="nav-notifications" onclick="switchTab('notifications')" class="menu-item glass-sidebar-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white text-left">
@@ -168,7 +179,7 @@
           <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
           <span>Supervision Académique</span>
         </div>
-        <span class="current-year-label text-indigo-400 font-mono font-bold">2026-2027</span>
+        <span class="current-year-label text-indigo-400 font-mono font-bold">2024-2025</span>
       </div>
     </aside>
 
@@ -180,9 +191,9 @@
         <div class="flex items-center gap-2.5">
           <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">Année académique :</span>
           <select id="prof-academic-year-select" onchange="changeProfAcademicYear(this.value)" class="bg-indigo-50 border border-indigo-200 text-indigo-700 font-extrabold text-xs rounded-xl px-3 py-2 focus:outline-none">
-            <option value="2026-2027" selected>2026-2027 (Courante)</option>
+            <option value="2024-2025" selected>2024-2025</option>
             <option value="2025-2026">2025-2026</option>
-            <option value="2024-2025">2024-2025</option>
+            <option value="2026-2027">2026-2027</option>
           </select>
         </div>
 
@@ -223,8 +234,7 @@
         <div id="view-dashboard" class="space-y-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Tableau de bord des stages (<span class="current-year-label">2026-2027</span>)</h1>
-              <p class="text-xs text-slate-500 mt-1">Données consolidées à partir du fichier Excel HE Vinci.</p>
+              <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Tableau de bord des stages (<span class="current-year-label">2024-2025</span>)</h1>
             </div>
           </div>
 
@@ -233,10 +243,10 @@
               <div>
                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Stages acceptés</span>
                 <div class="flex items-baseline gap-2 mt-2">
-                  <span id="kpi-students-found" class="text-3xl font-extrabold text-slate-900">4</span>
-                  <span id="kpi-students-ratio" class="text-xs font-semibold text-emerald-600">/ 6 étudiants (66,7%)</span>
+                  <span id="kpi-students-found" class="text-3xl font-extrabold text-slate-900">5</span>
+                  <span id="kpi-students-ratio" class="text-xs font-semibold text-emerald-600">/ 7 étudiants (71,4%)</span>
                 </div>
-                <p class="text-[11px] text-slate-500 mt-1">Année académique <span class="current-year-label font-bold">2026-2027</span></p>
+                <p class="text-[11px] text-slate-500 mt-1">Année académique <span class="current-year-label font-bold">2024-2025</span></p>
               </div>
               <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
                 <i data-lucide="user-check" class="w-6 h-6"></i>
@@ -250,24 +260,24 @@
                   <span id="kpi-companies-accepted" class="text-3xl font-extrabold text-blue-600">4</span>
                   <span class="text-xs font-semibold text-slate-500">sur 10 entreprises</span>
                 </div>
-                <p class="text-[11px] text-blue-600 font-semibold mt-1">Consulter l'annuaire (<span class="current-year-label">2026-2027</span>) →</p>
+                <p class="text-[11px] text-blue-600 font-semibold mt-1">Consulter l'annuaire (<span class="current-year-label">2024-2025</span>) →</p>
               </div>
               <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
                 <i data-lucide="building-2" class="w-6 h-6"></i>
               </div>
             </div>
 
-            <div onclick="switchTab('notifications')" class="cursor-pointer bg-white p-6 rounded-2xl border border-slate-200/80 shadow-card-glow flex items-center justify-between hover:border-blue-300 transition-colors">
+            <div onclick="switchTab('users')" class="cursor-pointer bg-white p-6 rounded-2xl border border-slate-200/80 shadow-card-glow flex items-center justify-between hover:border-blue-300 transition-colors">
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total démarches encodées</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Utilisateurs enregistrés</span>
                 <div class="flex items-baseline gap-2 mt-2">
-                  <span id="kpi-contacts-count" class="text-3xl font-extrabold text-indigo-600">18</span>
-                  <span class="text-xs font-semibold text-slate-500">lignes (<span class="current-year-label">2026-2027</span>)</span>
+                  <span id="kpi-users-total" class="text-3xl font-extrabold text-indigo-600">25</span>
+                  <span id="kpi-users-students" class="text-xs font-semibold text-slate-500">dont 22 étudiants</span>
                 </div>
-                <p class="text-[11px] text-slate-500 mt-1">Suivi Excel synchronisé</p>
+                <p class="text-[11px] text-indigo-600 font-semibold mt-1">Voir tous les utilisateurs →</p>
               </div>
               <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
-                <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                <i data-lucide="users" class="w-6 h-6"></i>
               </div>
             </div>
           </div>
@@ -276,7 +286,7 @@
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
                 <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600"></i> Statistiques par année académique (Données Excel)
+                  <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600"></i> Statistiques par année académique
                 </h2>
               </div>
             </div>
@@ -299,15 +309,15 @@
           </div>
         </div>
 
-        <!-- VUE 2 : LISTE DES ENTREPRISES & FILTRAGE ACCEPTÉ / NON -->
+        <!-- VUE 2 : LISTE DES ENTREPRISES & RESPONSABLES -->
         <div id="view-entreprises" class="hidden space-y-6">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
-                Entreprises (<span class="current-year-label">2026-2027</span>)
+                Entreprises & Responsables (<span class="current-year-label">2024-2025</span>)
                 <span id="prof-companies-count" class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-600 border border-blue-100">10 entreprises</span>
               </h1>
-              <p class="text-xs text-slate-500 mt-1">Filtrez les entreprises selon les stages acceptés sur l'année sélectionnée.</p>
+              <p class="text-xs text-slate-500 mt-1">Toutes les entreprises, leurs responsables, les stages acceptés et les contacts pris sur l'année sélectionnée.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -328,15 +338,51 @@
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                    <th class="py-4 px-6">Entreprise</th>
-                    <th class="py-4 px-4">Mot-clé</th>
-                    <th class="py-4 px-4">Ville</th>
-                    <th class="py-4 px-4">Tél / Email</th>
-                    <th class="py-4 px-4">Statut (<span class="current-year-label">2026-2027</span>)</th>
-                    <th class="py-4 px-6 text-right">Informations & Suivi</th>
+                    <th class="py-4 px-5">Entreprise</th>
+                    <th class="py-4 px-3">Mot-clé</th>
+                    <th class="py-4 px-3">Adresse & Ville</th>
+                    <th class="py-4 px-3">Tél / Email</th>
+                    <th class="py-4 px-4">Responsable(s) référencé(s)</th>
+                    <th class="py-4 px-3">Statut (<span class="current-year-label">2024-2025</span>)</th>
+                    <th class="py-4 px-5 text-right">Suivi</th>
                   </tr>
                 </thead>
                 <tbody id="prof-companies-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VUE 2B : TOUS LES UTILISATEURS -->
+        <div id="view-users" class="hidden space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
+                Annuaire des utilisateurs HE Vinci
+                <span id="prof-all-users-count" class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">25 utilisateurs</span>
+              </h1>
+              <p class="text-xs text-slate-500 mt-1">Liste des professeurs, membres administratifs et étudiants (2024-2025, 2025-2026 et 2026-2027).</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2" id="prof-user-role-filters">
+              <input type="text" id="prof-all-users-search" oninput="renderProfAllUsersTable()" placeholder="Rechercher nom, prénom, email, année..." class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-blue-500 w-60">
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card-glow overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                    <th class="py-4 px-5">Utilisateurs Nom</th>
+                    <th class="py-4 px-4">Prénom</th>
+                    <th class="py-4 px-4">Rôle</th>
+                    <th class="py-4 px-4">Année aca. stage</th>
+                    <th class="py-4 px-4">Email</th>
+                    <th class="py-4 px-5 text-right">Date de première connexion</th>
+                  </tr>
+                </thead>
+                <tbody id="prof-all-users-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
               </table>
             </div>
           </div>
@@ -346,13 +392,11 @@
         <div id="view-notifications" class="hidden space-y-6 max-w-5xl">
           <div class="border-b border-slate-200 pb-4">
             <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
-              <i data-lucide="moon" class="w-6 h-6 text-rose-600"></i> Stages encodés hors heures de bureau (<span class="current-year-label">2026-2027</span>)
+              <i data-lucide="moon" class="w-6 h-6 text-rose-600"></i> Notifications — Stages hors heures de bureau (<span class="current-year-label">2024-2025</span>)
             </h1>
-            <p class="text-xs text-slate-500 mt-1">Les dates de signature dans le fichier Excel sont au format JJ/MM/AA sans horodatage.</p>
+            <p class="text-xs text-slate-500 mt-1">Liste des stages effectués uniquement en dehors des heures de bureau pour l'année sélectionnée.</p>
           </div>
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 text-xs text-slate-500 italic">
-            Aucun horodatage hors heures de bureau relevé dans les données Excel pour <span class="current-year-label font-bold">2026-2027</span>.
-          </div>
+          <div id="offhours-list-container" class="space-y-3"></div>
         </div>
 
         <!-- VUE 4 : PROFIL & DONNÉES PERSONNELLES -->
@@ -360,7 +404,7 @@
           <div class="flex items-center justify-between border-b border-slate-200 pb-4">
             <div>
               <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Mes données personnelles</h1>
-              <p class="text-xs text-slate-500 mt-1">Profil enseignant issu du registre Excel HE Vinci.</p>
+              <p class="text-xs text-slate-500 mt-1">Profil enseignant issu du registre HE Vinci.</p>
             </div>
             <div class="flex items-center gap-2">
               <button onclick="saveProfProfileQuickEdit()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
@@ -428,7 +472,7 @@
     <aside id="company-detail-drawer" class="fixed top-0 right-0 h-full w-full max-w-2xl bg-white z-50 shadow-2xl flex flex-col drawer-closed transition-transform duration-300 ease-out border-l border-slate-100">
       <div class="p-6 bg-navy-900 text-white flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-electric-400">Fiche entreprise (<span class="current-year-label">2026-2027</span>)</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-electric-400">Fiche entreprise (<span class="current-year-label">2024-2025</span>)</span>
           <h3 id="drawer-comp-name" class="font-bold text-lg mt-0.5">Nom Entreprise</h3>
         </div>
         <button onclick="closeCompanyDetailDrawer()" class="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20">
@@ -443,202 +487,188 @@
   </div>
 
   <script>
-    let currentProfAcademicYear = '2026-2027';
+    let currentProfAcademicYear = '2024-2025';
 
-    // STATISTIQUES CALCULÉES DIRECTEMENT DEPUIS L'EXCEL
-    const academicYearsStats = [
-      { year: '2026-2027', isCurrent: true, studentsTotal: 6, contactsTotal: 18, studentsFound: 4, companiesHosting: 4, rate: '66,7%', barWidth: '67%' },
-      { year: '2025-2026', isCurrent: false, studentsTotal: 8, contactsTotal: 11, studentsFound: 6, companiesHosting: 3, rate: '75,0%', barWidth: '75%' },
-      { year: '2024-2025', isCurrent: false, studentsTotal: 8, contactsTotal: 10, studentsFound: 5, companiesHosting: 4, rate: '62,5%', barWidth: '63%' }
+    const allUsersList = [
+      { nom: 'Lehmann', prenom: 'Brigitte', role: 'Professeur', academicYear: '', email: 'Brigitte.Lehmann@vinci.be', firstLogin: '18/08/24' },
+      { nom: 'Ledent', prenom: 'Emile', role: 'Professeur', academicYear: '', email: 'Emile.Ledent@vinci.be', firstLogin: '18/08/24' },
+      { nom: 'Lancaster', prenom: 'Annouck', role: 'Administratif', academicYear: '', email: 'Annouck.Lancaster@vinci.be', firstLogin: '10/10/24' },
+      { nom: 'Skile', prenom: 'Elie', role: 'Etudiant', academicYear: '2024-2025', email: 'Elie.Skile@student.vinci.be', firstLogin: '25/09/24' },
+      { nom: 'Ilot', prenom: 'Basile', role: 'Etudiant', academicYear: '2024-2025', email: 'Basile.Ilot@student.vinci.be', firstLogin: '25/09/24' },
+      { nom: 'Frilot', prenom: 'Basile', role: 'Etudiant', academicYear: '2024-2025', email: 'Basile.Frilot@student.vinci.be', firstLogin: '25/09/24' },
+      { nom: 'Dito', prenom: 'Arnaud', role: 'Etudiant', academicYear: '2024-2025', email: 'Arnaud.Dito@student.vinci.be', firstLogin: '25/09/24' },
+      { nom: 'Dilo', prenom: 'Arnaud', role: 'Etudiant', academicYear: '2024-2025', email: 'Arnaud.Dilo@student.vinci.be', firstLogin: '25/09/24' },
+      { nom: 'Dilot', prenom: 'Cédric', role: 'Etudiant', academicYear: '2024-2025', email: 'Cedric.Dilot@student.vinci.be', firstLogin: '25/09/24' },
+      { nom: 'Linot', prenom: 'Auristelle', role: 'Etudiant', academicYear: '2024-2025', email: 'Auristelle.Linot@student.vinci.be', firstLogin: '25/09/24' },
+      { nom: 'Demoulin', prenom: 'Jeremy', role: 'Etudiant', academicYear: '2025-2026', email: 'Jeremy.Demoulin@student.vinci.be', firstLogin: '26/09/25' },
+      { nom: 'Moulin', prenom: 'Arthur', role: 'Etudiant', academicYear: '2025-2026', email: 'Arthur.Moulin@student.vinci.be', firstLogin: '26/09/25' },
+      { nom: 'Moulin', prenom: 'Hugo', role: 'Etudiant', academicYear: '2025-2026', email: 'Hugo.Moulin@student.vinci.be', firstLogin: '26/09/25' },
+      { nom: 'Mile', prenom: 'Aurèle', role: 'Etudiant', academicYear: '2025-2026', email: 'Aurèle.Mile@student.vinci.be', firstLogin: '26/09/25' },
+      { nom: 'Mile', prenom: 'Frank', role: 'Etudiant', academicYear: '2025-2026', email: 'Frank.Mile@student.vinci.be', firstLogin: '26/09/25' },
+      { nom: 'Dumoulin', prenom: 'Basile', role: 'Etudiant', academicYear: '2025-2026', email: 'Basile.Dumoulin@student.vinci.be', firstLogin: '26/09/25' },
+      { nom: 'Dumoulin', prenom: 'Axel', role: 'Etudiant', academicYear: '2025-2026', email: 'Axel.Dumoulin@student.vinci.be', firstLogin: '26/09/25' },
+      { nom: 'Delo', prenom: 'Caroline', role: 'Etudiant', academicYear: '2026-2027', email: 'Caroline.Delo@student.vinci.be', firstLogin: '25/09/26' },
+      { nom: 'Skile', prenom: 'Achille', role: 'Etudiant', academicYear: '2026-2027', email: 'Achille.Skile@student.vinci.be', firstLogin: '25/09/26' },
+      { nom: 'Bode', prenom: 'Gaëlle', role: 'Etudiant', academicYear: '2026-2027', email: 'Gaelle.Bode@student.vinci.be', firstLogin: '25/09/26' },
+      { nom: 'Line', prenom: 'Caroline', role: 'Etudiant', academicYear: '2026-2027', email: 'Caroline.Line@student.vinci.be', firstLogin: '25/09/26' },
+      { nom: 'Frilot', prenom: 'Gaëlle', role: 'Etudiant', academicYear: '2026-2027', email: 'Gaelle.Frilot@student.vinci.be', firstLogin: '25/09/26' },
+      { nom: 'Frilot', prenom: 'Basile', role: 'Etudiant', academicYear: '2026-2027', email: 'Basile.Frilot26@student.vinci.be', firstLogin: '25/09/26' },
+      { nom: 'Dumoulin', prenom: 'Basile', role: 'Etudiant', academicYear: '2026-2027', email: 'Basile.Dumoulin26@student.vinci.be', firstLogin: '25/09/26' },
+      { nom: 'Le', prenom: 'Théophile', role: 'Etudiant', academicYear: '2026-2027', email: 'Theophile.Le@student.vinci.be', firstLogin: '25/09/26' }
     ];
 
-    // LES 10 ENTREPRISES EXACTES DE L'EXCEL + HISTORIQUE EXACT DES CONTACTS & STAGES
+    let selectedProfUserRoleFilter = 'all';
+
+    const academicYearsStats = [
+      { year: '2024-2025', isCurrent: false, studentsTotal: 7, contactsTotal: 10, studentsFound: 5, companiesHosting: 4, rate: '71,4%', barWidth: '71%' },
+      { year: '2025-2026', isCurrent: false, studentsTotal: 8, contactsTotal: 10, studentsFound: 6, companiesHosting: 3, rate: '75,0%', barWidth: '75%' },
+      { year: '2026-2027', isCurrent: true, studentsTotal: 8, contactsTotal: 25, studentsFound: 7, companiesHosting: 5, rate: '87,5%', barWidth: '88%' }
+    ];
+
     const companiesWithHistory = [
       {
-        id: '1',
-        name: 'Assyst Europe',
-        keyword: '',
-        city: "1420 Braine l'Alleud",
-        address: 'Avenue du Japon, 1/B9',
-        phone: '02 609.25.00',
-        email: '',
+        id: '1', name: 'Assyst Europe', keyword: '', city: "1420 Braine-l'Alleud", address: 'Avenue du Japon, 1/B9', phone: '02.609.25.00', email: '',
+        supervisors: [{ nom: 'Assal', prenom: 'Farid', tel: '0474 39 69 09', email: 'f.assal@assyst-europe.com' }],
         acceptedStages: [
-          { year: '2026-2027', student: 'Basile Ile', subject: 'CRM : Microsoft Dynamics 365 For Sales', supervisor: 'Assal', dateConv: '12/10/26' },
-          { year: '2025-2026', student: 'Basile Demoulin', subject: 'CRM : Microsoft Dynamics 365 For Sales', supervisor: 'Assal', dateConv: '25/11/25' },
-          { year: '2024-2025', student: 'Cédric Dilot', subject: 'ERP : Microsoft Dynamics 365', supervisor: 'Assal', dateConv: '25/11/24' }
+          { year: '2024-2025', student: 'Cédric Dilot', subject: 'ERP : Microsoft Dynamics 366', supervisor: 'Assal', dateConv: '23/11/24', firstDay: '5/02/25', offHours: '' },
+          { year: '2025-2026', student: 'Jeremy Demoulin', subject: 'CRM : Microsoft Dynamics 365 For Sales', supervisor: 'Assal', dateConv: '23/11/25', firstDay: '4/02/26', offHours: '' },
+          { year: '2026-2027', student: 'Gaëlle Bode', subject: 'CRM : Microsoft Dynamics 365 For Sales', supervisor: 'Assal', dateConv: '12/10/26', firstDay: '3/02/27', offHours: 'oui' },
+          { year: '2026-2027', student: 'Gaëlle Frilot', subject: '-', supervisor: 'Assal', dateConv: '9/10/26', firstDay: '2/02/27', offHours: 'oui' }
         ],
         contactsTaken: [
-          { year: '2026-2027', student: 'Basile Ile', type: "Dans l'entreprise", subject: 'CRM : Microsoft Dynamics 365 For Sales', status: 'accepté' },
-          { year: '2025-2026', student: 'Basile Demoulin', type: 'A distance', subject: 'CRM : Microsoft Dynamics 365 For Sales', status: 'accepté' },
-          { year: '2024-2025', student: 'Cédric Dilot', type: "Dans l'entreprise", subject: 'ERP : Microsoft Dynamics 365', status: 'accepté' }
+          { year: '2024-2025', student: 'Cédric Dilot', type: "Dans l'entreprise", subject: 'ERP : Microsoft Dynamics 366', status: 'accepté', offHours: '' },
+          { year: '2025-2026', student: 'Jeremy Demoulin', type: 'À distance', subject: 'CRM : Microsoft Dynamics 365 For Sales', status: 'accepté', offHours: '' },
+          { year: '2026-2027', student: 'Gaëlle Bode', type: 'À distance', subject: 'CRM : Microsoft Dynamics 365 For Sales', status: 'accepté', offHours: 'oui' },
+          { year: '2026-2027', student: 'Gaëlle Frilot', type: 'À distance', subject: '-', status: 'accepté', offHours: 'oui' }
         ]
       },
       {
-        id: '2',
-        name: 'AXIS SRL',
-        keyword: '',
-        city: '1180 Uccle',
-        address: "Avenue de l'Hélianthe, 63",
-        phone: '02 752 17 60',
-        email: '',
+        id: '2', name: 'AXIS SRL', keyword: '', city: '1180 Uccle', address: "Avenue de l'Hélianthe, 63", phone: '02 752 17 60', email: '',
+        supervisors: [{ nom: 'Barn', prenom: 'Henri', tel: '02 752 17 60', email: 'h.barn@axis.be' }],
         acceptedStages: [
-          { year: '2025-2026', student: 'Arthur Moulin', subject: 'Un métier : chef de projet', supervisor: 'Barn', dateConv: '19/10/25' },
-          { year: '2025-2026', student: 'Hugo Moulin', subject: 'Un métier : chef de projet', supervisor: 'Barn', dateConv: '19/10/25' },
-          { year: '2025-2026', student: 'Aurèle Mile', subject: 'Un métier : chef de projet', supervisor: 'Barn', dateConv: '19/10/25' },
-          { year: '2025-2026', student: 'Frank Mile', subject: 'Un métier : chef de projet', supervisor: 'Barn', dateConv: '19/10/25' }
+          { year: '2025-2026', student: 'Arthur Moulin', subject: 'Un métier : chef de projet', supervisor: 'Barn', dateConv: '19/10/25', firstDay: '29/01/26', offHours: '' },
+          { year: '2025-2026', student: 'Hugo Moulin', subject: 'Un métier : chef de projet', supervisor: 'Barn', dateConv: '19/10/25', firstDay: '29/01/26', offHours: '' },
+          { year: '2025-2026', student: 'Aurèle Mile', subject: 'Un métier : chef de projet', supervisor: 'Barn', dateConv: '19/10/25', firstDay: '29/01/26', offHours: '' },
+          { year: '2025-2026', student: 'Frank Mile', subject: 'Un métier : chef de projet', supervisor: 'Barn', dateConv: '19/10/25', firstDay: '29/01/26', offHours: '' }
         ],
         contactsTaken: [
-          { year: '2025-2026', student: 'Arthur Moulin', type: "Dans l'entreprise", subject: 'Un métier : chef de projet', status: 'accepté' },
-          { year: '2025-2026', student: 'Hugo Moulin', type: "Dans l'entreprise", subject: 'Un métier : chef de projet', status: 'accepté' },
-          { year: '2025-2026', student: 'Aurèle Mile', type: 'A distance', subject: 'Un métier : chef de projet', status: 'accepté' },
-          { year: '2025-2026', student: 'Frank Mile', type: 'A distance', subject: 'Un métier : chef de projet', status: 'accepté' },
-          { year: '2025-2026', student: 'Basile Dumoulin', type: "Dans l'entreprise", subject: '-', status: "refusé (Entretien n'a pas eu lieu)" }
+          { year: '2025-2026', student: 'Arthur Moulin', type: "Dans l'entreprise", subject: 'Un métier : chef de projet', status: 'accepté', offHours: '' },
+          { year: '2025-2026', student: 'Hugo Moulin', type: "Dans l'entreprise", subject: 'Un métier : chef de projet', status: 'accepté', offHours: '' },
+          { year: '2025-2026', student: 'Aurèle Mile', type: 'À distance', subject: 'Un métier : chef de projet', status: 'accepté', offHours: '' },
+          { year: '2025-2026', student: 'Frank Mile', type: 'À distance', subject: 'Un métier : chef de projet', status: 'accepté', offHours: '' },
+          { year: '2025-2026', student: 'Basile Dumoulin', type: "Dans l'entreprise", subject: '-', status: "refusé (Entretien n'a pas eu lieu)", offHours: '' }
         ]
       },
       {
-        id: '3',
-        name: 'Infrabel',
-        keyword: '',
-        city: '1070 Bruxelles',
-        address: 'Rue Bara, 135',
-        phone: '02 525 22 11',
-        email: '',
+        id: '3', name: 'Infrabel', keyword: '', city: '1070 Bruxelles', address: 'Rue Bara, 135', phone: '02 525 22 11', email: '',
+        supervisors: [
+          { nom: 'Cordier', prenom: 'Jean-Claude', tel: '0456 678 567', email: 'jeanclaude.cordier@INFRABEL.BE' },
+          { nom: 'Bokiau', prenom: 'Louis', tel: '0456687765', email: 'louis.bokiau@infrabel.be' }
+        ],
         acceptedStages: [
-          { year: '2024-2025', student: 'Auristelle Linot', subject: 'Entretien des rails', supervisor: 'Hibo', dateConv: '22/11/24' }
+          { year: '2024-2025', student: 'Auristelle Linot', subject: 'Entretien des rails', supervisor: 'Niboo', dateConv: '22/11/24', firstDay: '6/02/25', offHours: '' }
         ],
         contactsTaken: [
-          { year: '2026-2027', student: 'Basile Friot', type: '-', subject: '-> initié -> non suivi', status: 'initié -> non suivi' },
-          { year: '2026-2027', student: 'Basile Dumoulin', type: 'A distance', subject: 'Sécurité & Bien-être des équipes', status: 'pris -> accepté' },
-          { year: '2024-2025', student: 'Auristelle Linot', type: 'A distance', subject: 'Entretien des rails', status: 'accepté' }
+          { year: '2024-2025', student: 'Auristelle Linot', type: 'À distance', subject: 'Entretien des rails', status: 'accepté', offHours: '' },
+          { year: '2026-2027', student: 'Basile Frilot', type: 'À distance', subject: '-', status: 'refusé (suivi de contact)', offHours: '' },
+          { year: '2026-2027', student: 'Basile Dumoulin', type: 'À distance', subject: '-', status: 'pris', offHours: '' }
         ]
       },
       {
-        id: '4',
-        name: 'La route du papier',
-        keyword: '',
-        city: '1150 Woluwe-Saint-Pierre',
-        address: 'Avenue des Mimosas, 83',
-        phone: '02 586 16 65',
-        email: 'hr@laroutedupapier.com',
+        id: '4', name: 'La route du papier', keyword: '', city: '1150 Woluwe-Saint-Pierre', address: 'Avenue des Mimosas, 83', phone: '02 586 16 65', email: 'hr@laroutedupapier.com',
+        supervisors: [{ nom: 'Ile', prenom: 'Emile', tel: '0489 32 16 54', email: 'emile.ile@laroutedupapier.com' }],
         acceptedStages: [
-          { year: '2024-2025', student: 'Elie Skile', subject: 'Conservation et restauration d’œuvres d’art', supervisor: 'Ile', dateConv: '25/11/24' }
+          { year: '2024-2025', student: 'Elie Skile', subject: 'Conservation et restauration d’œuvres d’art', supervisor: 'Ile', dateConv: '25/11/24', firstDay: '5/02/25', offHours: '' },
+          { year: '2026-2027', student: 'Basile Frilot', subject: '-', supervisor: 'Ile Emile', dateConv: '24/11/2026', firstDay: '22/02/2027', offHours: 'en dehors des heures de bureau' },
+          { year: '2026-2027', student: 'Basile Frilot', subject: 'Nouveauté : Base des données', supervisor: 'Cordier Jean-Claude', dateConv: '24/11/2026', firstDay: '15/02/2027', offHours: 'pendant les heures de bureau' }
         ],
         contactsTaken: [
-          { year: '2026-2027', student: 'Basile Friot', type: '-', subject: '-> non suivi', status: 'pris' },
-          { year: '2024-2025', student: 'Elie Skile', type: 'A distance', subject: 'Conservation et restauration d’œuvres d’art', status: 'accepté' }
+          { year: '2024-2025', student: 'Elie Skile', type: 'À distance', subject: 'Conservation et restauration d’œuvres d’art', status: 'accepté', offHours: '' },
+          { year: '2026-2027', student: 'Basile Frilot', type: 'À distance', subject: '-', status: 'accepté', offHours: 'en dehors des heures de bureau' },
+          { year: '2026-2027', student: 'Basile Frilot', type: 'À distance', subject: 'Nouveauté : Base des données', status: 'accepté', offHours: 'pendant les heures de bureau' }
         ]
       },
       {
-        id: '5',
-        name: 'LetsBuild',
-        keyword: '',
-        city: '1310 La Hulpe',
-        address: 'Chaussée de Bruxelles, 135A',
-        phone: '',
-        email: 'hr@letsbuild.be',
+        id: '5', name: 'LetsBuild', keyword: '', city: '1310 La Hulpe', address: 'Chaussée de Bruxelles, 135A', phone: '', email: 'hr@letsbuild.be',
+        supervisors: [{ nom: 'Dossche', prenom: 'Stéphanie', tel: '014.54.67.54', email: 'stephanie.dossche@letsbuild.com' }],
         acceptedStages: [
-          { year: '2026-2027', student: 'Carole Skile', subject: 'Un ERP : Odoo', supervisor: 'Dossche', dateConv: '9/10/26' }
+          { year: '2026-2027', student: 'Caroline Delo', subject: 'Un ERP : Odoo', supervisor: 'Dossche', dateConv: '9/10/26', firstDay: '2/02/27', offHours: 'oui' }
         ],
         contactsTaken: [
-          { year: '2026-2027', student: 'Carole Skile', type: 'A distance', subject: 'Un ERP : Odoo', status: 'accepté' },
-          { year: '2026-2027', student: 'Basile Ile', type: 'A distance', subject: '-', status: 'suspendu' },
-          { year: '2026-2027', student: 'Caroline Line', type: 'A distance', subject: '-', status: 'pris' },
-          { year: '2026-2027', student: 'Théophile Ile', type: '-', subject: '-', status: 'initié' },
-          { year: '2026-2027', student: 'Basile Dumoulin', type: 'A distance', subject: '-', status: 'pris' }
+          { year: '2026-2027', student: 'Caroline Delo', type: 'À distance', subject: 'Un ERP : Odoo', status: 'accepté', offHours: 'oui' },
+          { year: '2026-2027', student: 'Gaëlle Bode', type: 'À distance', subject: '-', status: 'suspendu', offHours: '' },
+          { year: '2026-2027', student: 'Caroline Line', type: 'À distance', subject: '-', status: 'pris', offHours: '' },
+          { year: '2026-2027', student: 'Théophile Le', type: '-', subject: '-', status: 'suspendu', offHours: '' },
+          { year: '2026-2027', student: 'Basile Dumoulin', type: 'À distance', subject: '-', status: 'pris', offHours: '' }
         ]
       },
       {
-        id: '6',
-        name: 'Niboo',
-        keyword: '',
-        city: '1170 Watermael-Boitsfort',
-        address: 'Boulevard du Souverain, 24',
-        phone: '0487 02 79 13',
-        email: '',
+        id: '6', name: 'Niboo', keyword: '', city: '1170 Watermael-Boitsfort', address: 'Boulevard du Souverain, 24', phone: '0487 02 79 13', email: '',
+        supervisors: [{ nom: 'Lefever', prenom: 'Sam', tel: '0487 02 79 13', email: 'sam@niboo.com' }],
         acceptedStages: [],
         contactsTaken: [
-          { year: '2026-2027', student: 'Achille Ile', type: 'A distance', subject: '-', status: "refusé (N'ont pas accepté d'avoir un entretien)" },
-          { year: '2026-2027', student: 'Basile Ile', type: "Dans l'entreprise", subject: '-', status: "refusé (ne prennent qu'un seul étudiant)" },
-          { year: '2026-2027', student: 'Caroline Line', type: 'A distance', subject: '-', status: "refusé (Pas d'affinité avec l'ERP Odoo)" },
-          { year: '2026-2027', student: 'Théophile Ile', type: '-', subject: '-', status: 'initié' },
-          { year: '2026-2027', student: 'Basile Friot', type: '-', subject: '-', status: 'initié -> pris -> refusé' },
-          { year: '2025-2026', student: 'Basile Dumoulin', type: "Dans l'entreprise", subject: '-', status: "refusé (Entretien n'a pas eu lieu)" },
-          { year: '2024-2025', student: 'Auristelle Linot', type: 'A distance', subject: '-', status: 'refusé (Choix autre étudiant)' }
+          { year: '2024-2025', student: 'Auristelle Linot', type: 'À distance', subject: '-', status: 'refusé (Choix autre étudiant)', offHours: '' },
+          { year: '2025-2026', student: 'Basile Dumoulin', type: "Dans l'entreprise", subject: '-', status: "refusé (Entretien n'a pas eu lieu)", offHours: '' },
+          { year: '2026-2027', student: 'Achille Skile', type: 'À distance', subject: '-', status: "refusé (N'ont pas accepté d'avoir un étudiant)", offHours: '' },
+          { year: '2026-2027', student: 'Gaëlle Bode', type: "Dans l'entreprise", subject: '-', status: 'refusé (ne prennent pas de stage cette année)', offHours: '' },
+          { year: '2026-2027', student: 'Caroline Line', type: "Dans l'entreprise", subject: '-', status: "refusé (Pas d'intérêt avec l'ERP Odoo)", offHours: '' },
+          { year: '2026-2027', student: 'Théophile Le', type: '-', subject: '-', status: 'suspendu', offHours: '' },
+          { year: '2026-2027', student: 'Basile Frilot', type: 'À distance', subject: '-', status: 'refusé (choix entre plusieurs étudiants)', offHours: '' }
         ]
       },
       {
-        id: '7',
-        name: 'Sopra Steria',
-        keyword: '',
-        city: '1050 Bruxelles',
-        address: 'Avenue Arnaud Fraiteur, 15/23',
-        phone: '02 566 66 66',
-        email: '',
+        id: '7', name: 'Sopra Steria', keyword: '', city: '1050 Bruxelles', address: 'Avenue Arnaud Fraiteur, 15/23', phone: '02 566 66 66', email: '',
+        supervisors: [{ nom: 'Alvarez Corchete', prenom: 'Roberto', tel: '02.566.60.14', email: 'roberto.alvarez@soprasteria.com' }],
         acceptedStages: [
-          { year: '2026-2027', student: 'Achille Ile', subject: 'sBMS project - a complex environment', supervisor: 'Alvarez Corchete', dateConv: '8/10/26' },
-          { year: '2025-2026', student: 'Axel Dumoulin', subject: 'sBMS project - Java Development', supervisor: 'Alvarez Corchete', dateConv: '17/10/25' },
-          { year: '2024-2025', student: 'Arnaud Dito', subject: "L'analyste au centre du développement", supervisor: 'Alvarez Corchete', dateConv: '17/11/24' },
-          { year: '2024-2025', student: 'Arnaud Dilo', subject: "L'analyste au centre du développement", supervisor: 'Alvarez Corchete', dateConv: '17/11/24' }
+          { year: '2024-2025', student: 'Arnaud Dito', subject: "L'analyste au centre du développement", supervisor: 'Alvarez Corchete', dateConv: '17/11/24', firstDay: '5/02/25', offHours: '' },
+          { year: '2024-2025', student: 'Arnaud Dilo', subject: "L'analyste au centre du développement", supervisor: 'Alvarez Corchete', dateConv: '17/11/24', firstDay: '5/02/25', offHours: '' },
+          { year: '2025-2026', student: 'Axel Dumoulin', subject: 'sBMS project - Java Development', supervisor: 'Alvarez Corchete', dateConv: '17/10/25', firstDay: '4/02/26', offHours: '' },
+          { year: '2026-2027', student: 'Achille Skile', subject: 'sDMS project - a complete environment', supervisor: 'Alvarez Corchete', dateConv: '2/10/26', firstDay: '2/02/27', offHours: 'oui' }
         ],
         contactsTaken: [
-          { year: '2026-2027', student: 'Achille Ile', type: "Dans l'entreprise", subject: 'sBMS project - a complex environment', status: 'accepté' },
-          { year: '2026-2027', student: 'Basile Ile', type: '-', subject: '-', status: 'suspendu' },
-          { year: '2026-2027', student: 'Caroline Line', type: '-', subject: '-', status: 'non suivi' },
-          { year: '2026-2027', student: 'Théophile Ile', type: '-', subject: '-', status: 'initié' },
-          { year: '2026-2027', student: 'Achille Skile', type: '-', subject: '-', status: 'initié' },
-          { year: '2026-2027', student: 'Basile Dumoulin', type: "Dans l'entreprise", subject: '-', status: 'pris' },
-          { year: '2025-2026', student: 'Axel Dumoulin', type: 'A distance', subject: 'sBMS project - Java Development', status: 'accepté' },
-          { year: '2025-2026', student: 'Basile Dumoulin', type: 'A distance', subject: '-', status: "refusé (Entretien n'a pas eu lieu)" },
-          { year: '2025-2026', student: 'Basile Friot', type: 'A distance', subject: '-', status: 'refusé (Choix autre étudiant)' },
-          { year: '2025-2026', student: 'Basile Ilot', type: 'A distance', subject: '-', status: 'refusé (Choix autre étudiant)' },
-          { year: '2024-2025', student: 'Arnaud Dito', type: "Dans l'entreprise", subject: "L'analyste au centre du développement", status: 'accepté' },
-          { year: '2024-2025', student: 'Arnaud Dilo', type: "Dans l'entreprise", subject: "L'analyste au centre du développement", status: 'accepté' },
-          { year: '2024-2025', student: 'Cédric Dilot', type: "Dans l'entreprise", subject: '-', status: 'refusé (Choix autre étudiant)' },
-          { year: '2024-2025', student: 'Basile Ilot', type: '-', subject: '-', status: 'non suivi' },
-          { year: '2024-2025', student: 'Auristelle Linot', type: '-', subject: '-', status: 'suspendu' }
+          { year: '2024-2025', student: 'Basile Ilot', type: 'À distance', subject: '-', status: 'non suivi', offHours: '' },
+          { year: '2024-2025', student: 'Arnaud Dito', type: "Dans l'entreprise", subject: "L'analyste au centre du développement", status: 'accepté', offHours: '' },
+          { year: '2024-2025', student: 'Arnaud Dilo', type: "Dans l'entreprise", subject: "L'analyste au centre du développement", status: 'accepté', offHours: '' },
+          { year: '2024-2025', student: 'Cédric Dilot', type: "Dans l'entreprise", subject: '-', status: 'refusé (Choix autre étudiant)', offHours: '' },
+          { year: '2024-2025', student: 'Auristelle Linot', type: 'À distance', subject: '-', status: 'suspendu', offHours: '' },
+          { year: '2025-2026', student: 'Basile Dumoulin', type: 'À distance', subject: '-', status: "refusé (Entretien n'a pas eu lieu)", offHours: '' },
+          { year: '2025-2026', student: 'Axel Dumoulin', type: 'À distance', subject: 'sBMS project - Java Development', status: 'accepté', offHours: '' },
+          { year: '2025-2026', student: 'Basile Frilot', type: 'À distance', subject: '-', status: 'refusé (Choix autre étudiant)', offHours: '' },
+          { year: '2026-2027', student: 'Basile Ilot', type: 'À distance', subject: '-', status: 'refusé (Choix autre étudiant)', offHours: '' },
+          { year: '2026-2027', student: 'Achille Skile', type: "Dans l'entreprise", subject: 'sDMS project - a complete environment', status: 'accepté', offHours: 'oui' },
+          { year: '2026-2027', student: 'Gaëlle Bode', type: 'À distance', subject: '-', status: 'suspendu', offHours: '' },
+          { year: '2026-2027', student: 'Caroline Line', type: 'À distance', subject: '-', status: 'non suivi', offHours: '' },
+          { year: '2026-2027', student: 'Théophile Le', type: '-', subject: '-', status: 'suspendu', offHours: '' },
+          { year: '2026-2027', student: 'Achille Skile', type: 'À distance', subject: '-', status: 'pris', offHours: '' },
+          { year: '2026-2027', student: 'Basile Dumoulin', type: "Dans l'entreprise", subject: '-', status: 'pris', offHours: '' }
         ]
       },
       {
-        id: '8',
-        name: 'The Bayard Partnership',
-        keyword: '',
-        city: '3001 Leuven',
-        address: 'Grauwmeer, 1/57 bte 55',
-        phone: '02 309 52 45',
-        email: '',
+        id: '8', name: 'The Bayard Partnership', keyword: '', city: '3001 Leuven', address: 'Grauwmeer, 1/57 bte 55', phone: '02 309 52 45', email: '',
+        supervisors: [],
         acceptedStages: [],
         contactsTaken: [
-          { year: '2024-2025', student: 'Basile Friot', type: 'A distance', subject: '-', status: 'refusé (ne prennent pas de stage)' }
+          { year: '2024-2025', student: 'Basile Frilot', type: '-', subject: '-', status: 'refusé (ne prennent pas de stage)', offHours: '' }
         ]
       },
       {
-        id: '9',
-        name: 'Infrabel',
-        keyword: 'I-ICT Ring station',
-        city: '1070 Bruxelles',
-        address: 'Rue des deux gares, 82',
-        phone: '02 212.88.88',
-        email: '',
+        id: '9', name: 'Infrabel ICT Ying Station', keyword: 'I-ICT Ring station', city: '1070 Bruxelles', address: 'Rue des deux gares, 82', phone: '02.212.88.88', email: '',
+        supervisors: [
+          { nom: 'Cordier', prenom: 'Jean-Claude', tel: '0456 678 567', email: 'jeanclaude.cordier@INFRABEL.BE' },
+          { nom: 'Bokiau', prenom: 'Louis', tel: '0456687765', email: 'louis.bokiau@infrabel.be' }
+        ],
         acceptedStages: [
-          { year: '2026-2027', student: 'Théophile Ile', subject: '-', supervisor: 'Cordier Jean-Claude', dateConv: '9/10/26' },
-          { year: '2026-2027', student: 'Basile Ilotie', subject: '-', supervisor: 'Cordier Jean-Claude', dateConv: '9/10/26' },
-          { year: '2026-2027', student: 'Basile Ilot', subject: '-', supervisor: 'Cordier Jean-Claude', dateConv: '9/10/26' }
+          { year: '2026-2027', student: 'Théophile Le', subject: '-', supervisor: 'Cordier Jean-Claude', dateConv: '9/10/26', firstDay: '2/02/27', offHours: 'oui' },
+          { year: '2026-2027', student: 'Basile Frilot', subject: '-', supervisor: 'Cordier Jean-Claude', dateConv: '9/10/26', firstDay: '2/02/27', offHours: 'oui' }
         ],
         contactsTaken: [
-          { year: '2026-2027', student: 'Théophile Ile', type: 'A distance', subject: '-', status: 'accepté' },
-          { year: '2026-2027', student: 'Basile Ilotie', type: 'A distance', subject: '-', status: 'accepté' },
-          { year: '2026-2027', student: 'Basile Ilot', type: 'A distance', subject: '-', status: 'accepté' },
-          { year: '2026-2027', student: 'Basile Friot', type: '-', subject: '-', status: 'initié' }
+          { year: '2026-2027', student: 'Théophile Le', type: 'À distance', subject: '-', status: 'accepté', offHours: 'oui' },
+          { year: '2026-2027', student: 'Basile Frilot', type: 'À distance', subject: '-', status: 'accepté', offHours: 'oui' }
         ]
       },
       {
-        id: '10',
-        name: 'Idealis Consulting',
-        keyword: '',
-        city: '1348 Louvain-la-Neuve',
-        address: 'Fond Jean Pâques, 4',
-        phone: '',
-        email: '',
+        id: '10', name: 'Idealis Consulting', keyword: '', city: '1348 Louvain-la-Neuve', address: 'Fond Jean Pâques, 4', phone: '', email: 'hr@idealisconsulting.com',
+        supervisors: [],
         acceptedStages: [],
         contactsTaken: []
       }
@@ -647,14 +677,108 @@
     let currentCompanyFilter = 'all';
 
     document.addEventListener('DOMContentLoaded', () => {
+      updateUserCountsUI();
+      renderOffHoursNotifications();
       lucide.createIcons();
     });
+
+    function isStrictlyOffHours(value) {
+      const normalized = (value || '').trim().toLowerCase();
+      return normalized === 'oui' || normalized === 'en dehors des heures de bureau';
+    }
+
+    function getOffHoursItemsForYear(year) {
+      const items = [];
+      companiesWithHistory.forEach(c => {
+        c.acceptedStages.forEach(st => {
+          if (st.year === year && isStrictlyOffHours(st.offHours)) {
+            items.push({
+              company: c.name,
+              student: st.student,
+              subject: st.subject,
+              supervisor: st.supervisor,
+              dateConv: st.dateConv,
+              firstDay: st.firstDay,
+              offHours: st.offHours
+            });
+          }
+        });
+      });
+      return items;
+    }
+
+    function renderOffHoursNotifications() {
+      const items = getOffHoursItemsForYear(currentProfAcademicYear);
+      const badge = document.getElementById('offhours-badge');
+      if (badge) badge.textContent = items.length;
+
+      const container = document.getElementById('offhours-list-container');
+      if (!container) return;
+
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 text-xs text-slate-500 italic">
+            Aucun stage hors heures de bureau enregistré pour l'année ${currentProfAcademicYear}.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(it => `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="space-y-1">
+            <div class="font-extrabold text-sm text-slate-900">${it.student} — <span class="text-blue-600">${it.company}</span></div>
+            <div class="text-slate-600">Sujet : ${it.subject || '-'} · Resp. : ${it.supervisor || '-'} · Conv. : ${it.dateConv || '-'} · Début : ${it.firstDay || '-'}</div>
+          </div>
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold self-start sm:self-center bg-rose-50 text-rose-700 border border-rose-200">
+            Hors heures de bureau (${it.offHours})
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function updateUserCountsUI() {
+      const total = allUsersList.length;
+      const profs = allUsersList.filter(u => u.role === 'Professeur').length;
+      const admins = allUsersList.filter(u => u.role === 'Administratif').length;
+      const students = allUsersList.filter(u => u.role === 'Etudiant').length;
+
+      document.getElementById('prof-users-badge').textContent = total;
+      document.getElementById('kpi-users-total').textContent = total;
+      document.getElementById('kpi-users-students').textContent = `dont ${students} étudiants`;
+      document.getElementById('prof-all-users-count').textContent = `${total} utilisateur${total > 1 ? 's' : ''}`;
+
+      const searchEl = document.getElementById('prof-all-users-search');
+      const filterContainer = document.getElementById('prof-user-role-filters');
+      filterContainer.innerHTML = '';
+      filterContainer.appendChild(searchEl);
+
+      const roles = [
+        { key: 'all', label: `Tous (${total})` },
+        { key: 'Professeur', label: `Professeurs (${profs})` },
+        { key: 'Administratif', label: `Administratif (${admins})` },
+        { key: 'Etudiant', label: `Étudiants (${students})` }
+      ];
+
+      roles.forEach(r => {
+        const btn = document.createElement('button');
+        btn.id = `pu-role-${r.key}`;
+        btn.onclick = () => filterProfUsersRole(r.key);
+        const active = selectedProfUserRoleFilter === r.key;
+        btn.className = active
+          ? 'pu-role-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white'
+          : 'pu-role-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600';
+        btn.textContent = r.label;
+        filterContainer.appendChild(btn);
+      });
+    }
 
     function changeProfAcademicYear(year) {
       currentProfAcademicYear = year;
       document.querySelectorAll('.current-year-label').forEach(el => el.textContent = year);
       renderDashboardStats();
       renderProfCompaniesTable(document.getElementById('prof-company-search').value);
+      renderOffHoursNotifications();
       showToast(`Affichage conditionné sur l'année ${year}`);
     }
 
@@ -666,8 +790,11 @@
         loginScreen.classList.add('hidden');
         mainApp.classList.remove('hidden');
         setTimeout(() => mainApp.classList.remove('opacity-0'), 50);
+        updateUserCountsUI();
         renderDashboardStats();
         renderProfCompaniesTable();
+        renderProfAllUsersTable();
+        renderOffHoursNotifications();
         setupSearch();
       }, 400);
     }
@@ -679,15 +806,15 @@
       setTimeout(() => {
         mainApp.classList.add('hidden');
         loginScreen.classList.remove('hidden', 'pointer-events-none');
-        setTimeout(() => loginScreen.classList.remove('opacity-0'), 50);
+        setTimeout(() => loginScreen.classList.remove('opacity-0'), 400);
       }, 400);
     }
 
     function switchTab(tab) {
-      ['view-dashboard', 'view-entreprises', 'view-notifications', 'view-profile'].forEach(v => {
+      ['view-dashboard', 'view-entreprises', 'view-users', 'view-notifications', 'view-profile'].forEach(v => {
         document.getElementById(v).classList.add('hidden');
       });
-      ['nav-dashboard', 'nav-entreprises', 'nav-notifications'].forEach(n => {
+      ['nav-dashboard', 'nav-entreprises', 'nav-users', 'nav-notifications'].forEach(n => {
         const el = document.getElementById(n);
         if (el) el.classList.remove('active');
       });
@@ -695,7 +822,54 @@
       document.getElementById(`view-${tab}`).classList.remove('hidden');
       const navEl = document.getElementById(`nav-${tab}`);
       if (navEl) navEl.classList.add('active');
+      if (tab === 'users') renderProfAllUsersTable();
+      if (tab === 'notifications') renderOffHoursNotifications();
       lucide.createIcons();
+    }
+
+    function filterProfUsersRole(role) {
+      selectedProfUserRoleFilter = role;
+      updateUserCountsUI();
+      renderProfAllUsersTable();
+    }
+
+    function renderProfAllUsersTable() {
+      const tbody = document.getElementById('prof-all-users-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      const q = (document.getElementById('prof-all-users-search')?.value || '').toLowerCase();
+
+      const filtered = allUsersList.filter(u => {
+        const matchRole = selectedProfUserRoleFilter === 'all' || u.role === selectedProfUserRoleFilter;
+        const matchQuery = !q
+          || u.nom.toLowerCase().includes(q)
+          || u.prenom.toLowerCase().includes(q)
+          || u.email.toLowerCase().includes(q)
+          || u.academicYear.toLowerCase().includes(q)
+          || u.role.toLowerCase().includes(q);
+        return matchRole && matchQuery;
+      });
+
+      document.getElementById('prof-all-users-count').textContent = `${filtered.length} utilisateur${filtered.length > 1 ? 's' : ''}`;
+
+      filtered.forEach(u => {
+        let roleBadge = '';
+        if (u.role === 'Professeur') roleBadge = '<span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-[11px]">Professeur</span>';
+        else if (u.role === 'Administratif') roleBadge = '<span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-bold text-[11px]">Administratif</span>';
+        else roleBadge = '<span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-bold text-[11px]">Etudiant</span>';
+
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-blue-50/40 transition-colors";
+        tr.innerHTML = `
+          <td class="py-3.5 px-5 font-bold text-slate-900">${u.nom}</td>
+          <td class="py-3.5 px-4 font-semibold text-slate-800">${u.prenom}</td>
+          <td class="py-3.5 px-4">${roleBadge}</td>
+          <td class="py-3.5 px-4 font-mono font-bold ${u.academicYear ? 'text-blue-600' : 'text-slate-300'}">${u.academicYear || '-'}</td>
+          <td class="py-3.5 px-4"><a href="mailto:${u.email}" class="text-blue-600 hover:underline font-medium">${u.email}</a></td>
+          <td class="py-3.5 px-5 text-right font-mono text-slate-600">${u.firstLogin}</td>
+        `;
+        tbody.appendChild(tr);
+      });
     }
 
     function renderDashboardStats() {
@@ -705,7 +879,6 @@
       document.getElementById('kpi-students-found').textContent = currentStat.studentsFound;
       document.getElementById('kpi-students-ratio').textContent = `/ ${currentStat.studentsTotal} étudiants (${currentStat.rate})`;
       document.getElementById('kpi-companies-accepted').textContent = acceptedCompaniesCount;
-      document.getElementById('kpi-contacts-count').textContent = currentStat.contactsTotal;
 
       const tbody = document.getElementById('stats-years-tbody');
       tbody.innerHTML = '';
@@ -737,7 +910,7 @@
 
     function filterProfCompanies(filterType) {
       currentCompanyFilter = filterType;
-      
+
       document.querySelectorAll('.prof-filter-btn').forEach(btn => {
         btn.classList.remove('bg-slate-900', 'text-white');
         btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
@@ -757,36 +930,59 @@
       const q = query.toLowerCase();
 
       const filtered = companiesWithHistory.filter(c => {
-        const acceptedInYear = c.acceptedStages.some(st => st.year === currentProfAcademicYear);
-        const matchFilter = currentCompanyFilter === 'all'
-          || (currentCompanyFilter === 'accepted' && acceptedInYear)
-          || (currentCompanyFilter === 'not_accepted' && !acceptedInYear);
-        const matchQuery = !q || c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q) || c.keyword.toLowerCase().includes(q);
-        return matchFilter && matchQuery;
+        const acceptedInYear = c.acceptedStages.filter(st => st.year === currentProfAcademicYear);
+        const matchStatus = currentCompanyFilter === 'all'
+          || (currentCompanyFilter === 'accepted' && acceptedInYear.length > 0)
+          || (currentCompanyFilter === 'not_accepted' && acceptedInYear.length === 0);
+
+        const supMatch = (c.supervisors || []).some(s =>
+          s.nom.toLowerCase().includes(q) || s.prenom.toLowerCase().includes(q) || s.email.toLowerCase().includes(q)
+        );
+        const matchQuery = !q || c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q) || c.keyword.toLowerCase().includes(q) || supMatch;
+        return matchStatus && matchQuery;
       });
 
+      document.getElementById('companies-count-badge').textContent = companiesWithHistory.length;
       document.getElementById('prof-companies-count').textContent = `${filtered.length} entreprise${filtered.length > 1 ? 's' : ''}`;
 
       filtered.forEach(c => {
-        const stagesInYear = c.acceptedStages.filter(st => st.year === currentProfAcademicYear);
-        const hasAccepted = stagesInYear.length > 0;
+        const acceptedInYear = c.acceptedStages.filter(st => st.year === currentProfAcademicYear);
+        const contactsInYear = c.contactsTaken.filter(ct => ct.year === currentProfAcademicYear);
+        const hasAccepted = acceptedInYear.length > 0;
+
+        const supervisorsHtml = (c.supervisors && c.supervisors.length > 0)
+          ? c.supervisors.map(s => `
+              <div class="bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-1.5 mb-1.5 last:mb-0">
+                <div class="font-bold text-slate-800">${s.nom} ${s.prenom}</div>
+                <div class="text-[11px] text-slate-600">${s.tel} · <a href="mailto:${s.email}" class="text-blue-600 underline">${s.email}</a></div>
+              </div>
+            `).join('')
+          : '<span class="text-slate-400 italic text-[11px]">-</span>';
 
         const tr = document.createElement('tr');
-        tr.className = "hover:bg-blue-50/40 transition-colors";
+        tr.className = "hover:bg-blue-50/40 transition-colors align-top";
         tr.innerHTML = `
-          <td class="py-4 px-6 font-bold text-slate-900">${c.name}</td>
-          <td class="py-4 px-4">${c.keyword ? `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold text-[11px]">${c.keyword}</span>` : '-'}</td>
-          <td class="py-4 px-4 text-slate-600 font-medium">${c.city}</td>
-          <td class="py-4 px-4 text-blue-600 font-medium">${c.phone || c.email || '-'}</td>
-          <td class="py-4 px-4">
+          <td class="py-3.5 px-5 font-bold text-slate-900">${c.name}</td>
+          <td class="py-3.5 px-3">${c.keyword ? `<span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-100">${c.keyword}</span>` : '<span class="text-slate-300">-</span>'}</td>
+          <td class="py-3.5 px-3">
+            <div class="text-slate-500">${c.address}</div>
+            <div class="font-semibold text-slate-700">${c.city}</div>
+          </td>
+          <td class="py-3.5 px-3">
+            ${c.phone ? `<div class="font-semibold text-slate-700">${c.phone}</div>` : ''}
+            ${c.email ? `<div class="text-blue-600 font-medium">${c.email}</div>` : ''}
+            ${!c.phone && !c.email ? '<span class="text-slate-300">-</span>' : ''}
+          </td>
+          <td class="py-3.5 px-4 min-w-[230px]">${supervisorsHtml}</td>
+          <td class="py-3.5 px-3">
             ${hasAccepted
-              ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Stage accepté (${stagesInYear.length})</span>`
-              : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-bold text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Aucun stage accepté</span>`
+              ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">${acceptedInYear.length} stage(s) (${currentProfAcademicYear})</span>`
+              : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-semibold text-[11px]">Aucun stage (${contactsInYear.length} contact(s))</span>`
             }
           </td>
-          <td class="py-4 px-6 text-right">
-            <button onclick="openCompanyDetailDrawer('${c.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white font-semibold text-[11px] border border-blue-200/60 transition-colors">
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i> Voir stages & contacts
+          <td class="py-3.5 px-5 text-right whitespace-nowrap">
+            <button onclick="openCompanyDetailDrawer('${c.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-blue-600 text-white font-semibold text-[11px] transition-colors">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i> Fiche complète
             </button>
           </td>
         `;
@@ -802,33 +998,66 @@
       document.getElementById('drawer-comp-name').textContent = comp.keyword ? `${comp.name} (${comp.keyword})` : comp.name;
       const body = document.getElementById('drawer-comp-body');
 
-      const stagesInYear = comp.acceptedStages.filter(st => st.year === currentProfAcademicYear);
-      const contactsInYear = comp.contactsTaken.filter(ct => ct.year === currentProfAcademicYear);
+      const acceptedFiltered = comp.acceptedStages.filter(st => st.year === currentProfAcademicYear);
+      const contactsFiltered = comp.contactsTaken.filter(ct => ct.year === currentProfAcademicYear);
 
-      let stagesHtml = '';
-      if (stagesInYear.length > 0) {
-        stagesHtml = stagesInYear.map(st => `
-          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-emerald-900">${st.student}</span>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">Convention : ${st.dateConv}</span>
+      const supervisorsHtml = (comp.supervisors && comp.supervisors.length > 0)
+        ? comp.supervisors.map(s => `
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="font-bold text-slate-900 text-xs">${s.nom} ${s.prenom}</p>
+                <p class="text-[11px] text-slate-500">Responsable en entreprise</p>
+              </div>
+              <div class="text-xs text-right">
+                <p class="font-semibold text-slate-700">${s.tel}</p>
+                <a href="mailto:${s.email}" class="text-blue-600 hover:underline font-medium">${s.email}</a>
+              </div>
             </div>
-            <p class="text-xs text-slate-800 font-semibold">Sujet : "${st.subject}"</p>
-            <p class="text-[11px] text-slate-600">Responsable stage : <span class="font-bold">${st.supervisor}</span></p>
-          </div>
-        `).join('');
-      } else {
-        stagesHtml = `<p class="text-xs text-slate-500 italic bg-slate-50 p-4 rounded-xl border border-slate-200">Aucun stage accepté sur l'année ${currentProfAcademicYear}.</p>`;
-      }
+          `).join('')
+        : '<p class="text-xs text-slate-400 italic">Aucun responsable encodé pour cette entreprise.</p>';
 
-      const contactsHtml = contactsInYear.length > 0 ? contactsInYear.map(ct => `
-        <tr class="border-b border-slate-100">
-          <td class="py-3 px-3 font-bold text-slate-800">${ct.student}</td>
-          <td class="py-3 px-3 text-slate-600">${ct.type}</td>
-          <td class="py-3 px-3 text-slate-500 italic">${ct.subject}</td>
-          <td class="py-3 px-3 font-semibold text-blue-700">${ct.status}</td>
-        </tr>
-      `).join('') : `<tr><td colspan="4" class="py-3 px-3 text-slate-400 italic text-center">Aucun contact pris sur ${currentProfAcademicYear}.</td></tr>`;
+      let acceptedHtml = acceptedFiltered.length === 0
+        ? `<p class="text-xs text-slate-400 italic bg-slate-50 p-4 rounded-xl border border-slate-200/70">Aucun stage accepté pour l'année ${currentProfAcademicYear}.</p>`
+        : acceptedFiltered.map(st => `
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-bold text-slate-900 text-sm">${st.student}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">Conv: ${st.dateConv} · 1er jour: ${st.firstDay || '-'}</span>
+              </div>
+              <p class="text-xs text-slate-700 font-medium">Sujet : "${st.subject}"</p>
+              <div class="text-[11px] text-slate-600 pt-1 border-t border-emerald-200/60 flex flex-wrap items-center justify-between gap-2">
+                <span>Responsable : <strong class="text-slate-800">${st.supervisor}</strong></span>
+                ${st.offHours ? `<span class="px-2 py-0.5 rounded-full bg-white text-emerald-800 border border-emerald-200 font-semibold">Horaires : ${st.offHours}</span>` : ''}
+              </div>
+            </div>
+          `).join('');
+
+      let contactsHtml = contactsFiltered.length === 0
+        ? `<p class="text-xs text-slate-400 italic">Aucun contact enregistré pour l'année ${currentProfAcademicYear}.</p>`
+        : `<div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[10px] font-bold">
+                  <th class="py-2.5 px-3">Année</th>
+                  <th class="py-2.5 px-3">Étudiant</th>
+                  <th class="py-2.5 px-3">Type</th>
+                  <th class="py-2.5 px-3">Sujet</th>
+                  <th class="py-2.5 px-3">État</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${contactsFiltered.map(ct => `
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono font-bold text-blue-600">${ct.year}</td>
+                    <td class="py-2.5 px-3 font-bold text-slate-800">${ct.student}</td>
+                    <td class="py-2.5 px-3 text-slate-600">${ct.type}</td>
+                    <td class="py-2.5 px-3 text-slate-700">${ct.subject}</td>
+                    <td class="py-2.5 px-3 font-semibold">${ct.status}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>`;
 
       body.innerHTML = `
         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 grid grid-cols-2 gap-3 text-xs">
@@ -837,35 +1066,30 @@
             <span class="font-semibold text-slate-800">${comp.address}, ${comp.city}</span>
           </div>
           <div>
-            <span class="text-[10px] font-bold text-slate-400 uppercase block">Coordonnées</span>
-            <span class="font-semibold text-blue-600">${comp.phone || '-'} ${comp.email ? '· ' + comp.email : ''}</span>
+            <span class="text-[10px] font-bold text-slate-400 uppercase block">Tél / Email entreprise</span>
+            <span class="font-semibold text-blue-600">${comp.phone || ''} ${comp.email ? `· ${comp.email}` : ''}</span>
           </div>
         </div>
 
-        <div class="space-y-3">
-          <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <i data-lucide="award" class="w-4 h-4 text-emerald-600"></i> Stages validés (${currentProfAcademicYear}) : ${stagesInYear.length}
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-2">
+            <i data-lucide="user-check" class="w-4 h-4 text-blue-600"></i> Responsable(s) référencé(s) (${comp.supervisors.length})
           </h4>
-          ${stagesHtml}
+          <div class="space-y-2">${supervisorsHtml}</div>
         </div>
 
         <div class="space-y-3">
-          <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <i data-lucide="phone-call" class="w-4 h-4 text-blue-600"></i> Contacts pris (${currentProfAcademicYear}) : ${contactsInYear.length}
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4"></i> Stages acceptés (${currentProfAcademicYear}) : ${acceptedFiltered.length}
           </h4>
-          <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold text-slate-500 uppercase">
-                  <th class="py-2.5 px-3">Étudiant</th>
-                  <th class="py-2.5 px-3">Type</th>
-                  <th class="py-2.5 px-3">Sujet</th>
-                  <th class="py-2.5 px-3">État</th>
-                </tr>
-              </thead>
-              <tbody>${contactsHtml}</tbody>
-            </table>
-          </div>
+          <div class="space-y-3">${acceptedHtml}</div>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-blue-700 flex items-center gap-2">
+            <i data-lucide="phone-call" class="w-4 h-4"></i> Contacts pris (${currentProfAcademicYear}) : ${contactsFiltered.length}
+          </h4>
+          ${contactsHtml}
         </div>
       `;
 
@@ -875,19 +1099,19 @@
       lucide.createIcons();
     }
 
+    function closeCompanyDetailDrawer() {
+      document.getElementById('company-detail-overlay').classList.add('opacity-0', 'pointer-events-none');
+      document.getElementById('company-detail-drawer').classList.remove('drawer-open');
+      document.getElementById('company-detail-drawer').classList.add('drawer-closed');
+    }
+
     function saveProfProfileQuickEdit() {
       const newName = document.getElementById('edit-prof-name').value.trim();
       if (newName) {
         document.getElementById('prof-profile-header-name').textContent = newName;
         document.getElementById('topbar-prof-name').textContent = newName;
-        showToast('Données personnelles enregistrées !');
+        showToast('Données personnelles mises à jour !');
       }
-    }
-
-    function closeCompanyDetailDrawer() {
-      document.getElementById('company-detail-overlay').classList.add('opacity-0', 'pointer-events-none');
-      document.getElementById('company-detail-drawer').classList.remove('drawer-open');
-      document.getElementById('company-detail-drawer').classList.add('drawer-closed');
     }
 
     function setupSearch() {

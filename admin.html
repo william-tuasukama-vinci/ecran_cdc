@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration | HE Vinci - My Internship</title>
-  
+  <title>Espace Administration | HE Vinci - My Internship</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  
+
   <script>
     tailwind.config = {
       theme: {
@@ -23,9 +23,7 @@
             navy: {
               950: '#070c18',
               900: '#0b1329',
-              850: '#0f1a38',
               800: '#15244c',
-              700: '#1e346b',
             },
             electric: {
               400: '#60a5fa',
@@ -36,50 +34,55 @@
           },
           boxShadow: {
             'neon': '0 0 20px rgba(59, 130, 246, 0.35)',
-            'neon-strong': '0 0 30px rgba(59, 130, 246, 0.6)',
-            'card-glow': '0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 0 15px rgba(59, 130, 246, 0.05)',
           }
         }
       }
     }
   </script>
 
-  <link rel="stylesheet" href="style.css">
+  <style>
+    .glow-bg { filter: blur(70px); opacity: 0.55; }
+    .menu-item.active { background: rgba(59, 130, 246, 0.16); color: #ffffff; border-left: 3px solid #60a5fa; }
+  </style>
 </head>
 <body class="bg-[#0b1220] text-slate-800 font-sans min-h-screen flex items-center justify-center p-3 sm:p-6 antialiased selection:bg-blue-500 selection:text-white">
 
-  <!-- ÉCRAN DE CONNEXION -->
+  <!-- ÉCRAN DE CONNEXION ADMINISTRATION -->
   <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-white p-4 transition-opacity duration-500 overflow-y-auto select-none">
-    <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-100 rounded-full glow-bg pointer-events-none"></div>
-    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-100 rounded-full glow-bg pointer-events-none"></div>
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-amber-100 rounded-full glow-bg pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-blue-100 rounded-full glow-bg pointer-events-none"></div>
 
     <div class="w-full max-w-xl bg-white rounded-3xl shadow-2xl p-6 sm:p-8 flex flex-col items-center text-center border border-slate-100 relative z-10 my-auto">
-      <div class="mb-4 w-14 h-14 bg-gradient-to-br from-electric-500 to-electric-700 rounded-2xl flex items-center justify-center shadow-neon">
+      <div class="mb-4 w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-lg">
         <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
       </div>
 
-      <h1 class="text-2xl font-bold text-slate-900 tracking-tight mb-1">Portail Administratif HE Vinci</h1>
-      <p class="text-xs text-slate-500 mb-6 max-w-xs leading-relaxed">
-        Membres de l'équipe administrative, connectez-vous avec votre compte Microsoft 365 (@vinci.be).
+      <h1 class="text-2xl font-bold text-slate-900 tracking-tight mb-1">Portail Administration HE Vinci</h1>
+      <p class="text-xs text-slate-500 mb-6 max-w-sm leading-relaxed">
+        Équipe administrative HE Vinci, connectez-vous avec votre compte Microsoft 365 (@vinci.be).
       </p>
 
-      <button 
-        onclick="loginAsAdmin()" 
-        class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-electric-600 to-electric-700 hover:from-electric-500 hover:to-electric-600 text-white font-semibold text-xs transition-all duration-300 shadow-neon hover:shadow-neon-strong active:scale-[0.98] flex items-center justify-center gap-2 mb-6"
+      <button
+        onclick="loginAsAdmin()"
+        class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-electric-600 to-electric-700 hover:from-electric-500 hover:to-electric-600 text-white font-semibold text-xs transition-all duration-300 shadow-neon active:scale-[0.98] flex items-center justify-center gap-2 mb-6"
       >
         <i data-lucide="log-in" class="w-4 h-4"></i>
-        <span>Accéder à l'espace Administration</span>
+        <span>Se connecter en tant qu'Administration</span>
       </button>
 
-      <!-- Encart U.E & Planning dynamique -->
+      <!-- Encart U.E & Planning -->
       <div class="w-full bg-slate-50 rounded-2xl p-4 sm:p-5 text-left border border-slate-200 space-y-3 mb-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600">Unité d'Enseignement (U.E)</span>
             <h2 id="login-ue-title" class="text-xs sm:text-sm font-extrabold text-slate-900">BINV2160-1 Analyse et modélisation - Cahier des charges</h2>
           </div>
-          <span id="login-ue-year" class="self-start sm:self-auto px-2.5 py-0.5 bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-extrabold rounded-full">2026-2027</span>
+          <span id="login-ue-year" class="self-start sm:self-auto px-2.5 py-0.5 bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-extrabold rounded-full">2024-2025</span>
         </div>
+
+        <p id="login-ue-extract" class="text-[11px] text-slate-600 leading-relaxed">
+          Suivi administratif des stages en entreprise, encodage des conventions et gestion des utilisateurs HE Vinci.
+        </p>
 
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-[11px]">
@@ -95,7 +98,7 @@
       </div>
 
       <div class="text-[11px] text-slate-500 space-y-1">
-        <p>Support Technique & Secrétariat</p>
+        <p>Support Informatique HE Vinci</p>
         <p class="text-slate-700 font-medium">
           <a href="mailto:support@vinci.be" class="hover:underline text-blue-600">support@vinci.be</a> · +32 2 773 67 67
         </p>
@@ -103,715 +106,255 @@
     </div>
   </div>
 
-  <!-- APPLICATION PRINCIPALE (ADMINISTRATION : ANNOUCK LANCASTER) -->
-  <div id="main-app" class="app-container hidden w-[min(96vw,calc(94vh*16/9))] aspect-video bg-white rounded-3xl overflow-hidden shadow-2xl flex relative border border-slate-800/10 opacity-0 transition-opacity duration-500">
+  <!-- APPLICATION PRINCIPALE (ADMINISTRATION : LANCASTER ANNOUCK) -->
+  <div id="main-app" class="hidden w-[min(96vw,calc(94vh*16/9))] aspect-video bg-white rounded-3xl overflow-hidden shadow-2xl flex relative border border-slate-800/10 opacity-0 transition-opacity duration-500">
 
     <!-- 1. SIDEBAR -->
     <aside class="sidebar w-72 sm:w-80 bg-navy-900 flex flex-col p-6 relative z-20 border-r border-slate-800/40 select-none flex-shrink-0">
-      <div class="absolute -top-10 -left-10 w-48 h-48 bg-blue-600/20 rounded-full glow-bg pointer-events-none"></div>
-      
-      <div class="logo flex items-center gap-3.5 mb-6 relative z-10 cursor-pointer" onclick="switchTab('etudiants')">
-        <div class="logo-icon-wrapper w-11 h-11 bg-gradient-to-br from-electric-500 to-electric-700 rounded-2xl flex items-center justify-center shadow-neon">
-          <i data-lucide="box" class="logo-icon w-6 h-6 text-white"></i>
+      <div class="absolute -top-10 -left-10 w-48 h-48 bg-amber-500/15 rounded-full glow-bg pointer-events-none"></div>
+
+      <div class="logo flex items-center gap-3.5 mb-6 relative z-10 cursor-pointer" onclick="switchTab('students')">
+        <div class="w-11 h-11 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-lg">
+          <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
         </div>
         <div class="flex flex-col">
           <span class="text-xl font-extrabold text-white tracking-tight flex items-center gap-1">
-            My <span class="text-electric-400 logo-highlight">Internship</span>
+            My <span class="text-electric-400">Internship</span>
           </span>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Espace Admin</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Administration</span>
         </div>
       </div>
 
-      <div class="search-box relative mb-6 z-10">
+      <div class="relative mb-6 z-10">
         <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
-        <input type="text" id="global-user-search" placeholder="Accès rapide étudiant..." class="w-full bg-slate-800/60 border border-slate-700/60 rounded-xl py-2.5 pl-10 pr-4 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-electric-500">
+        <input type="text" id="admin-search" oninput="renderActiveTab()" placeholder="Rechercher étudiant, entreprise, resp..." class="w-full bg-slate-800/60 border border-slate-700/60 rounded-xl py-2.5 pl-10 pr-4 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-electric-500">
       </div>
 
-      <nav class="sidebar-menu flex flex-col gap-2.5 z-10">
-        <button id="nav-etudiants" onclick="switchTab('etudiants')" class="menu-item glass-sidebar-item active w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white text-left">
-          <i data-lucide="users" class="w-4 h-4 text-electric-400"></i>
-          <span class="flex-1">Utilisateurs & Étudiants</span>
-          <span id="students-count-badge" class="badge bg-gradient-to-r from-electric-500 to-electric-700 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">7</span>
+      <nav class="flex flex-col gap-2 z-10">
+        <button id="nav-students" onclick="switchTab('students')" class="menu-item active w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white text-left">
+          <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-400"></i>
+          <span class="flex-1">Étudiants & Stages</span>
         </button>
 
-        <button id="nav-responsables" onclick="switchTab('responsables')" class="menu-item glass-sidebar-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white text-left">
-          <i data-lucide="briefcase" class="w-4 h-4"></i>
+        <button id="nav-ue" onclick="switchTab('ue')" class="menu-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white text-left">
+          <i data-lucide="calendar-cog" class="w-4 h-4 text-blue-400"></i>
+          <span class="flex-1">UE & Planning annuel</span>
+        </button>
+
+        <button id="nav-users" onclick="switchTab('users')" class="menu-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white text-left">
+          <i data-lucide="users" class="w-4 h-4 text-indigo-400"></i>
+          <span class="flex-1">Recherche utilisateurs</span>
+          <span id="admin-users-badge" class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full">24</span>
+        </button>
+
+        <button id="nav-supervisors" onclick="switchTab('supervisors')" class="menu-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white text-left">
+          <i data-lucide="contact" class="w-4 h-4 text-emerald-400"></i>
           <span class="flex-1">Responsables de stage</span>
-          <span id="supervisors-count-badge" class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full">8</span>
-        </button>
-
-        <button id="nav-ue-planning" onclick="switchTab('ue-planning')" class="menu-item glass-sidebar-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white text-left">
-          <i data-lucide="calendar-cog" class="w-4 h-4"></i>
-          <span class="flex-1">Planning & Fiche UE</span>
-        </button>
-
-        <button id="nav-profile" onclick="switchTab('profile')" class="menu-item glass-sidebar-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white text-left">
-          <i data-lucide="user-cog" class="w-4 h-4"></i>
-          <span class="flex-1">Mes données personnelles</span>
+          <span id="admin-sup-badge" class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
         </button>
       </nav>
 
       <div class="mt-auto pt-6 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400 z-10">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span>Mode Administration</span>
+          <span>Gestion Administrative</span>
         </div>
-        <span class="current-year-label text-amber-400 font-mono font-bold">2026-2027</span>
+        <span class="current-year-label text-amber-400 font-mono font-bold">2024-2025</span>
       </div>
     </aside>
 
     <!-- 2. MAIN CONTENT -->
-    <main class="main-content flex-1 flex flex-col min-w-0 bg-slate-50/50 overflow-hidden relative">
+    <main class="flex-1 flex flex-col min-w-0 bg-slate-50/50 overflow-hidden relative">
 
       <!-- TOPBAR -->
-      <header class="topbar h-20 px-8 flex items-center justify-between bg-white/80 backdrop-blur-md border-b border-slate-100 z-10 gap-3">
-        <div class="flex items-center gap-3">
-          <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200/70 font-bold text-xs flex items-center gap-1.5">
-            <i data-lucide="shield" class="w-3.5 h-3.5"></i> Administratif
-          </span>
-
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 hidden md:inline">Année académique :</span>
-            <select id="admin-academic-year-select" onchange="changeAdminAcademicYear(this.value)" class="bg-blue-50 border border-blue-200 text-blue-700 font-extrabold text-xs rounded-xl px-3 py-1.5 focus:outline-none">
-              <option value="2026-2027" selected>2026-2027 (Courante)</option>
-              <option value="2025-2026">2025-2026</option>
-              <option value="2024-2025">2024-2025</option>
-            </select>
-          </div>
+      <header class="h-20 px-8 flex items-center justify-between bg-white/80 backdrop-blur-md border-b border-slate-100 z-10 gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">Année académique :</span>
+          <select id="admin-year-select" onchange="changeAdminYear(this.value)" class="bg-amber-50 border border-amber-200 text-amber-800 font-extrabold text-xs rounded-xl px-3 py-2 focus:outline-none">
+            <option value="2024-2025" selected>2024-2025</option>
+            <option value="2025-2026">2025-2026</option>
+            <option value="2026-2027">2026-2027</option>
+          </select>
         </div>
 
-        <div class="flex items-center gap-3">
-          <div class="user-avatar relative">
-            <button onclick="toggleDropdown('profile-dropdown')" class="flex items-center gap-3 p-1 rounded-full hover:bg-slate-100 transition-colors">
-              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-white font-bold text-sm flex items-center justify-center ring-2 ring-amber-500/30">
-                AL
-              </div>
-              <div class="hidden sm:flex flex-col text-left pr-1">
-                <span id="topbar-admin-name" class="text-xs font-bold text-slate-800 leading-none">Lancaster Annouck</span>
-                <span class="text-[11px] text-amber-600 font-semibold mt-1">Administratif</span>
-              </div>
-              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 hidden sm:block"></i>
-            </button>
-
-            <div id="profile-dropdown" class="hidden absolute right-0 mt-3 w-64 bg-white rounded-2xl shadow-xl border border-slate-100 p-2 z-50">
-              <div class="px-3 py-2 border-b border-slate-100 mb-1">
-                <p class="text-xs font-bold text-slate-800">Lancaster Annouck</p>
-                <p class="text-[11px] text-amber-600 font-semibold">Annouck.Lancaster@vinci.be</p>
-              </div>
-              <button onclick="switchTab('profile'); toggleDropdown('profile-dropdown');" class="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-blue-600 hover:bg-blue-50 rounded-xl transition-colors text-left">
-                <i data-lucide="user" class="w-3.5 h-3.5"></i> Mes données personnelles
-              </button>
-              <div class="my-1 border-t border-slate-100"></div>
-              <button onclick="logout()" class="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition-colors text-left">
-                <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Déconnexion
-              </button>
+        <div class="relative">
+          <button onclick="toggleDropdown('admin-profile-dropdown')" class="flex items-center gap-3 p-1 rounded-full hover:bg-slate-100 transition-colors">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-white font-bold text-sm flex items-center justify-center ring-2 ring-amber-500/30">
+              LA
             </div>
+            <div class="hidden sm:flex flex-col text-left pr-1">
+              <span id="topbar-admin-name" class="text-xs font-bold text-slate-800 leading-none">Lancaster Annouck</span>
+              <span class="text-[11px] text-amber-700 font-semibold mt-1">Administration</span>
+            </div>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 hidden sm:block"></i>
+          </button>
+
+          <div id="admin-profile-dropdown" class="hidden absolute right-0 mt-3 w-64 bg-white rounded-2xl shadow-xl border border-slate-100 p-2 z-50">
+            <div class="px-3 py-2 border-b border-slate-100 mb-1">
+              <p class="text-xs font-bold text-slate-800">Lancaster Annouck</p>
+              <p class="text-[11px] text-amber-700 font-semibold">Annouck.Lancaster@vinci.be</p>
+            </div>
+            <button onclick="switchTab('profile'); toggleDropdown('admin-profile-dropdown');" class="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold text-blue-600 hover:bg-blue-50 rounded-xl transition-colors text-left">
+              <i data-lucide="user" class="w-3.5 h-3.5"></i> Mes données personnelles
+            </button>
+            <div class="my-1 border-t border-slate-100"></div>
+            <button onclick="logout()" class="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition-colors text-left">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Déconnexion
+            </button>
           </div>
         </div>
       </header>
 
       <!-- VUES DYNAMIQUES -->
-      <div class="flex-1 p-8 overflow-y-auto">
-
-        <!-- VUE 1 : ANNUAIRE DES ÉTUDIANTS -->
-        <div id="view-etudiants" class="space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
-                Annuaire des étudiants (<span class="current-year-label">2026-2027</span>)
-                <span id="students-results-count" class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-600 border border-blue-100">7 étudiants</span>
-              </h1>
-              <p class="text-xs text-slate-500 mt-1">Accès aux dossiers étudiants et démarches issues du tableau Excel.</p>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button onclick="filterStudents('all')" class="student-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">Tous</button>
-              <button onclick="filterStudents('accepted')" class="student-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600">Stage accepté</button>
-              <button onclick="filterStudents('searching')" class="student-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600">En recherche</button>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card-glow overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                    <th class="py-4 px-6">Année</th>
-                    <th class="py-4 px-4">Étudiant</th>
-                    <th class="py-4 px-4">Email HE Vinci</th>
-                    <th class="py-4 px-4">1ère connexion</th>
-                    <th class="py-4 px-4">Contacts</th>
-                    <th class="py-4 px-4">État du stage</th>
-                    <th class="py-4 px-6 text-right">Dossier</th>
-                  </tr>
-                </thead>
-                <tbody id="students-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- VUE 1B : DÉTAIL D'UN ÉTUDIANT -->
-        <div id="view-student-detail" class="hidden space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
-            <div class="flex items-center gap-4">
-              <button onclick="switchTab('etudiants')" class="p-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition-colors">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i>
-              </button>
-              <div>
-                <div class="flex items-center gap-2.5">
-                  <h1 id="detail-student-name" class="text-2xl font-extrabold text-slate-900 tracking-tight">Nom Étudiant</h1>
-                  <span id="detail-student-year" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200 text-[10px] font-extrabold">2026-2027</span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold">Mode Substitution</span>
-                </div>
-                <p id="detail-student-email" class="text-xs text-blue-600 font-medium mt-0.5">email@student.vinci.be</p>
-              </div>
-            </div>
-
-            <button onclick="openAdminAddContactModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-electric-600 to-electric-700 hover:from-electric-500 hover:to-electric-600 text-white text-xs font-semibold shadow-neon flex items-center gap-2">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i> Encoder un contact pour cet étudiant
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  <i data-lucide="user-check" class="w-4 h-4 text-blue-600"></i> Profil Utilisateur
-                </h2>
-              </div>
-              <div class="space-y-3 text-xs">
-                <div>
-                  <span class="text-[10px] font-bold text-slate-400 uppercase block">Rôle</span>
-                  <span class="font-semibold text-slate-800">Étudiant</span>
-                </div>
-                <div>
-                  <span class="text-[10px] font-bold text-slate-400 uppercase block">Cohorte (Issu)</span>
-                  <span id="detail-student-issu" class="font-semibold text-slate-800">2026-2027</span>
-                </div>
-                <div>
-                  <span class="text-[10px] font-bold text-slate-400 uppercase block">Date de première connexion</span>
-                  <span id="detail-student-firstlogin" class="text-slate-600">25/09/26</span>
-                </div>
-              </div>
-            </div>
-
-            <div id="detail-stage-card" class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between"></div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-            <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <i data-lucide="phone-call" class="w-4 h-4 text-blue-600"></i> Contacts & Stages enregistrés
-            </h2>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[10px] font-bold">
-                    <th class="py-3 px-4">Entreprise</th>
-                    <th class="py-3 px-4">État contact / Raison refus</th>
-                    <th class="py-3 px-4">Type de contact</th>
-                    <th class="py-3 px-4">Sujet stage</th>
-                    <th class="py-3 px-4">Date convention</th>
-                    <th class="py-3 px-4">Responsable stage</th>
-                    <th class="py-3 px-4 text-right">Action Admin</th>
-                  </tr>
-                </thead>
-                <tbody id="detail-contacts-tbody" class="divide-y divide-slate-100"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- VUE 2 : LISTE DES COORDONNÉES DES RESPONSABLES DE STAGE (TABLE RESPONSABLES EXCEL) -->
-        <div id="view-responsables" class="hidden space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
-                Responsables en entreprise
-                <span id="supervisors-total-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">8 responsables</span>
-              </h1>
-              <p class="text-xs text-slate-500 mt-1">Liste exacte des responsables issus de votre fichier Excel.</p>
-            </div>
-
-            <div class="relative w-full sm:w-72">
-              <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-              <input type="text" id="supervisor-search" placeholder="Filtrer responsable ou entreprise..." class="w-full bg-white border border-slate-200 rounded-xl py-2 pl-10 pr-4 text-xs focus:outline-none focus:border-blue-500">
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card-glow overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                    <th class="py-4 px-6">Nom</th>
-                    <th class="py-4 px-4">Prénom</th>
-                    <th class="py-4 px-4">Tél</th>
-                    <th class="py-4 px-4">Email</th>
-                    <th class="py-4 px-6">Entreprise</th>
-                  </tr>
-                </thead>
-                <tbody id="supervisors-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- VUE 3 : MISE À JOUR DU PLANNING & DE LA FICHE UE -->
-        <div id="view-ue-planning" class="hidden space-y-6 max-w-5xl">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
-            <div>
-              <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Planning & Extrait de la fiche UE</h1>
-              <p class="text-xs text-slate-500 mt-1">Ces informations sont affichées sur la page de connexion des étudiants pour l'année au format aaaa-aaaa.</p>
-            </div>
-            <button onclick="saveUeAndPlanning()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm flex items-center gap-2 transition-colors">
-              <i data-lucide="save" class="w-4 h-4"></i> Enregistrer et publier
-            </button>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-            <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <i data-lucide="file-text" class="w-4 h-4 text-blue-600"></i> Extrait de la fiche UE
-            </h2>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Code & Intitulé de l'UE</label>
-                <input type="text" id="edit-ue-title" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold text-slate-800">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Année académique (aaaa-aaaa)</label>
-                <input type="text" id="edit-ue-year" pattern="\d{4}-\d{4}" placeholder="2026-2027" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-extrabold text-blue-700">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Crédits ECTS / Quadrimestre</label>
-                <input type="text" id="edit-ue-ects" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold text-slate-800">
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Description / Acquis d'apprentissage</label>
-              <textarea id="edit-ue-description" rows="3" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 leading-relaxed"></textarea>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <i data-lucide="calendar" class="w-4 h-4 text-amber-500"></i> Calendrier des séances (Planning UE)
-              </h2>
-              <button onclick="addPlanningRow()" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 text-xs font-semibold flex items-center gap-1.5">
-                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Ajouter une date
-              </button>
-            </div>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr class="bg-amber-400 text-slate-900 font-bold uppercase text-[11px]">
-                    <th class="py-2.5 px-4 rounded-l-lg w-32">Date (JJ/MM)</th>
-                    <th class="py-2.5 px-4">Activité pendant le cours</th>
-                    <th class="py-2.5 px-4 w-48">Mise en évidence</th>
-                    <th class="py-2.5 px-4 rounded-r-lg text-right w-20">Action</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-planning-tbody" class="divide-y divide-slate-200"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- VUE 4 : MES DONNÉES PERSONNELLES -->
-        <div id="view-profile" class="hidden space-y-6 max-w-4xl">
-          <div class="flex items-center justify-between border-b border-slate-200 pb-4">
-            <div>
-              <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Mes données personnelles</h1>
-              <p class="text-xs text-slate-500 mt-1">Compte administratif HE Vinci.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="saveAdminProfileQuickEdit()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
-                <i data-lucide="save" class="w-3.5 h-3.5"></i> Enregistrer
-              </button>
-              <button onclick="switchTab('etudiants')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-2 transition-colors">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i> Retour à l'annuaire
-              </button>
-            </div>
-          </div>
-
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-5">
-            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white font-extrabold text-2xl flex items-center justify-center ring-4 ring-amber-500/15">
-              AL
-            </div>
-            <div>
-              <h2 id="admin-profile-header-name" class="text-xl font-bold text-slate-900">Lancaster Annouck</h2>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="px-3 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-semibold text-xs">Administratif</span>
-                <span class="text-xs text-slate-400">· Haute École Léonard de Vinci</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
-              <h3 class="font-bold text-sm text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2">
-                <i data-lucide="mail" class="w-4 h-4 text-blue-600"></i> Coordonnées institutionnelles
-              </h3>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Nom & Prénom</label>
-                <input type="text" id="edit-admin-name" value="Lancaster Annouck" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Adresse de courriel</label>
-                <p class="text-xs font-medium text-blue-600">Annouck.Lancaster@vinci.be</p>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Rôle</label>
-                <p class="text-xs font-semibold text-slate-800">Administratif</p>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
-              <h3 class="font-bold text-sm text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2">
-                <i data-lucide="clock" class="w-4 h-4 text-blue-600"></i> Informations de session
-              </h3>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Date de première connexion</label>
-                <p class="text-xs font-semibold text-slate-800">10/10/24</p>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Dernier accès au site</label>
-                <p id="admin-last-access" class="text-xs font-semibold text-slate-800">Maintenant</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
+      <div id="admin-view-container" class="flex-1 p-8 overflow-y-auto space-y-6"></div>
     </main>
-
-    <!-- MODALE 1 : ENCODER UN CONTACT -->
-    <div id="admin-contact-modal" class="fixed inset-0 bg-navy-950/60 backdrop-blur-md z-50 flex items-center justify-center p-4 modal-closed transition-all duration-300">
-      <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden border border-slate-100">
-        <div class="p-6 bg-navy-900 text-white flex items-center justify-between">
-          <div>
-            <h3 class="font-bold text-base">Encoder un contact (Substitution)</h3>
-            <p id="modal-student-target" class="text-[11px] text-amber-400 mt-0.5">Pour : Étudiant</p>
-          </div>
-          <button onclick="closeAdminAddContactModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <form onsubmit="submitAdminContactForStudent(event)" class="p-6 space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Entreprise *</label>
-            <input type="text" id="admin-c-company" list="admin-company-suggestions" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs">
-            <datalist id="admin-company-suggestions">
-              <option value="Assyst Europe">
-              <option value="AXIS SRL">
-              <option value="Infrabel">
-              <option value="La route du papier">
-              <option value="LetsBuild">
-              <option value="Niboo">
-              <option value="Sopra Steria">
-              <option value="The Bayard Partnership">
-              <option value="Infrabel I-ICT Ring station">
-              <option value="Idealis Consulting">
-            </datalist>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Type de contact</label>
-              <select id="admin-c-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs">
-                <option value="Dans l'entreprise">Dans l'entreprise</option>
-                <option value="A distance">A distance</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">État initial</label>
-              <select id="admin-c-status" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs">
-                <option value="initié">initié</option>
-                <option value="pris">pris</option>
-                <option value="accepté">accepté</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Sujet de stage</label>
-            <textarea id="admin-c-subject" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs resize-none"></textarea>
-          </div>
-          <div class="pt-2 flex gap-3">
-            <button type="button" onclick="closeAdminAddContactModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Annuler</button>
-            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-semibold shadow-neon">Enregistrer pour l'étudiant</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- MODALE 2 : VALIDER LE STAGE AU NOM DE L'ÉTUDIANT -->
-    <div id="admin-accept-modal" class="fixed inset-0 bg-navy-950/60 backdrop-blur-md z-50 flex items-center justify-center p-4 modal-closed transition-all duration-300">
-      <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 class="font-bold text-base text-slate-900">Valider le stage (Substitution Admin)</h3>
-          <button onclick="closeAdminAcceptModal()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <div class="space-y-3">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Responsable stage *</label>
-            <input type="text" id="admin-sup-name" list="admin-sup-suggestions" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs">
-            <datalist id="admin-sup-suggestions">
-              <option value="Dossche">
-              <option value="Alvarez Corchete">
-              <option value="Assal">
-              <option value="Ile">
-              <option value="Cordier Jean-Claude">
-              <option value="Barn">
-              <option value="Lefever">
-              <option value="Bokiau">
-            </datalist>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Date signature convention *</label>
-            <input type="text" id="admin-conv-date" required placeholder="ex: 9/10/26" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs">
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Sujet stage *</label>
-            <textarea id="admin-final-subject" required rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs resize-none"></textarea>
-          </div>
-        </div>
-        <div class="flex gap-3 pt-2">
-          <button onclick="closeAdminAcceptModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold">Annuler</button>
-          <button onclick="confirmAdminStageAcceptance()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">Valider le stage</button>
-        </div>
-      </div>
-    </div>
 
     <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
   </div>
 
   <script>
-    let currentAdminAcademicYear = '2026-2027';
+    let currentYear = '2024-2025';
+    let activeTab = 'students';
+    let selectedStudentId = null;
+    let userRoleFilter = 'all';
 
-    // 1. FICHE UE & PLANNING
-    let ueData = {
-      title: 'BINV2160-1 Analyse et modélisation - Cahier des charges',
-      year: '2026-2027',
-      ects: '5 ECTS · Q1 & Q2',
-      description: 'Accompagnement à la recherche de stage en entreprise informatique, rédaction de CV et lettre de motivation, analyse des besoins métiers et formalisation du cahier des charges avant le départ en stage au 2ème quadrimestre.',
-      planning: [
-        { date: '25/09', activity: 'Présentation', highlight: false },
-        { date: '16/10', activity: 'Feedback sur la correction CV (Correction lettres de motivation sur base volontaire)', highlight: false },
-        { date: '20/11', activity: 'Q&R - Etat de la recherche - plan d\'attaque', highlight: false },
-        { date: '11/12', activity: 'Présentation pour préparer le travail du 2ème quadri.', highlight: true }
-      ]
+    let ueInfoByYear = {
+      '2024-2025': {
+        title: 'BINV2160-1 Analyse et modélisation - Cahier des charges',
+        extract: 'Suivi administratif des stages en entreprise, encodage des conventions et gestion des utilisateurs HE Vinci.',
+        planning: [
+          { date: '25/09', label: 'Présentation' },
+          { date: '16/10', label: 'Feedback sur la correction CV (lettres de motivation sur base volontaire)' },
+          { date: '20/11', label: "Q&R - Etat de la recherche - plan d'attaque" },
+          { date: '11/12', label: 'Présentation pour préparer le travail du 2ème quadri.' }
+        ]
+      },
+      '2025-2026': {
+        title: 'BINV2160-1 Analyse et modélisation - Cahier des charges',
+        extract: 'Suivi administratif annuel des démarches de stage et encodage des conventions.',
+        planning: [
+          { date: '26/09', label: 'Présentation & lancement de la recherche' },
+          { date: '21/11', label: 'Point intermédiaire sur les prises de contact' }
+        ]
+      },
+      '2026-2027': {
+        title: 'BINV2160-1 Analyse et modélisation - Cahier des charges',
+        extract: 'Cohorte 2026-2027 : prospection, entretiens et validation administrative des stages.',
+        planning: [
+          { date: '25/09', label: 'Séance d’introduction' },
+          { date: '20/11', label: 'État d’avancement et plan d’attaque' }
+        ]
+      }
     };
 
-    // 2. RESPONSABLES EXACTS DU FICHIER EXCEL (TABLE 2)
-    const supervisorsExcel = [
-      { nom: 'Dossche', prenom: 'Stéphanie', tel: '014.54.67.54', email: 'stephanie.dossche@letsbuild.com', entreprise: 'LetsBuild' },
-      { nom: 'Alvarez Corchete', prenom: 'Roberto', tel: '02.566.60.14', email: 'roberto.alvarez@soprasteria.com', entreprise: 'Sopra Steria' },
-      { nom: 'Assal', prenom: 'Farid', tel: '0474 39 69 09', email: 'f.assal@assyst-europe.com', entreprise: 'Assyst Europe' },
-      { nom: 'Ile', prenom: 'Emile', tel: '0489 32 16 54', email: 'emile.ile@laroutedupapier.com', entreprise: 'La route du papier' },
-      { nom: 'Cordier', prenom: 'Jean-Claude', tel: '0456 678 567', email: 'jeanclaude.cordier@INFRABEL.BE', entreprise: 'Infrabel' },
-      { nom: 'Barn', prenom: 'Henri', tel: '02 752 17 60', email: 'h.barn@axis.be', entreprise: 'AXIS SRL' },
-      { nom: 'Lefever', prenom: 'Sam', tel: '0487 02 79 13', email: 'sam@niboo.com', entreprise: 'Niboo' },
-      { nom: 'Bokiau', prenom: 'Louis', tel: '0456687765', email: 'louis.bokiau@infrabel.be', entreprise: 'Infrabel' }
+    let usersList = [
+      { id: 'u1', nom: 'Lehmann', prenom: 'Brigitte', role: 'Professeur', academicYear: '', email: 'Brigitte.Lehmann@vinci.be', phone: '', address: '', firstLogin: '18/08/24' },
+      { id: 'u2', nom: 'Ledent', prenom: 'Emile', role: 'Professeur', academicYear: '', email: 'Emile.Ledent@vinci.be', phone: '', address: '', firstLogin: '18/08/24' },
+      { id: 'u3', nom: 'Lancaster', prenom: 'Annouck', role: 'Administratif', academicYear: '', email: 'Annouck.Lancaster@vinci.be', phone: '', address: '', firstLogin: '10/10/24' },
+      { id: 'u4', nom: 'Skile', prenom: 'Elie', role: 'Etudiant', academicYear: '2024-2025', email: 'Elie.Skile@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
+      { id: 'u5', nom: 'Ilot', prenom: 'Basile', role: 'Etudiant', academicYear: '2024-2025', email: 'Basile.Ilot@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
+      { id: 'u6', nom: 'Frilot', prenom: 'Basile', role: 'Etudiant', academicYear: '2024-2025', email: 'Basile.Frilot@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
+      { id: 'u7', nom: 'Dito', prenom: 'Arnaud', role: 'Etudiant', academicYear: '2024-2025', email: 'Arnaud.Dito@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
+      { id: 'u8', nom: 'Dilo', prenom: 'Arnaud', role: 'Etudiant', academicYear: '2024-2025', email: 'Arnaud.Dilo@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
+      { id: 'u9', nom: 'Dilot', prenom: 'Cédric', role: 'Etudiant', academicYear: '2024-2025', email: 'Cedric.Dilot@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
+      { id: 'u10', nom: 'Linot', prenom: 'Auristelle', role: 'Etudiant', academicYear: '2024-2025', email: 'Auristelle.Linot@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
+      { id: 'u11', nom: 'Demoulin', prenom: 'Jeremy', role: 'Etudiant', academicYear: '2025-2026', email: 'Jeremy.Demoulin@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
+      { id: 'u12', nom: 'Moulin', prenom: 'Arthur', role: 'Etudiant', academicYear: '2025-2026', email: 'Arthur.Moulin@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
+      { id: 'u13', nom: 'Moulin', prenom: 'Hugo', role: 'Etudiant', academicYear: '2025-2026', email: 'Hugo.Moulin@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
+      { id: 'u14', nom: 'Mile', prenom: 'Aurèle', role: 'Etudiant', academicYear: '2025-2026', email: 'Aurèle.Mile@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
+      { id: 'u15', nom: 'Mile', prenom: 'Frank', role: 'Etudiant', academicYear: '2025-2026', email: 'Frank.Mile@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
+      { id: 'u16', nom: 'Dumoulin', prenom: 'Basile', role: 'Etudiant', academicYear: '2025-2026', email: 'Basile.Dumoulin@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
+      { id: 'u17', nom: 'Dumoulin', prenom: 'Axel', role: 'Etudiant', academicYear: '2025-2026', email: 'Axel.Dumoulin@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
+      { id: 'u18', nom: 'Delo', prenom: 'Caroline', role: 'Etudiant', academicYear: '2026-2027', email: 'Caroline.Delo@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
+      { id: 'u19', nom: 'Skile', prenom: 'Achille', role: 'Etudiant', academicYear: '2026-2027', email: 'Achille.Skile@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
+      { id: 'u20', nom: 'Bode', prenom: 'Gaëlle', role: 'Etudiant', academicYear: '2026-2027', email: 'Gaelle.Bode@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
+      { id: 'u21', nom: 'Line', prenom: 'Caroline', role: 'Etudiant', academicYear: '2026-2027', email: 'Caroline.Line@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
+      { id: 'u22', nom: 'Frilot', prenom: 'Gaëlle', role: 'Etudiant', academicYear: '2026-2027', email: 'Gaelle.Frilot@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
+      { id: 'u23', nom: 'Frilot', prenom: 'Basile', role: 'Etudiant', academicYear: '2026-2027', email: 'Basile.Frilot26@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
+      { id: 'u24', nom: 'Dumoulin', prenom: 'Basile', role: 'Etudiant', academicYear: '2026-2027', email: 'Basile.Dumoulin26@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
+      { id: 'u25', nom: 'Le', prenom: 'Théophile', role: 'Etudiant', academicYear: '2026-2027', email: 'Theophile.Le@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' }
     ];
 
-    // 3. LES 24 ÉTUDIANTS EXACTS DE L'EXCEL & LEURS CONTACTS / STAGES
-    let studentsData = [
-      // --- COHORTE 2024-2025 ---
-      {
-        id: 's1', academicYear: '2024-2025', name: 'Skile Elie', email: 'Elie.Skile@student.vinci.be', firstLogin: '25/09/24',
-        contacts: [
-          { id: 'ct1', company: 'La route du papier', status: 'accepté', type: 'A distance', subject: 'Conservation et restauration d’œuvres d’art', dateConv: '25/11/24', supervisor: 'Ile' }
-        ],
-        stage: { company: 'La route du papier', subject: 'Conservation et restauration d’œuvres d’art', dateConv: '25/11/24', supervisorName: 'Ile' }
-      },
-      {
-        id: 's2', academicYear: '2024-2025', name: 'Ilotie Basile', email: 'Basile.Ilotie@student.vinci.be', firstLogin: '25/09/24',
-        contacts: [
-          { id: 'ct2', company: 'Sopra Steria', status: 'non suivi', type: '', subject: '', dateConv: '', supervisor: '' }
-        ],
-        stage: null
-      },
-      {
-        id: 's3', academicYear: '2024-2025', name: 'Friot Basile', email: 'Basile.Friot@student.vinci.be', firstLogin: '25/09/24',
-        contacts: [
-          { id: 'ct3', company: 'The Bayard Partnership', status: 'refusé (ne prennent pas de stage)', type: 'A distance', subject: '', dateConv: '', supervisor: '' }
-        ],
-        stage: null
-      },
-      {
-        id: 's4', academicYear: '2024-2025', name: 'Ilot Basile', email: 'Basile.Ilot@student.vinci.be', firstLogin: '25/09/24',
-        contacts: [],
-        stage: null
-      },
-      {
-        id: 's5', academicYear: '2024-2025', name: 'Dito Arnaud', email: 'Arnaud.Dito@student.vinci.be', firstLogin: '25/09/24',
-        contacts: [
-          { id: 'ct4', company: 'Sopra Steria', status: 'accepté', type: "Dans l'entreprise", subject: "L'analyste au centre du développement", dateConv: '17/11/24', supervisor: 'Alvarez Corchete' }
-        ],
-        stage: { company: 'Sopra Steria', subject: "L'analyste au centre du développement", dateConv: '17/11/24', supervisorName: 'Alvarez Corchete' }
-      },
-      {
-        id: 's6', academicYear: '2024-2025', name: 'Dilo Arnaud', email: 'Arnaud.Dilo@student.vinci.be', firstLogin: '25/09/24',
-        contacts: [
-          { id: 'ct5', company: 'Sopra Steria', status: 'accepté', type: "Dans l'entreprise", subject: "L'analyste au centre du développement", dateConv: '17/11/24', supervisor: 'Alvarez Corchete' }
-        ],
-        stage: { company: 'Sopra Steria', subject: "L'analyste au centre du développement", dateConv: '17/11/24', supervisorName: 'Alvarez Corchete' }
-      },
-      {
-        id: 's7', academicYear: '2024-2025', name: 'Dilot Cédric', email: 'Cedric.Dilot@student.vinci.be', firstLogin: '25/09/24',
-        contacts: [
-          { id: 'ct6', company: 'Assyst Europe', status: 'accepté', type: "Dans l'entreprise", subject: 'ERP : Microsoft Dynamics 365', dateConv: '25/11/24', supervisor: 'Assal' },
-          { id: 'ct7', company: 'Sopra Steria', status: 'refusé (Choix autre étudiant)', type: "Dans l'entreprise", subject: '', dateConv: '', supervisor: '' }
-        ],
-        stage: { company: 'Assyst Europe', subject: 'ERP : Microsoft Dynamics 365', dateConv: '25/11/24', supervisorName: 'Assal' }
-      },
-      {
-        id: 's8', academicYear: '2024-2025', name: 'Linot Auristelle', email: 'Auristelle.Linot@student.vinci.be', firstLogin: '25/09/24',
-        contacts: [
-          { id: 'ct8', company: 'Infrabel', status: 'accepté', type: 'A distance', subject: 'Entretien des rails', dateConv: '22/11/24', supervisor: 'Hibo' },
-          { id: 'ct9', company: 'Sopra Steria', status: 'suspendu', type: '', subject: '', dateConv: '', supervisor: '' },
-          { id: 'ct10', company: 'Niboo', status: 'refusé (Choix autre étudiant)', type: 'A distance', subject: '', dateConv: '', supervisor: '' }
-        ],
-        stage: { company: 'Infrabel', subject: 'Entretien des rails', dateConv: '22/11/24', supervisorName: 'Hibo' }
-      },
-
-      // --- COHORTE 2025-2026 ---
-      {
-        id: 's9', academicYear: '2025-2026', name: 'Demoulin Basile', email: 'Basile.Demoulin@student.vinci.be', firstLogin: '26/09/25',
-        contacts: [
-          { id: 'ct11', company: 'Assyst Europe', status: 'accepté', type: 'A distance', subject: 'CRM : Microsoft Dynamics 365 For Sales', dateConv: '25/11/25', supervisor: 'Assal' }
-        ],
-        stage: { company: 'Assyst Europe', subject: 'CRM : Microsoft Dynamics 365 For Sales', dateConv: '25/11/25', supervisorName: 'Assal' }
-      },
-      {
-        id: 's10', academicYear: '2025-2026', name: 'Moulin Arthur', email: 'Arthur.Moulin@student.vinci.be', firstLogin: '26/09/25',
-        contacts: [
-          { id: 'ct12', company: 'AXIS SRL', status: 'accepté', type: "Dans l'entreprise", subject: 'Un métier : chef de projet', dateConv: '19/10/25', supervisor: 'Barn' }
-        ],
-        stage: { company: 'AXIS SRL', subject: 'Un métier : chef de projet', dateConv: '19/10/25', supervisorName: 'Barn' }
-      },
-      {
-        id: 's11', academicYear: '2025-2026', name: 'Moulin Hugo', email: 'Hugo.Moulin@student.vinci.be', firstLogin: '26/09/25',
-        contacts: [
-          { id: 'ct13', company: 'AXIS SRL', status: 'accepté', type: "Dans l'entreprise", subject: 'Un métier : chef de projet', dateConv: '19/10/25', supervisor: 'Barn' }
-        ],
-        stage: { company: 'AXIS SRL', subject: 'Un métier : chef de projet', dateConv: '19/10/25', supervisorName: 'Barn' }
-      },
-      {
-        id: 's12', academicYear: '2025-2026', name: 'Demoulin Jeremy', email: 'Jeremy.Demoulin@student.vinci.be', firstLogin: '26/09/25',
-        contacts: [],
-        stage: null
-      },
-      {
-        id: 's13', academicYear: '2025-2026', name: 'Mile Aurèle', email: 'Aurèle.Mile@student.vinci.be', firstLogin: '26/09/25',
-        contacts: [
-          { id: 'ct14', company: 'AXIS SRL', status: 'accepté', type: 'A distance', subject: 'Un métier : chef de projet', dateConv: '19/10/25', supervisor: 'Barn' }
-        ],
-        stage: { company: 'AXIS SRL', subject: 'Un métier : chef de projet', dateConv: '19/10/25', supervisorName: 'Barn' }
-      },
-      {
-        id: 's14', academicYear: '2025-2026', name: 'Mile Frank', email: 'Frank.Mile@student.vinci.be', firstLogin: '26/09/25',
-        contacts: [
-          { id: 'ct15', company: 'AXIS SRL', status: 'accepté', type: 'A distance', subject: 'Un métier : chef de projet', dateConv: '19/10/25', supervisor: 'Barn' }
-        ],
-        stage: { company: 'AXIS SRL', subject: 'Un métier : chef de projet', dateConv: '19/10/25', supervisorName: 'Barn' }
-      },
-      {
-        id: 's15', academicYear: '2025-2026', name: 'Dumoulin Basile', email: 'Basile.Dumoulin@student.vinci.be', firstLogin: '26/09/25',
-        contacts: [
-          { id: 'ct16', company: 'AXIS SRL', status: "refusé (Entretien n'a pas eu lieu)", type: "Dans l'entreprise", subject: '', dateConv: '', supervisor: '' },
-          { id: 'ct17', company: 'Niboo', status: "refusé (Entretien n'a pas eu lieu)", type: "Dans l'entreprise", subject: '', dateConv: '', supervisor: '' },
-          { id: 'ct18', company: 'Sopra Steria', status: "refusé (Entretien n'a pas eu lieu)", type: 'A distance', subject: '', dateConv: '', supervisor: '' }
-        ],
-        stage: null
-      },
-      {
-        id: 's16', academicYear: '2025-2026', name: 'Dumoulin Axel', email: 'Axel.Dumoulin@student.vinci.be', firstLogin: '26/09/25',
-        contacts: [
-          { id: 'ct19', company: 'Sopra Steria', status: 'accepté', type: 'A distance', subject: 'sBMS project - Java Development', dateConv: '17/10/25', supervisor: 'Alvarez Corchete' }
-        ],
-        stage: { company: 'Sopra Steria', subject: 'sBMS project - Java Development', dateConv: '17/10/25', supervisorName: 'Alvarez Corchete' }
-      },
-
-      // --- COHORTE 2026-2027 ---
-      {
-        id: 's17', academicYear: '2026-2027', name: 'Line Caroline', email: 'Caroline.Line@student.vinci.be', firstLogin: '25/09/26',
-        contacts: [
-          { id: 'ct20', company: 'Niboo', status: "refusé (Pas d'affinité avec l'ERP Odoo)", type: 'A distance', subject: '', dateConv: '', supervisor: '' },
-          { id: 'ct21', company: 'Sopra Steria', status: 'non suivi', type: '', subject: '', dateConv: '', supervisor: '' },
-          { id: 'ct22', company: 'LetsBuild', status: 'pris', type: 'A distance', subject: '', dateConv: '', supervisor: '' }
-        ],
-        stage: null
-      },
-      {
-        id: 's18', academicYear: '2026-2027', name: 'Ile Achille', email: 'Achille.Ile@student.vinci.be', firstLogin: '25/09/26',
-        contacts: [
-          { id: 'ct23', company: 'Sopra Steria', status: 'accepté', type: "Dans l'entreprise", subject: 'sBMS project - a complex environment', dateConv: '8/10/26', supervisor: 'Alvarez Corchete' },
-          { id: 'ct24', company: 'Niboo', status: "refusé (N'ont pas accepté d'avoir un entretien)", type: 'A distance', subject: '', dateConv: '', supervisor: '' }
-        ],
-        stage: { company: 'Sopra Steria', subject: 'sBMS project - a complex environment', dateConv: '8/10/26', supervisorName: 'Alvarez Corchete' }
-      },
-      {
-        id: 's19', academicYear: '2026-2027', name: 'Ile Basile', email: 'Basile.Ile@student.vinci.be', firstLogin: '25/09/26',
-        contacts: [
-          { id: 'ct25', company: 'Assyst Europe', status: 'accepté', type: "Dans l'entreprise", subject: 'CRM : Microsoft Dynamics 365 For Sales', dateConv: '12/10/26', supervisor: 'Assal' },
-          { id: 'ct26', company: 'LetsBuild', status: 'suspendu', type: 'A distance', subject: '', dateConv: '', supervisor: '' },
-          { id: 'ct27', company: 'Sopra Steria', status: 'suspendu', type: '', subject: '', dateConv: '', supervisor: '' },
-          { id: 'ct28', company: 'Niboo', status: "refusé (ne prennent qu'un seul étudiant)", type: "Dans l'entreprise", subject: '', dateConv: '', supervisor: '' }
-        ],
-        stage: { company: 'Assyst Europe', subject: 'CRM : Microsoft Dynamics 365 For Sales', dateConv: '12/10/26', supervisorName: 'Assal' }
-      },
-      {
-        id: 's20', academicYear: '2026-2027', name: 'Skile Achille', email: 'Achille.Skile@student.vinci.be', firstLogin: '25/09/26',
-        contacts: [
-          { id: 'ct29', company: 'Sopra Steria', status: 'initié', type: '', subject: '', dateConv: '', supervisor: '' }
-        ],
-        stage: null
-      },
-      {
-        id: 's21', academicYear: '2026-2027', name: 'Skile Carole', email: 'Carole.Skile@student.vinci.be', firstLogin: '25/09/26',
-        contacts: [
-          { id: 'ct30', company: 'LetsBuild', status: 'accepté', type: 'A distance', subject: 'Un ERP : Odoo', dateConv: '9/10/26', supervisor: 'Dossche' }
-        ],
-        stage: { company: 'LetsBuild', subject: 'Un ERP : Odoo', dateConv: '9/10/26', supervisorName: 'Dossche' }
-      },
-      {
-        id: 's22', academicYear: '2026-2027', name: 'Ile Théophile', email: 'Théophile.Ile@student.vinci.be', firstLogin: '25/09/26',
-        contacts: [
-          { id: 'ct31', company: 'Sopra Steria', status: 'initié', type: '', subject: '', dateConv: '', supervisor: '' },
-          { id: 'ct32', company: 'Niboo', status: 'initié', type: '', subject: '', dateConv: '', supervisor: '' },
-          { id: 'ct33', company: 'LetsBuild', status: 'initié', type: '', subject: '', dateConv: '', supervisor: '' },
-          { id: 'ct34', company: 'Infrabel I-ICT Ring station', status: 'accepté', type: 'A distance', subject: '', dateConv: '9/10/26', supervisor: 'Cordier Jean-Claude' }
-        ],
-        stage: { company: 'Infrabel I-ICT Ring station', subject: '-', dateConv: '9/10/26', supervisorName: 'Cordier Jean-Claude' }
-      },
-      {
-        id: 's23', academicYear: '2026-2027', name: 'Dumoulin Basile (2026-2027)', email: 'Basile.Dumoulin@student.vinci.be', firstLogin: '26/09/25',
-        contacts: [
-          { id: 'ct35', company: 'Infrabel', status: 'pris (A distance -> accepté)', type: 'A distance', subject: 'Sécurité & Bien-être des équipes', dateConv: '', supervisor: '' },
-          { id: 'ct36', company: 'LetsBuild', status: 'pris', type: 'A distance', subject: '', dateConv: '', supervisor: '' },
-          { id: 'ct37', company: 'Sopra Steria', status: 'pris', type: "Dans l'entreprise", subject: '', dateConv: '', supervisor: '' }
-        ],
-        stage: null
-      }
+    const companies = [
+      { id: '1', name: 'Assyst Europe', city: "1420 Braine-l'Alleud", supervisors: [{ nom: 'Assal', prenom: 'Farid', tel: '0474 39 69 09', email: 'f.assal@assyst-europe.com' }] },
+      { id: '2', name: 'AXIS SRL', city: '1180 Uccle', supervisors: [{ nom: 'Barn', prenom: 'Henri', tel: '02 752 17 60', email: 'h.barn@axis.be' }] },
+      { id: '3', name: 'Infrabel', city: '1070 Bruxelles', supervisors: [{ nom: 'Cordier', prenom: 'Jean-Claude', tel: '0456 678 567', email: 'jeanclaude.cordier@INFRABEL.BE' }, { nom: 'Bokiau', prenom: 'Louis', tel: '0456687765', email: 'louis.bokiau@infrabel.be' }] },
+      { id: '4', name: 'La route du papier', city: '1150 Woluwe-Saint-Pierre', supervisors: [{ nom: 'Ile', prenom: 'Emile', tel: '0489 32 16 54', email: 'emile.ile@laroutedupapier.com' }] },
+      { id: '5', name: 'LetsBuild', city: '1310 La Hulpe', supervisors: [{ nom: 'Dossche', prenom: 'Stéphanie', tel: '014.54.67.54', email: 'stephanie.dossche@letsbuild.com' }] },
+      { id: '6', name: 'Niboo', city: '1170 Watermael-Boitsfort', supervisors: [{ nom: 'Lefever', prenom: 'Sam', tel: '0487 02 79 13', email: 'sam@niboo.com' }] },
+      { id: '7', name: 'Sopra Steria', city: '1050 Bruxelles', supervisors: [{ nom: 'Alvarez Corchete', prenom: 'Roberto', tel: '02.566.60.14', email: 'roberto.alvarez@soprasteria.com' }] }
     ];
 
-    let currentStudentId = null;
-    let currentContactIdForAccept = null;
-    let currentStudentFilter = 'all';
+    let contactsData = [
+      // === 2024-2025 ===
+      { id: 'c1', studentEmail: 'Elie.Skile@student.vinci.be', studentName: 'Elie Skile', year: '2024-2025', companyName: 'La route du papier', contactType: 'À distance', subject: 'Conservation et restauration d’œuvres d’art', supervisor: 'Ile', status: 'accepté', dateConv: '25/11/24', startDate: '5/02/25', offHours: '' },
+      { id: 'c2', studentEmail: 'Basile.Ilot@student.vinci.be', studentName: 'Basile Ilot', year: '2024-2025', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'non suivi', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c3', studentEmail: 'Basile.Frilot@student.vinci.be', studentName: 'Basile Frilot', year: '2024-2025', companyName: 'The Bayard Partnership', contactType: '-', subject: '-', supervisor: '-', status: 'refusé (ne prennent pas de stage)', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c4', studentEmail: 'Arnaud.Dito@student.vinci.be', studentName: 'Arnaud Dito', year: '2024-2025', companyName: 'Sopra Steria', contactType: 'Dans l’entreprise', subject: "L'analyste au centre du développement", supervisor: 'Alvarez Corchete', status: 'accepté', dateConv: '17/11/24', startDate: '5/02/25', offHours: '' },
+      { id: 'c5', studentEmail: 'Arnaud.Dilo@student.vinci.be', studentName: 'Arnaud Dilo', year: '2024-2025', companyName: 'Sopra Steria', contactType: 'Dans l’entreprise', subject: "L'analyste au centre du développement", supervisor: 'Alvarez Corchete', status: 'accepté', dateConv: '17/11/24', startDate: '5/02/25', offHours: '' },
+      { id: 'c6', studentEmail: 'Cedric.Dilot@student.vinci.be', studentName: 'Cédric Dilot', year: '2024-2025', companyName: 'Assyst Europe', contactType: 'Dans l’entreprise', subject: 'ERP : Microsoft Dynamics 366', supervisor: 'Assal', status: 'accepté', dateConv: '23/11/24', startDate: '5/02/25', offHours: '' },
+      { id: 'c7', studentEmail: 'Cedric.Dilot@student.vinci.be', studentName: 'Cédric Dilot', year: '2024-2025', companyName: 'Sopra Steria', contactType: 'Dans l’entreprise', subject: '-', supervisor: '-', status: 'refusé (Choix autre étudiant)', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c8', studentEmail: 'Auristelle.Linot@student.vinci.be', studentName: 'Auristelle Linot', year: '2024-2025', companyName: 'Infrabel', contactType: 'À distance', subject: 'Entretien des rails', supervisor: 'Niboo', status: 'accepté', dateConv: '22/11/24', startDate: '6/02/25', offHours: '' },
+      { id: 'c9', studentEmail: 'Auristelle.Linot@student.vinci.be', studentName: 'Auristelle Linot', year: '2024-2025', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'suspendu', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c10', studentEmail: 'Auristelle.Linot@student.vinci.be', studentName: 'Auristelle Linot', year: '2024-2025', companyName: 'Niboo', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (Choix autre étudiant)', dateConv: '', startDate: '', offHours: '' },
+
+      // === 2025-2026 ===
+      { id: 'c11', studentEmail: 'Jeremy.Demoulin@student.vinci.be', studentName: 'Jeremy Demoulin', year: '2025-2026', companyName: 'Assyst Europe', contactType: 'À distance', subject: 'CRM : Microsoft Dynamics 365 For Sales', supervisor: 'Assal', status: 'accepté', dateConv: '23/11/25', startDate: '4/02/26', offHours: '' },
+      { id: 'c12', studentEmail: 'Arthur.Moulin@student.vinci.be', studentName: 'Arthur Moulin', year: '2025-2026', companyName: 'AXIS SRL', contactType: 'Dans l’entreprise', subject: 'Un métier : chef de projet', supervisor: 'Barn', status: 'accepté', dateConv: '19/10/25', startDate: '29/01/26', offHours: '' },
+      { id: 'c13', studentEmail: 'Hugo.Moulin@student.vinci.be', studentName: 'Hugo Moulin', year: '2025-2026', companyName: 'AXIS SRL', contactType: 'Dans l’entreprise', subject: 'Un métier : chef de projet', supervisor: 'Barn', status: 'accepté', dateConv: '19/10/25', startDate: '29/01/26', offHours: '' },
+      { id: 'c14', studentEmail: 'Aurèle.Mile@student.vinci.be', studentName: 'Aurèle Mile', year: '2025-2026', companyName: 'AXIS SRL', contactType: 'À distance', subject: 'Un métier : chef de projet', supervisor: 'Barn', status: 'accepté', dateConv: '19/10/25', startDate: '29/01/26', offHours: '' },
+      { id: 'c15', studentEmail: 'Frank.Mile@student.vinci.be', studentName: 'Frank Mile', year: '2025-2026', companyName: 'AXIS SRL', contactType: 'À distance', subject: 'Un métier : chef de projet', supervisor: 'Barn', status: 'accepté', dateConv: '19/10/25', startDate: '29/01/26', offHours: '' },
+      { id: 'c16', studentEmail: 'Basile.Dumoulin@student.vinci.be', studentName: 'Basile Dumoulin', year: '2025-2026', companyName: 'AXIS SRL', contactType: 'Dans l’entreprise', subject: '-', supervisor: '-', status: 'refusé (Entretien n’a pas eu lieu)', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c17', studentEmail: 'Basile.Dumoulin@student.vinci.be', studentName: 'Basile Dumoulin', year: '2025-2026', companyName: 'Niboo', contactType: 'Dans l’entreprise', subject: '-', supervisor: '-', status: 'refusé (Entretien n’a pas eu lieu)', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c18', studentEmail: 'Basile.Dumoulin@student.vinci.be', studentName: 'Basile Dumoulin', year: '2025-2026', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (Entretien n’a pas eu lieu)', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c19', studentEmail: 'Axel.Dumoulin@student.vinci.be', studentName: 'Axel Dumoulin', year: '2025-2026', companyName: 'Sopra Steria', contactType: 'À distance', subject: 'sDMS project - Java Development', supervisor: 'Alvarez Corchete', status: 'accepté', dateConv: '17/10/25', startDate: '4/02/26', offHours: '' },
+      { id: 'c20', studentEmail: 'Basile.Frilot@student.vinci.be', studentName: 'Basile Frilot', year: '2025-2026', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (Choix autre étudiant)', dateConv: '', startDate: '', offHours: '' },
+
+      // === 2026-2027 ===
+      { id: 'c21', studentEmail: 'Basile.Ilot@student.vinci.be', studentName: 'Basile Ilot', year: '2026-2027', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (Choix autre étudiant)', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c22', studentEmail: 'Caroline.Delo@student.vinci.be', studentName: 'Caroline Delo', year: '2026-2027', companyName: 'LetsBuild', contactType: 'À distance', subject: 'Un ERP : Odoo', supervisor: 'Dossche', status: 'accepté', dateConv: '9/10/26', startDate: '2/02/27', offHours: 'oui' },
+      { id: 'c23', studentEmail: 'Achille.Skile@student.vinci.be', studentName: 'Achille Skile', year: '2026-2027', companyName: 'Sopra Steria', contactType: 'Dans l’entreprise', subject: 'sDMS project - a complete environment', supervisor: 'Alvarez Corchete', status: 'accepté', dateConv: '2/10/26', startDate: '2/02/27', offHours: 'oui' },
+      { id: 'c24', studentEmail: 'Achille.Skile@student.vinci.be', studentName: 'Achille Skile', year: '2026-2027', companyName: 'Niboo', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (N’ont pas accepté d’avoir un étudiant)', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c25', studentEmail: 'Gaelle.Bode@student.vinci.be', studentName: 'Gaëlle Bode', year: '2026-2027', companyName: 'Assyst Europe', contactType: 'À distance', subject: 'CRM : Microsoft Dynamics 365 For Sales', supervisor: 'Assal', status: 'accepté', dateConv: '12/10/26', startDate: '3/02/27', offHours: 'oui' },
+      { id: 'c26', studentEmail: 'Gaelle.Bode@student.vinci.be', studentName: 'Gaëlle Bode', year: '2026-2027', companyName: 'LetsBuild', contactType: 'À distance', subject: '-', supervisor: '-', status: 'suspendu', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c27', studentEmail: 'Gaelle.Bode@student.vinci.be', studentName: 'Gaëlle Bode', year: '2026-2027', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'suspendu', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c28', studentEmail: 'Gaelle.Bode@student.vinci.be', studentName: 'Gaëlle Bode', year: '2026-2027', companyName: 'Niboo', contactType: 'Dans l’entreprise', subject: '-', supervisor: '-', status: 'refusé (ne prennent pas de stage cette année)', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c29', studentEmail: 'Caroline.Line@student.vinci.be', studentName: 'Caroline Line', year: '2026-2027', companyName: 'Niboo', contactType: 'Dans l’entreprise', subject: '-', supervisor: '-', status: 'refusé (Pas d’intérêt avec l’ERP Odoo)', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c30', studentEmail: 'Caroline.Line@student.vinci.be', studentName: 'Caroline Line', year: '2026-2027', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'non suivi', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c31', studentEmail: 'Caroline.Line@student.vinci.be', studentName: 'Caroline Line', year: '2026-2027', companyName: 'LetsBuild', contactType: 'À distance', subject: '-', supervisor: '-', status: 'pris', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c32', studentEmail: 'Theophile.Le@student.vinci.be', studentName: 'Théophile Le', year: '2026-2027', companyName: 'Sopra Steria', contactType: '-', subject: '-', supervisor: '-', status: 'suspendu', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c33', studentEmail: 'Theophile.Le@student.vinci.be', studentName: 'Théophile Le', year: '2026-2027', companyName: 'Niboo', contactType: '-', subject: '-', supervisor: '-', status: 'suspendu', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c34', studentEmail: 'Theophile.Le@student.vinci.be', studentName: 'Théophile Le', year: '2026-2027', companyName: 'LetsBuild', contactType: '-', subject: '-', supervisor: '-', status: 'suspendu', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c35', studentEmail: 'Theophile.Le@student.vinci.be', studentName: 'Théophile Le', year: '2026-2027', companyName: 'Infrabel ICT Ying Station', contactType: 'À distance', subject: '-', supervisor: 'Cordier Jean-Claude', status: 'accepté', dateConv: '9/10/26', startDate: '2/02/27', offHours: 'oui' },
+      { id: 'c36', studentEmail: 'Achille.Skile@student.vinci.be', studentName: 'Achille Skile', year: '2026-2027', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'pris', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c37', studentEmail: 'Gaelle.Frilot@student.vinci.be', studentName: 'Gaëlle Frilot', year: '2026-2027', companyName: 'Assyst Europe', contactType: 'À distance', subject: '-', supervisor: 'Assal', status: 'accepté', dateConv: '9/10/26', startDate: '2/02/27', offHours: 'oui' },
+      { id: 'c38', studentEmail: 'Basile.Frilot26@student.vinci.be', studentName: 'Basile Frilot', year: '2026-2027', companyName: 'Infrabel ICT Ying Station', contactType: 'À distance', subject: '-', supervisor: 'Cordier Jean-Claude', status: 'accepté', dateConv: '9/10/26', startDate: '2/02/27', offHours: 'oui' },
+      { id: 'c39', studentEmail: 'Basile.Frilot26@student.vinci.be', studentName: 'Basile Frilot', year: '2026-2027', companyName: 'La route du papier', contactType: 'À distance', subject: 'Sujet stage : -', supervisor: 'Ile Emile', status: 'accepté', dateConv: '24/11/2026', startDate: '22/02/2027', offHours: 'en dehors des heures de bureau' },
+      { id: 'c40', studentEmail: 'Basile.Frilot26@student.vinci.be', studentName: 'Basile Frilot', year: '2026-2027', companyName: 'Infrabel', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (suivi de contact)', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c41', studentEmail: 'Basile.Frilot26@student.vinci.be', studentName: 'Basile Frilot', year: '2026-2027', companyName: 'Niboo', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (choix entre plusieurs étudiants)', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c42', studentEmail: 'Basile.Frilot26@student.vinci.be', studentName: 'Basile Frilot', year: '2026-2027', companyName: 'La route du papier', contactType: 'À distance', subject: 'Nouveauté : Base des données', supervisor: 'Cordier Jean-Claude', status: 'accepté', dateConv: '24/11/2026', startDate: '15/02/2027', offHours: 'pendant les heures de bureau' },
+      { id: 'c43', studentEmail: 'Basile.Dumoulin26@student.vinci.be', studentName: 'Basile Dumoulin', year: '2026-2027', companyName: 'Infrabel', contactType: 'À distance', subject: '-', supervisor: '-', status: 'pris', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c44', studentEmail: 'Basile.Dumoulin26@student.vinci.be', studentName: 'Basile Dumoulin', year: '2026-2027', companyName: 'LetsBuild', contactType: 'À distance', subject: '-', supervisor: '-', status: 'pris', dateConv: '', startDate: '', offHours: '' },
+      { id: 'c45', studentEmail: 'Basile.Dumoulin26@student.vinci.be', studentName: 'Basile Dumoulin', year: '2026-2027', companyName: 'Sopra Steria', contactType: 'Dans l’entreprise', subject: '-', supervisor: '-', status: 'pris', dateConv: '', startDate: '', offHours: '' }
+    ];
 
     document.addEventListener('DOMContentLoaded', () => {
       renderLoginPlanning();
+      updateBadges();
       lucide.createIcons();
     });
 
-    function changeAdminAcademicYear(year) {
-      currentAdminAcademicYear = year;
-      document.querySelectorAll('.current-year-label').forEach(el => el.textContent = year);
-      renderStudentsTable(document.getElementById('global-user-search').value);
-      showToast(`Affichage conditionné sur l'année ${year}`);
+    function renderLoginPlanning() {
+      const ue = ueInfoByYear[currentYear] || ueInfoByYear['2024-2025'];
+      document.getElementById('login-ue-title').textContent = ue.title;
+      document.getElementById('login-ue-year').textContent = currentYear;
+      document.getElementById('login-ue-extract').textContent = ue.extract;
+      document.getElementById('login-planning-tbody').innerHTML = ue.planning.map(p => `
+        <tr>
+          <td class="py-1.5 px-3 font-mono font-bold text-blue-600">${p.date}</td>
+          <td class="py-1.5 px-3">${p.label}</td>
+        </tr>
+      `).join('');
     }
 
     function loginAsAdmin() {
@@ -822,15 +365,12 @@
         loginScreen.classList.add('hidden');
         mainApp.classList.remove('hidden');
         setTimeout(() => mainApp.classList.remove('opacity-0'), 50);
-        renderStudentsTable();
-        renderSupervisorsTable();
-        renderUeEditor();
-        setupSearchListeners();
-      }, 400);
+        updateBadges();
+        renderActiveTab();
+      }, 300);
     }
 
     function logout() {
-      renderLoginPlanning();
       const loginScreen = document.getElementById('login-screen');
       const mainApp = document.getElementById('main-app');
       mainApp.classList.add('opacity-0');
@@ -838,373 +378,447 @@
         mainApp.classList.add('hidden');
         loginScreen.classList.remove('hidden', 'pointer-events-none');
         setTimeout(() => loginScreen.classList.remove('opacity-0'), 50);
-      }, 400);
+      }, 300);
+    }
+
+    function changeAdminYear(year) {
+      currentYear = year;
+      document.querySelectorAll('.current-year-label').forEach(el => el.textContent = year);
+      renderLoginPlanning();
+      renderActiveTab();
+      showToast(`Année académique : ${year}`);
     }
 
     function switchTab(tab) {
-      ['view-etudiants', 'view-student-detail', 'view-responsables', 'view-ue-planning', 'view-profile'].forEach(v => {
-        document.getElementById(v).classList.add('hidden');
-      });
-      ['nav-etudiants', 'nav-responsables', 'nav-ue-planning', 'nav-profile'].forEach(n => {
-        const el = document.getElementById(n);
-        if (el) el.classList.remove('active');
+      activeTab = tab;
+      document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+      const nav = document.getElementById(`nav-${tab}`);
+      if (nav) nav.classList.add('active');
+      renderActiveTab();
+    }
+
+    function openStudentProfile(studentId) {
+      selectedStudentId = studentId;
+      activeTab = 'student-profile';
+      document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+      const nav = document.getElementById('nav-students');
+      if (nav) nav.classList.add('active');
+      renderActiveTab();
+    }
+
+    function updateBadges() {
+      document.getElementById('admin-users-badge').textContent = usersList.length;
+      const supCount = companies.reduce((acc, c) => acc + (c.supervisors ? c.supervisors.length : 0), 0);
+      document.getElementById('admin-sup-badge').textContent = supCount;
+    }
+
+    function renderActiveTab() {
+      const q = (document.getElementById('admin-search')?.value || '').trim().toLowerCase();
+      const container = document.getElementById('admin-view-container');
+      if (activeTab === 'students') renderStudentsTab(container, q);
+      else if (activeTab === 'student-profile') renderStudentProfileTab(container);
+      else if (activeTab === 'ue') renderUeTab(container);
+      else if (activeTab === 'users') renderUsersTab(container, q);
+      else if (activeTab === 'supervisors') renderSupervisorsTab(container, q);
+      else if (activeTab === 'profile') renderProfileTab(container);
+      lucide.createIcons();
+    }
+
+    function statusBadgeClass(status) {
+      const s = (status || '').toLowerCase();
+      if (s.startsWith('accept')) return 'bg-emerald-100 text-emerald-800 border border-emerald-200';
+      if (s.startsWith('refus')) return 'bg-rose-100 text-rose-800 border border-rose-200';
+      if (s.startsWith('suspend')) return 'bg-amber-100 text-amber-800 border border-amber-200';
+      return 'bg-blue-50 text-blue-700 border border-blue-200';
+    }
+
+    function renderStudentsTab(container, q) {
+      const students = usersList.filter(u => {
+        if (u.role !== 'Etudiant' || u.academicYear !== currentYear) return false;
+        if (!q) return true;
+        const stContacts = contactsData.filter(c => c.studentEmail === u.email && c.year === currentYear);
+        const contactsText = stContacts.map(c => `${c.companyName} ${c.subject} ${c.supervisor} ${c.status} ${c.contactType || ''} ${c.startDate || ''}`).join(' ');
+        return `${u.nom} ${u.prenom} ${u.email} ${u.phone || ''} ${u.address || ''} ${contactsText}`.toLowerCase().includes(q);
       });
 
-      if (tab === 'etudiants') {
-        document.getElementById('view-etudiants').classList.remove('hidden');
-        document.getElementById('nav-etudiants').classList.add('active');
-        renderStudentsTable();
-      } else if (tab === 'responsables') {
-        document.getElementById('view-responsables').classList.remove('hidden');
-        document.getElementById('nav-responsables').classList.add('active');
-        renderSupervisorsTable();
-      } else if (tab === 'ue-planning') {
-        document.getElementById('view-ue-planning').classList.remove('hidden');
-        document.getElementById('nav-ue-planning').classList.add('active');
-        renderUeEditor();
-      } else if (tab === 'profile') {
-        document.getElementById('view-profile').classList.remove('hidden');
-        document.getElementById('nav-profile').classList.add('active');
+      container.innerHTML = `
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900">Étudiants, contacts & stages (${currentYear})</h1>
+          <p class="text-xs text-slate-500 mt-1">Consultez tous les contacts et stages de chaque étudiant. Cliquez sur le nom d'un étudiant pour ouvrir son profil et modifier ou ajouter ses données personnelles.</p>
+        </div>
+
+        <div class="space-y-4">
+          ${students.length ? students.map(st => {
+            const stContacts = contactsData.filter(c => c.studentEmail === st.email && c.year === currentYear);
+            const acceptedStages = stContacts.filter(c => (c.status || '').toLowerCase().startsWith('accept'));
+
+            return `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-xs shadow-sm">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <button onclick="openStudentProfile('${st.id}')" class="font-extrabold text-sm text-slate-900 hover:text-blue-600 underline decoration-blue-300 underline-offset-4 text-left">
+                      ${st.nom} ${st.prenom}
+                    </button>
+                    <span class="text-blue-600 font-semibold">${st.email}</span>
+                    ${st.phone ? `<span class="text-slate-600 font-mono">· ${st.phone}</span>` : ''}
+                    ${st.address ? `<span class="text-slate-600">· ${st.address}</span>` : ''}
+                    <span class="text-slate-400">· 1ère connexion : ${st.firstLogin}</span>
+                  </div>
+                  <button onclick="openStudentProfile('${st.id}')" class="self-start lg:self-auto px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-600 text-amber-800 hover:text-white border border-amber-200 hover:border-amber-600 font-bold transition-colors flex items-center gap-1.5">
+                    <i data-lucide="user-cog" class="w-3.5 h-3.5"></i> Profil & encodage données
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <div>
+                    <p class="font-bold text-slate-700 mb-1.5">Stage(s) accepté(s) (${acceptedStages.length}) :</p>
+                    ${acceptedStages.length
+                      ? `<div class="space-y-2">
+                           ${acceptedStages.map(acc => `
+                             <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+                               <div class="font-bold text-slate-900">${acc.companyName} <span class="text-[10px] font-normal text-slate-500">(${acc.contactType || '-'})</span></div>
+                               <div class="text-slate-700">${acc.subject || '-'}</div>
+                               <div class="text-[11px] text-slate-600">Resp. : <strong>${acc.supervisor || '-'}</strong> · Conv. : <strong>${acc.dateConv || '-'}</strong> · Début : <strong>${acc.startDate || '-'}</strong></div>
+                               ${acc.offHours ? `<div class="text-[10px] text-emerald-800 font-semibold">Horaires / bureau : ${acc.offHours}</div>` : ''}
+                             </div>
+                           `).join('')}
+                         </div>`
+                      : `<p class="text-slate-400 italic">Aucun stage accepté sur ${currentYear}.</p>`}
+                  </div>
+                  <div>
+                    <p class="font-bold text-slate-700 mb-1.5">Tous les contacts pris (${stContacts.length}) :</p>
+                    ${stContacts.length
+                      ? `<ul class="space-y-1.5">
+                           ${stContacts.map(ct => `
+                             <li class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                               <div class="space-y-0.5">
+                                 <div><strong>${ct.companyName}</strong> ${ct.contactType && ct.contactType !== '-' ? `<span class="text-[10px] text-slate-500">(${ct.contactType})</span>` : ''}</div>
+                                 <div class="text-[11px] text-slate-600">${ct.subject && ct.subject !== '-' ? ct.subject : 'Sujet : -'}${ct.supervisor && ct.supervisor !== '-' ? ` · Resp. : ${ct.supervisor}` : ''}${ct.startDate ? ` · Début : ${ct.startDate}` : ''}</div>
+                               </div>
+                               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold self-start sm:self-center flex-shrink-0 ${statusBadgeClass(ct.status)}">${ct.status}</span>
+                             </li>
+                           `).join('')}
+                         </ul>`
+                      : `<p class="text-slate-400 italic">Aucun contact encodé sur ${currentYear}.</p>`}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('') : `
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-400 italic">
+              Aucun étudiant trouvé pour ${currentYear}.
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderStudentProfileTab(container) {
+      const student = usersList.find(u => u.id === selectedStudentId);
+      if (!student) {
+        activeTab = 'students';
+        return renderActiveTab();
       }
-      lucide.createIcons();
+
+      const stContacts = contactsData.filter(c => c.studentEmail === student.email);
+      const acceptedStages = stContacts.filter(c => (c.status || '').toLowerCase().startsWith('accept'));
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Fiche profil étudiant</span>
+            <h1 class="text-2xl font-extrabold text-slate-900">${student.nom} ${student.prenom}</h1>
+          </div>
+          <button onclick="switchTab('students')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-2">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Retour à Étudiants & Stages
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <form onsubmit="saveStudentData(event, '${student.id}')" class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 space-y-4 text-xs shadow-sm">
+            <h2 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+              <i data-lucide="user-cog" class="w-4 h-4 text-amber-600"></i> Modifier ou ajouter les données de l'étudiant
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Nom</label>
+                <input id="st-nom" value="${escapeAttr(student.nom)}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-900 font-semibold" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Prénom</label>
+                <input id="st-prenom" value="${escapeAttr(student.prenom)}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-900 font-semibold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Adresse mail</label>
+                <input id="st-email" type="email" value="${escapeAttr(student.email)}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-blue-700 font-medium" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Téléphone</label>
+                <input id="st-phone" type="text" value="${escapeAttr(student.phone || '')}" placeholder="ex: 0470 12 34 56" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block font-bold text-slate-700 mb-1">Adresse postale</label>
+                <input id="st-address" type="text" value="${escapeAttr(student.address || '')}" placeholder="Rue, numéro, code postal, ville" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Année académique</label>
+                <select id="st-year" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 font-semibold">
+                  <option value="2024-2025" ${student.academicYear === '2024-2025' ? 'selected' : ''}>2024-2025</option>
+                  <option value="2025-2026" ${student.academicYear === '2025-2026' ? 'selected' : ''}>2025-2026</option>
+                  <option value="2026-2027" ${student.academicYear === '2026-2027' ? 'selected' : ''}>2026-2027</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold flex items-center gap-2">
+                <i data-lucide="save" class="w-4 h-4"></i> Enregistrer les données de l'étudiant
+              </button>
+            </div>
+          </form>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 text-xs shadow-sm">
+            <h2 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-3">Informations & démarches</h2>
+            <div class="space-y-2 text-slate-700">
+              <p><strong>Rôle :</strong> ${student.role}</p>
+              <p><strong>Cohorte :</strong> ${student.academicYear || '-'}</p>
+              <p><strong>Email :</strong> <span class="text-blue-600">${student.email || '-'}</span></p>
+              <p><strong>Téléphone :</strong> ${student.phone || '<span class="italic text-slate-400">Non renseigné</span>'}</p>
+              <p><strong>Adresse :</strong> ${student.address || '<span class="italic text-slate-400">Non renseignée</span>'}</p>
+              <p><strong>1ère connexion :</strong> ${student.firstLogin || '-'}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100">
+              <h3 class="font-bold text-slate-800 mb-2">Stage(s) accepté(s) (${acceptedStages.length})</h3>
+              ${acceptedStages.length
+                ? `<div class="space-y-2">
+                     ${acceptedStages.map(acc => `
+                       <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                         <div class="font-bold text-slate-900">${acc.companyName} <span class="text-[10px] font-mono text-slate-500">(${acc.year})</span></div>
+                         <div class="text-slate-700 mt-0.5">${acc.subject || '-'}</div>
+                         <div class="text-[11px] text-slate-500 mt-1">Resp. : ${acc.supervisor || '-'} · Conv. : ${acc.dateConv || '-'} · Début : ${acc.startDate || '-'}</div>
+                       </div>
+                     `).join('')}
+                   </div>`
+                : `<p class="text-slate-400 italic">Aucun stage accepté.</p>`}
+            </div>
+
+            <div class="pt-3 border-t border-slate-100">
+              <h3 class="font-bold text-slate-800 mb-2">Historique des contacts (${stContacts.length})</h3>
+              ${stContacts.length ? `
+                <ul class="space-y-1.5">
+                  ${stContacts.map(ct => `
+                    <li class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                      <div class="font-bold text-slate-900">${ct.companyName} <span class="text-[10px] font-mono text-slate-400">(${ct.year})</span></div>
+                      <div class="text-[11px] text-slate-600">${ct.subject || '-'} · <span class="font-semibold text-blue-700">${ct.status}</span></div>
+                    </li>
+                  `).join('')}
+                </ul>
+              ` : `<p class="text-slate-400 italic">Aucune démarche enregistrée.</p>`}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
-    function renderStudentsTable(query = '') {
-      const tbody = document.getElementById('students-table-body');
-      tbody.innerHTML = '';
-      const q = query.toLowerCase();
-
-      const byYear = studentsData.filter(s => s.academicYear === currentAdminAcademicYear);
-
-      const filtered = byYear.filter(s => {
-        const matchFilter = currentStudentFilter === 'all' 
-          || (currentStudentFilter === 'accepted' && s.stage !== null)
-          || (currentStudentFilter === 'searching' && s.stage === null);
-        const matchQuery = !q || s.name.toLowerCase().includes(q) || s.email.toLowerCase().includes(q) || (s.stage && s.stage.company.toLowerCase().includes(q));
-        return matchFilter && matchQuery;
-      });
-
-      document.getElementById('students-count-badge').textContent = byYear.length;
-      document.getElementById('students-results-count').textContent = `${filtered.length} étudiant${filtered.length > 1 ? 's' : ''}`;
-
-      filtered.forEach(s => {
-        const tr = document.createElement('tr');
-        tr.className = "hover:bg-blue-50/40 transition-colors";
-        tr.innerHTML = `
-          <td class="py-4 px-6 font-mono font-bold text-blue-600">${s.academicYear}</td>
-          <td class="py-4 px-4 font-bold text-slate-900">${s.name}</td>
-          <td class="py-4 px-4 text-blue-600 font-medium">${s.email}</td>
-          <td class="py-4 px-4 text-slate-600">${s.firstLogin}</td>
-          <td class="py-4 px-4 font-semibold text-slate-700">${s.contacts.length} contact(s)</td>
-          <td class="py-4 px-4">
-            ${s.stage 
-              ? `<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px]">Accepté (${s.stage.company})</span>`
-              : `<span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-bold text-[11px]">En recherche</span>`
-            }
-          </td>
-          <td class="py-4 px-6 text-right">
-            <button onclick="openStudentDetail('${s.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-blue-600 text-white font-semibold text-[11px] transition-colors">
-              <i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Consulter / Modifier
-            </button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-      lucide.createIcons();
-    }
-
-    function filterStudents(type) {
-      currentStudentFilter = type;
-      renderStudentsTable(document.getElementById('global-user-search').value);
-    }
-
-    function openStudentDetail(studentId) {
-      currentStudentId = studentId;
-      const student = studentsData.find(s => s.id === studentId);
+    function saveStudentData(e, studentId) {
+      e.preventDefault();
+      const student = usersList.find(u => u.id === studentId);
       if (!student) return;
 
-      document.getElementById('view-etudiants').classList.add('hidden');
-      document.getElementById('view-student-detail').classList.remove('hidden');
+      const oldEmail = student.email;
+      student.nom = document.getElementById('st-nom').value.trim();
+      student.prenom = document.getElementById('st-prenom').value.trim();
+      student.email = document.getElementById('st-email').value.trim();
+      student.phone = document.getElementById('st-phone').value.trim();
+      student.address = document.getElementById('st-address').value.trim();
+      student.academicYear = document.getElementById('st-year').value;
 
-      document.getElementById('detail-student-name').textContent = student.name;
-      document.getElementById('detail-student-year').textContent = student.academicYear;
-      document.getElementById('detail-student-email').textContent = student.email;
-      document.getElementById('detail-student-issu').textContent = student.academicYear;
-      document.getElementById('detail-student-firstlogin').textContent = student.firstLogin;
-
-      const stageCard = document.getElementById('detail-stage-card');
-      if (student.stage) {
-        stageCard.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-              <h2 class="text-sm font-bold text-emerald-700 flex items-center gap-2">
-                <i data-lucide="award" class="w-4 h-4"></i> Stage Accepté (${student.academicYear}) : ${student.stage.company}
-              </h2>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Convention : ${student.stage.dateConv}</span>
-            </div>
-            <p class="text-xs text-slate-700 font-semibold mb-3">Sujet : "${student.stage.subject}"</p>
-            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70 text-xs">
-              <span class="text-[10px] font-bold text-slate-400 uppercase block">Responsable stage</span>
-              <span class="font-bold text-slate-800">${student.stage.supervisorName}</span>
-            </div>
-          </div>
-        `;
-      } else {
-        stageCard.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-6">
-            <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mb-2">
-              <i data-lucide="clock" class="w-5 h-5"></i>
-            </div>
-            <h3 class="text-sm font-bold text-slate-800">Aucun stage accepté pour ${student.academicYear}</h3>
-          </div>
-        `;
-      }
-
-      const tbody = document.getElementById('detail-contacts-tbody');
-      tbody.innerHTML = '';
-
-      student.contacts.forEach(c => {
-        const tr = document.createElement('tr');
-        tr.className = "hover:bg-slate-50/80";
-        tr.innerHTML = `
-          <td class="py-3.5 px-4 font-bold text-slate-900">${c.company}</td>
-          <td class="py-3.5 px-4 font-semibold text-slate-700">${c.status}</td>
-          <td class="py-3.5 px-4 text-slate-600">${c.type || '-'}</td>
-          <td class="py-3.5 px-4">
-            <input type="text" value="${c.subject}" onchange="quickUpdateAdminContactSubject('${c.id}', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs text-slate-800 focus:border-blue-500 focus:outline-none">
-          </td>
-          <td class="py-3.5 px-4 text-slate-600">${c.dateConv || '-'}</td>
-          <td class="py-3.5 px-4 text-slate-700 font-medium">${c.supervisor || '-'}</td>
-          <td class="py-3.5 px-4 text-right space-x-1">
-            ${c.status !== 'accepté' ? `
-              <button onclick="openAdminAcceptModal('${c.id}')" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px]">Valider Stage</button>
-            ` : '<span class="text-emerald-600 font-semibold text-[11px]">Validé</span>'}
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      lucide.createIcons();
-    }
-
-    function quickUpdateAdminContactSubject(contactId, newSubject) {
-      const student = studentsData.find(s => s.id === currentStudentId);
-      const contact = student.contacts.find(c => c.id === contactId);
-      if (contact) {
-        contact.subject = newSubject;
-        if (contact.status === 'accepté' && student.stage) {
-          student.stage.subject = newSubject;
+      contactsData.forEach(c => {
+        if (c.studentEmail === oldEmail) {
+          c.studentEmail = student.email;
+          c.studentName = `${student.prenom} ${student.nom}`;
         }
-        showToast('Sujet de stage mis à jour !');
-      }
+      });
+
+      renderActiveTab();
+      showToast(`Données mises à jour pour ${student.nom} ${student.prenom}.`);
     }
 
-    function saveAdminProfileQuickEdit() {
-      const newName = document.getElementById('edit-admin-name').value.trim();
-      if (newName) {
-        document.getElementById('admin-profile-header-name').textContent = newName;
-        document.getElementById('topbar-admin-name').textContent = newName;
-        showToast('Données personnelles administratives enregistrées !');
-      }
+    function renderUeTab(container) {
+      const ue = ueInfoByYear[currentYear] || { title: '', extract: '', planning: [] };
+      container.innerHTML = `
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900">Fiche UE & Planning (${currentYear})</h1>
+          <p class="text-xs text-slate-500 mt-1">Mise à jour de l'extrait de la fiche UE et du planning de l'année académique.</p>
+        </div>
+
+        <form onsubmit="saveUe(event)" class="bg-white rounded-2xl border border-slate-200 p-6 max-w-3xl space-y-4 text-xs shadow-sm">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Intitulé de l'UE</label>
+            <input id="ue-title" value="${escapeAttr(ue.title)}" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Extrait de la fiche UE</label>
+            <textarea id="ue-extract" rows="3" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5">${ue.extract}</textarea>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Planning (1 ligne par séance : JJ/MM | Description)</label>
+            <textarea id="ue-planning" rows="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-mono">${ue.planning.map(p => `${p.date} | ${p.label}`).join('\n')}</textarea>
+          </div>
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold">
+            Enregistrer pour ${currentYear}
+          </button>
+        </form>
+      `;
     }
 
-    function openAdminAddContactModal() {
-      const student = studentsData.find(s => s.id === currentStudentId);
-      document.getElementById('modal-student-target').textContent = `Encodage (${student.academicYear}) pour : ${student.name}`;
-      document.getElementById('admin-contact-modal').classList.remove('modal-closed');
-      document.getElementById('admin-contact-modal').classList.add('modal-open');
-    }
-
-    function closeAdminAddContactModal() {
-      document.getElementById('admin-contact-modal').classList.remove('modal-open');
-      document.getElementById('admin-contact-modal').classList.add('modal-closed');
-    }
-
-    function submitAdminContactForStudent(e) {
+    function saveUe(e) {
       e.preventDefault();
-      const student = studentsData.find(s => s.id === currentStudentId);
-      student.contacts.unshift({
-        id: 'ct' + Date.now(),
-        company: document.getElementById('admin-c-company').value,
-        type: document.getElementById('admin-c-type').value,
-        subject: document.getElementById('admin-c-subject').value,
-        status: document.getElementById('admin-c-status').value,
-        dateConv: '',
-        supervisor: ''
-      });
-      closeAdminAddContactModal();
-      openStudentDetail(currentStudentId);
-      showToast(`Contact encodé pour ${student.name}`);
-    }
+      const title = document.getElementById('ue-title').value.trim();
+      const extract = document.getElementById('ue-extract').value.trim();
+      const planning = document.getElementById('ue-planning').value
+        .split('\n')
+        .map(l => l.trim())
+        .filter(Boolean)
+        .map(line => {
+          const [date, ...rest] = line.split('|');
+          return { date: (date || '').trim(), label: rest.join('|').trim() };
+        });
 
-    function openAdminAcceptModal(contactId) {
-      currentContactIdForAccept = contactId;
-      const student = studentsData.find(s => s.id === currentStudentId);
-      const contact = student.contacts.find(c => c.id === contactId);
-      document.getElementById('admin-final-subject').value = contact.subject;
-      document.getElementById('admin-accept-modal').classList.remove('modal-closed');
-      document.getElementById('admin-accept-modal').classList.add('modal-open');
-    }
-
-    function closeAdminAcceptModal() {
-      document.getElementById('admin-accept-modal').classList.remove('modal-open');
-      document.getElementById('admin-accept-modal').classList.add('modal-closed');
-    }
-
-    function confirmAdminStageAcceptance() {
-      const student = studentsData.find(s => s.id === currentStudentId);
-      const contact = student.contacts.find(c => c.id === currentContactIdForAccept);
-      
-      contact.status = 'accepté';
-      contact.subject = document.getElementById('admin-final-subject').value;
-      contact.dateConv = document.getElementById('admin-conv-date').value;
-      contact.supervisor = document.getElementById('admin-sup-name').value;
-
-      student.contacts.forEach(c => {
-        if (c.id !== contact.id && !c.status.startsWith('refusé')) c.status = 'suspendu';
-      });
-
-      student.stage = {
-        company: contact.company,
-        subject: contact.subject,
-        dateConv: contact.dateConv,
-        supervisorName: contact.supervisor
-      };
-
-      closeAdminAcceptModal();
-      openStudentDetail(currentStudentId);
-      showToast(`Stage validé pour ${student.name} !`);
-    }
-
-    function renderSupervisorsTable(query = '') {
-      const tbody = document.getElementById('supervisors-table-body');
-      tbody.innerHTML = '';
-      const q = query.toLowerCase();
-
-      const filtered = supervisorsExcel.filter(s => {
-        return !q 
-          || s.nom.toLowerCase().includes(q)
-          || s.prenom.toLowerCase().includes(q)
-          || s.entreprise.toLowerCase().includes(q)
-          || s.email.toLowerCase().includes(q);
-      });
-
-      document.getElementById('supervisors-count-badge').textContent = supervisorsExcel.length;
-      document.getElementById('supervisors-total-badge').textContent = `${filtered.length} responsable${filtered.length > 1 ? 's' : ''}`;
-
-      filtered.forEach(s => {
-        const tr = document.createElement('tr');
-        tr.className = "hover:bg-blue-50/40 transition-colors";
-        tr.innerHTML = `
-          <td class="py-4 px-6 font-bold text-slate-900">${s.nom}</td>
-          <td class="py-4 px-4 font-semibold text-slate-800">${s.prenom}</td>
-          <td class="py-4 px-4 font-semibold text-blue-600">${s.tel}</td>
-          <td class="py-4 px-4"><a href="mailto:${s.email}" class="text-blue-600 hover:underline font-medium">${s.email}</a></td>
-          <td class="py-4 px-6 font-bold text-slate-700">${s.entreprise}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function renderUeEditor() {
-      document.getElementById('edit-ue-title').value = ueData.title;
-      document.getElementById('edit-ue-year').value = ueData.year;
-      document.getElementById('edit-ue-ects').value = ueData.ects;
-      document.getElementById('edit-ue-description').value = ueData.description;
-
-      const tbody = document.getElementById('admin-planning-tbody');
-      tbody.innerHTML = '';
-
-      ueData.planning.forEach((item, index) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="py-2.5 px-4">
-            <input type="text" value="${item.date}" onchange="ueData.planning[${index}].date = this.value" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 font-mono font-bold text-blue-600 text-xs">
-          </td>
-          <td class="py-2.5 px-4">
-            <input type="text" value="${item.activity}" onchange="ueData.planning[${index}].activity = this.value" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-800">
-          </td>
-          <td class="py-2.5 px-4">
-            <label class="inline-flex items-center gap-2 cursor-pointer text-xs text-slate-600">
-              <input type="checkbox" ${item.highlight ? 'checked' : ''} onchange="ueData.planning[${index}].highlight = this.checked" class="rounded text-amber-500">
-              <span>Important (ambre)</span>
-            </label>
-          </td>
-          <td class="py-2.5 px-4 text-right">
-            <button onclick="removePlanningRow(${index})" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-      lucide.createIcons();
-    }
-
-    function addPlanningRow() {
-      ueData.planning.push({ date: '15/01', activity: 'Nouvelle séance', highlight: false });
-      renderUeEditor();
-    }
-
-    function removePlanningRow(index) {
-      ueData.planning.splice(index, 1);
-      renderUeEditor();
-    }
-
-    function saveUeAndPlanning() {
-      const yearVal = document.getElementById('edit-ue-year').value.trim();
-      if (!/^\d{4}-\d{4}$/.test(yearVal)) {
-        showToast('Format d\'année invalide : utilisez aaaa-aaaa (ex: 2026-2027)');
-        return;
-      }
-      ueData.title = document.getElementById('edit-ue-title').value;
-      ueData.year = yearVal;
-      ueData.ects = document.getElementById('edit-ue-ects').value;
-      ueData.description = document.getElementById('edit-ue-description').value;
+      ueInfoByYear[currentYear] = { title, extract, planning };
       renderLoginPlanning();
-      showToast(`Fiche UE et planning (${ueData.year}) publiés !`);
+      showToast(`UE & planning enregistrés pour ${currentYear}.`);
     }
 
-    function renderLoginPlanning() {
-      document.getElementById('login-ue-title').textContent = ueData.title;
-      document.getElementById('login-ue-year').textContent = ueData.year;
-      const tbody = document.getElementById('login-planning-tbody');
-      tbody.innerHTML = '';
-
-      ueData.planning.forEach(p => {
-        const tr = document.createElement('tr');
-        tr.className = "hover:bg-slate-100/60";
-        tr.innerHTML = `
-          <td class="py-2 px-3 font-bold font-mono text-blue-600">${p.date}</td>
-          <td class="py-2 px-3 ${p.highlight ? 'font-semibold text-amber-700' : ''}">${p.activity}</td>
-        `;
-        tbody.appendChild(tr);
+    function renderUsersTab(container, q) {
+      const filtered = usersList.filter(u => {
+        const roleOk = userRoleFilter === 'all' || u.role === userRoleFilter;
+        const qOk = !q || `${u.nom} ${u.prenom} ${u.email} ${u.role} ${u.academicYear}`.toLowerCase().includes(q);
+        return roleOk && qOk;
       });
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-2xl font-extrabold text-slate-900">Recherche sur les utilisateurs (${filtered.length})</h1>
+          </div>
+          <div class="flex gap-2 text-xs">
+            ${['all', 'Etudiant', 'Professeur', 'Administratif'].map(r => `
+              <button onclick="userRoleFilter='${r}'; renderActiveTab();" class="px-3 py-1.5 rounded-xl font-bold ${userRoleFilter === r ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-700'}">
+                ${r === 'all' ? 'Tous' : r}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-500">
+                <th class="py-3.5 px-4">Nom</th>
+                <th class="py-3.5 px-4">Prénom</th>
+                <th class="py-3.5 px-4">Rôle</th>
+                <th class="py-3.5 px-4">Année</th>
+                <th class="py-3.5 px-4">Email</th>
+                <th class="py-3.5 px-4 text-right">1ère connexion</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${filtered.map(u => `
+                <tr class="hover:bg-blue-50/40">
+                  <td class="py-3 px-4 font-bold text-slate-900">
+                    ${u.role === 'Etudiant'
+                      ? `<button onclick="openStudentProfile('${u.id}')" class="font-bold text-slate-900 hover:text-blue-600 underline decoration-blue-300 underline-offset-4">${u.nom}</button>`
+                      : u.nom}
+                  </td>
+                  <td class="py-3 px-4">${u.prenom}</td>
+                  <td class="py-3 px-4">${u.role}</td>
+                  <td class="py-3 px-4 font-mono">${u.academicYear || '-'}</td>
+                  <td class="py-3 px-4 text-blue-600">${u.email}</td>
+                  <td class="py-3 px-4 text-right font-mono text-slate-500">${u.firstLogin}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
     }
 
-    function setupSearchListeners() {
-      document.getElementById('global-user-search').addEventListener('input', (e) => {
-        switchTab('etudiants');
-        renderStudentsTable(e.target.value);
+    function renderSupervisorsTab(container, q) {
+      const list = [];
+      companies.forEach(c => {
+        (c.supervisors || []).forEach(s => {
+          const text = `${s.nom} ${s.prenom} ${c.name} ${c.city} ${s.tel} ${s.email}`.toLowerCase();
+          if (!q || text.includes(q)) list.push({ company: c.name, city: c.city, ...s });
+        });
       });
-      document.getElementById('supervisor-search').addEventListener('input', (e) => {
-        renderSupervisorsTable(e.target.value);
-      });
+
+      container.innerHTML = `
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900">Coordonnées des responsables de stage (${list.length})</h1>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase text-slate-500">
+                <th class="py-3.5 px-4">Responsable</th>
+                <th class="py-3.5 px-4">Entreprise</th>
+                <th class="py-3.5 px-4">Téléphone</th>
+                <th class="py-3.5 px-4">Email</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${list.map(item => `
+                <tr class="hover:bg-blue-50/40">
+                  <td class="py-3 px-4 font-bold text-slate-900">${item.nom} ${item.prenom}</td>
+                  <td class="py-3 px-4">${item.company} (${item.city})</td>
+                  <td class="py-3 px-4 font-mono">${item.tel || '-'}</td>
+                  <td class="py-3 px-4"><a href="mailto:${item.email}" class="text-blue-600 underline">${item.email || '-'}</a></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderProfileTab(container) {
+      container.innerHTML = `
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900">Mes données personnelles</h1>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 max-w-xl space-y-2 text-xs shadow-sm">
+          <p><strong>Nom :</strong> Lancaster Annouck</p>
+          <p><strong>Email :</strong> <span class="text-blue-600">Annouck.Lancaster@vinci.be</span></p>
+          <p><strong>Rôle :</strong> Administratif</p>
+          <p><strong>Date de première connexion :</strong> 10/10/24</p>
+        </div>
+      `;
     }
 
     function toggleDropdown(id) {
-      const target = document.getElementById(id);
-      if (target) target.classList.toggle('hidden');
+      document.getElementById(id).classList.toggle('hidden');
     }
 
-    function showToast(message) {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      toast.className = "bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 border border-white/10";
-      toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i><span>${message}</span>`;
-      container.appendChild(toast);
-      lucide.createIcons();
-      setTimeout(() => toast.remove(), 3500);
+    function escapeAttr(str) {
+      return String(str || '').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, type = 'success') {
+      const c = document.getElementById('toast-container');
+      const d = document.createElement('div');
+      d.className = `${type === 'success' ? 'bg-slate-900' : 'bg-blue-600'} text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl`;
+      d.textContent = msg;
+      c.appendChild(d);
+      setTimeout(() => d.remove(), 3000);
     }
   </script>
 </body>
