@@ -685,6 +685,7 @@ const DATA_STATS = [{"year": "2023-2024", "found": 105, "notFound": 10, "total":
                 <th class="py-3.5 px-4">Rôle</th>
                 <th class="py-3.5 px-4">Année</th>
                 <th class="py-3.5 px-4">Email</th>
+                <th class="py-3.5 px-4">Stage</th>
                 <th class="py-3.5 px-4 text-right">1ère connexion</th>
               </tr>
             </thead>
@@ -700,6 +701,7 @@ const DATA_STATS = [{"year": "2023-2024", "found": 105, "notFound": 10, "total":
                   <td class="py-3 px-4">${u.role}</td>
                   <td class="py-3 px-4 font-mono">${u.academicYear || '-'}</td>
                   <td class="py-3 px-4 text-blue-600">${u.email}</td>
+                  <td class="py-3 px-4">${u.role !== 'Etudiant' ? '<span class="text-slate-300">-</span>' : contactsData.some(c => c.studentId === u.id && c.state === 'accepté') ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[10px]">trouvé (${contactsData.filter(c => c.studentId === u.id && c.state === 'accepté').map(c => c.year).join(', ')})</span>` : '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-bold text-[10px]">pas encore</span>'}</td>
                   <td class="py-3 px-4 text-right font-mono text-slate-500">${u.firstLogin}</td>
                 </tr>
               `).join('')}

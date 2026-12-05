@@ -200,10 +200,10 @@
           <div class="user-avatar relative">
             <button onclick="toggleDropdown('profile-dropdown')" class="flex items-center gap-3 p-1.5 rounded-full hover:bg-slate-100 transition-colors">
               <div class="w-11 h-11 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-bold text-base flex items-center justify-center ring-2 ring-blue-500/30">
-                ES
+                CL
               </div>
               <div class="hidden sm:flex flex-col text-left pr-1">
-                <span id="topbar-user-name" class="text-sm font-bold text-slate-800 leading-none">Elle Skile</span>
+                <span id="topbar-user-name" class="text-sm font-bold text-slate-800 leading-none">Caroline Line</span>
                 <span class="text-xs text-blue-600 font-semibold mt-1">Étudiant</span>
               </div>
               <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 hidden sm:block"></i>
@@ -211,8 +211,8 @@
 
             <div id="profile-dropdown" class="hidden absolute right-0 mt-3 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 p-2.5 z-50">
               <div class="px-3.5 py-2.5 border-b border-slate-100 mb-1">
-                <p class="text-sm font-bold text-slate-800">Skile Elle</p>
-                <p class="text-xs text-blue-600 font-semibold">Elle.Skile@student.vinci.be</p>
+                <p class="text-sm font-bold text-slate-800">Line Caroline</p>
+                <p class="text-xs text-blue-600 font-semibold">Caroline.Line@student.vinci.be</p>
               </div>
               <button onclick="switchTab('profile'); toggleDropdown('profile-dropdown');" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-semibold text-blue-600 hover:bg-blue-50 rounded-xl transition-colors text-left">
                 <i data-lucide="user" class="w-4 h-4"></i> Mon Profil & Données
@@ -277,9 +277,9 @@
 
           <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex items-center gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-extrabold text-lg flex items-center justify-center">ES</div>
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-extrabold text-lg flex items-center justify-center">CL</div>
               <div>
-                <p class="text-lg font-bold text-slate-900">Skile Elle</p>
+                <p class="text-lg font-bold text-slate-900">Line Caroline</p>
                 <p class="text-sm text-slate-500">Étudiant · Bloc 2 · <span class="current-year-label">2026-2027</span></p>
                 <p class="text-xs font-semibold text-emerald-700 mt-1">Stage d'observation à faire cette année</p>
               </div>
@@ -318,13 +318,10 @@
         <div id="view-profile" class="hidden space-y-6 max-w-5xl">
           <div class="flex items-center justify-between border-b border-slate-200 pb-4 flex-wrap gap-3">
             <div>
-              <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">Mon Profil</h1>
-              <p class="text-sm text-slate-500 mt-1">Données issues du registre HE Vinci.</p>
+              <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">Mon Profil & Données</h1>
+              <p class="text-sm text-slate-500 mt-1">Données issues du domaine Vinci : elles ne se modifient pas ici.</p>
             </div>
             <div class="flex items-center gap-2.5">
-              <button onclick="saveProfileQuickEdit()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold flex items-center gap-2 transition-colors">
-                <i data-lucide="save" class="w-4 h-4"></i> Enregistrer
-              </button>
               <button onclick="switchTab('contacts')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold flex items-center gap-2 transition-colors">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i> Retour au tableau
               </button>
@@ -333,10 +330,10 @@
 
           <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-5">
             <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-extrabold text-2xl flex items-center justify-center ring-4 ring-blue-500/10">
-              ES
+              CL
             </div>
             <div>
-              <h2 id="profile-header-name" class="text-2xl font-bold text-slate-900">Skile Elle</h2>
+              <h2 id="profile-header-name" class="text-2xl font-bold text-slate-900">Line Caroline</h2>
               <div class="flex items-center gap-2 mt-1 flex-wrap">
                 <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-600 border border-blue-100 font-semibold text-xs">Étudiant</span>
                 <span class="text-sm text-slate-500">· Haute École Léonard de Vinci · 2026-2027</span>
@@ -351,11 +348,11 @@
               </h3>
               <div>
                 <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Nom & Prénom</label>
-                <input type="text" id="edit-profile-name" value="Skile Elle" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800">
+                <p id="edit-profile-name" class="text-sm font-bold text-slate-800">Line Caroline</p>
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Adresse de courriel (Domaine Vinci)</label>
-                <p class="text-sm font-medium text-blue-600">Elle.Skile@student.vinci.be</p>
+                <p class="text-sm font-medium text-blue-600">Caroline.Line@student.vinci.be</p>
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Rôle & Cohorte</label>
@@ -369,7 +366,7 @@
               </h3>
               <div>
                 <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Date de première connexion</label>
-                <p class="text-sm font-semibold text-slate-800">25/09/24</p>
+                <p class="text-sm font-semibold text-slate-800">25/09/2026</p>
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Dernier accès au site</label>
@@ -545,83 +542,9 @@
   <script>
     let currentAcademicYear = '2026-2027';
 
-    let companies = [
-      {
-        id: '1', name: 'Assyst Europe', keyword: '', phone: '02.609.25.00', email: '',
-        address: 'Avenue du Japon, 1/B9', city: "1420 Braine-l'Alleud", domain: 'assyst-europe.com',
-        supervisors: [
-          { nom: 'Assal', prenom: 'Farid', tel: '0474 39 69 09', email: 'f.assal@assyst-europe.com' }
-        ]
-      },
-      {
-        id: '2', name: 'AXIS SRL', keyword: '', phone: '02 752 17 60', email: '',
-        address: "Avenue de l'Hélianthe, 63", city: '1180 Uccle', domain: 'axis.be',
-        supervisors: [
-          { nom: 'Barn', prenom: 'Henri', tel: '02 752 17 60', email: 'h.barn@axis.be' }
-        ]
-      },
-      {
-        id: '3', name: 'Infrabel', keyword: '', phone: '02 525 22 11', email: '',
-        address: 'Rue Bara, 135', city: '1070 Bruxelles', domain: 'infrabel.be',
-        supervisors: [
-          { nom: 'Cordier', prenom: 'Jean-Claude', tel: '0456 678 567', email: 'jeanclaude.cordier@INFRABEL.BE' },
-          { nom: 'Bokiau', prenom: 'Louis', tel: '0456687765', email: 'louis.bokiau@infrabel.be' }
-        ]
-      },
-      {
-        id: '4', name: 'La route du papier', keyword: '', phone: '02 586 16 65', email: 'hr@laroutedupapier.com',
-        address: 'Avenue des Mimosas, 83', city: '1150 Woluwe-Saint-Pierre', domain: 'laroutedupapier.com',
-        supervisors: [
-          { nom: 'Ile', prenom: 'Emile', tel: '0489 32 16 54', email: 'emile.ile@laroutedupapier.com' }
-        ]
-      },
-      {
-        id: '5', name: 'LetsBuild', keyword: '', phone: '', email: 'hr@letsbuild.be',
-        address: 'Chaussée de Bruxelles, 135A', city: '1310 La Hulpe', domain: 'letsbuild.com',
-        supervisors: [
-          { nom: 'Dossche', prenom: 'Stéphanie', tel: '014.54.67.54', email: 'stephanie.dossche@letsbuild.com' }
-        ]
-      },
-      {
-        id: '6', name: 'Niboo', keyword: '', phone: '0487 02 79 13', email: '',
-        address: 'Boulevard du Souverain, 24', city: '1170 Watermael-Boitsfort', domain: 'niboo.be',
-        supervisors: [
-          { nom: 'Lefever', prenom: 'Sam', tel: '0487 02 79 13', email: 'sam@niboo.com' }
-        ]
-      },
-      {
-        id: '7', name: 'Sopra Steria', keyword: '', phone: '02 566 66 66', email: '',
-        address: 'Avenue Arnaud Fraiteur, 15/23', city: '1050 Bruxelles', domain: 'soprasteria.com',
-        supervisors: [
-          { nom: 'Alvarez Corchete', prenom: 'Roberto', tel: '02.566.60.14', email: 'roberto.alvarez@soprasteria.com' }
-        ]
-      },
-      {
-        id: '8', name: 'The Bayard Partnership', keyword: '', phone: '02 309 52 45', email: '',
-        address: 'Grauwmeer, 1/57 bte 55', city: '3001 Leuven', domain: 'bayard-partnership.com',
-        supervisors: []
-      },
-      {
-        id: '9', name: 'Infrabel', keyword: 'I-ICT Ring station', phone: '02.212.88.88', email: '',
-        address: 'Rue des deux gares, 82', city: '1070 Bruxelles', domain: 'infrabel.be',
-        supervisors: [
-          { nom: 'Cordier', prenom: 'Jean-Claude', tel: '0456 678 567', email: 'jeanclaude.cordier@INFRABEL.BE' },
-          { nom: 'Bokiau', prenom: 'Louis', tel: '0456687765', email: 'louis.bokiau@infrabel.be' }
-        ]
-      },
-      {
-        id: '10', name: 'Idealis Consulting', keyword: '', phone: '', email: 'hr@idealisconsulting.com',
-        address: 'Fond Jean Pâques, 4', city: '1348 Louvain-la-Neuve', domain: 'idealisconsulting.com',
-        supervisors: []
-      }
-    ];
+    let companies = [{"id": "1", "name": "Assyst Europe", "keyword": "", "phone": "02.609.25.00", "email": "", "address": "Avenue du Japon, 1/B9", "city": "1420 Braine-l'Alleud", "supervisors": [{"nom": "Assal", "prenom": "Farid", "tel": "0474 39 69 09", "email": "f.assal@assyst-europe.com"}], "domain": ""}, {"id": "2", "name": "AXIS SRL", "keyword": "", "phone": "02 752 17 60", "email": "", "address": "Avenue de l'Hélianthe, 63", "city": "1180 Uccle", "supervisors": [{"nom": "Barn", "prenom": "Henri", "tel": "02 752 17 60", "email": "h.barn@axis.be"}], "domain": ""}, {"id": "3", "name": "Infrabel", "keyword": "", "phone": "02 525 22 11", "email": "", "address": "Rue Bara, 135", "city": "1070 Bruxelles", "supervisors": [{"nom": "Bokiau", "prenom": "Louis", "tel": "0456687765", "email": "louis.bokiau@infrabel.be"}], "domain": ""}, {"id": "4", "name": "La route du papier", "keyword": "", "phone": "02 586 16 65", "email": "hr@laroutedupapier.com", "address": "Avenue des Mimosas, 83", "city": "1150 Woluwe-Saint-Pierre", "supervisors": [{"nom": "Ile", "prenom": "Emile", "tel": "0489 32 16 54", "email": "emile.ile@laroutedupapier.com"}], "domain": ""}, {"id": "5", "name": "LetsBuild", "keyword": "", "phone": "", "email": "hr@letsbuild.be", "address": "Chaussée de Bruxelles, 135A", "city": "1310 La Hulpe", "supervisors": [{"nom": "Dossche", "prenom": "Stéphanie", "tel": "014.54.67.54", "email": "stephanie.dossche@letsbuild.com"}], "domain": ""}, {"id": "6", "name": "Niboo", "keyword": "", "phone": "0487 02 79 13", "email": "", "address": "Boulevard du Souverain, 24", "city": "1170 Watermael-Boisfort", "supervisors": [{"nom": "Lefever", "prenom": "Sam", "tel": "0487 02 79 13", "email": "sam@niboo.com"}], "domain": ""}, {"id": "7", "name": "Sopra Steria", "keyword": "", "phone": "02 566 66 66", "email": "", "address": "Avenue Arnaud Fraiteur, 15/23", "city": "1050 Bruxelles", "supervisors": [{"nom": "Alvarez Corchete", "prenom": "Roberto", "tel": "02.566.60.14", "email": "roberto.alvarez@soprasteria.com"}], "domain": ""}, {"id": "8", "name": "The Bayard Partnership", "keyword": "", "phone": "02 309 52 45", "email": "", "address": "Grauwmeer, 1/57 bte 55", "city": "3001 Leuven", "supervisors": [], "domain": ""}, {"id": "9", "name": "Infrabel", "keyword": "I-ICT Ring station", "phone": "02.212.88.88", "email": "", "address": "Rue des deux gares, 82", "city": "1070 Bruxelles", "supervisors": [{"nom": "Cordier", "prenom": "Jean-Claude", "tel": "0456 678 567", "email": "jeanclaude.cordier@INFRABEL.BE"}], "domain": ""}, {"id": "10", "name": "Idealis Consulting", "keyword": "", "phone": "", "email": "hr@idealisconsulting.com", "address": "Fond Jean Pâques, 4", "city": "1348 Louvain-la-Neuve", "supervisors": [], "domain": ""}];
 
-    let userContacts = [
-      { id: 'c0', academicYear: '2025-2026', companyId: '4', companyName: 'La route du papier', status: 'non_suivi', locationType: '', refusalReason: '', stage: null },
-      { id: 'c1', academicYear: '2026-2027', companyId: '7', companyName: 'Sopra Steria', status: 'initie', locationType: '', refusalReason: '', stage: null },
-      { id: 'c2', academicYear: '2026-2027', companyId: '5', companyName: 'LetsBuild', status: 'pris', locationType: "Dans l'entreprise", refusalReason: '', stage: null },
-      { id: 'c3', academicYear: '2026-2027', companyId: '6', companyName: 'Niboo', status: 'refuse', locationType: 'A distance', refusalReason: 'Choix autre étudiant', stage: null }
-    ];
+    let userContacts = [{"id": "c29", "academicYear": "2026-2027", "companyId": "6", "companyName": "Niboo", "status": "refuse", "locationType": "A distance", "refusalReason": "Pas d’affinité avec le l’ERP Odoo", "stage": null}, {"id": "c30", "academicYear": "2026-2027", "companyId": "7", "companyName": "Sopra Steria", "status": "non_suivi", "locationType": "", "refusalReason": "", "stage": null}, {"id": "c31", "academicYear": "2026-2027", "companyId": "5", "companyName": "LetsBuild", "status": "pris", "locationType": "A distance", "refusalReason": "", "stage": null}];
 
     const STATES = {
       initie:    { label: 'Initié',    cls: 'bg-blue-50 text-blue-600 border-blue-200' },
