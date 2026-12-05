@@ -398,7 +398,7 @@
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 space-y-2">
             <p class="font-bold text-slate-900">Vous avez contacté cette entreprise ?</p>
             <p>Le contact sera créé à l'état <strong>« initié »</strong> pour l'année <strong class="current-year-label">2026-2027</strong>. Vous le suivrez ensuite dans « Mon suivi ».</p>
-            <p class="text-xs text-slate-500">Une entreprise ne peut être contactée qu'une fois par année académique. Le sujet du stage sera demandé lorsque le stage sera accepté.</p>
+            <p class="text-xs text-slate-500">Vous ne pouvez pas avoir deux contacts en cours avec la même entreprise ; si vous ne suivez plus un contact, vous pouvez en initier un nouveau. Le sujet du stage sera demandé lorsque le stage sera accepté.</p>
           </div>
         </div>
         <div class="pt-4 border-t border-slate-100 flex gap-3">
@@ -722,7 +722,9 @@
       document.getElementById('results-count').textContent = `${filtered.length} entreprise${filtered.length > 1 ? 's' : ''}`;
 
       filtered.forEach((c) => {
-        const existing = userContacts.find(uc => uc.companyId === c.id && uc.academicYear === currentAcademicYear);
+        const yearC = userContacts.filter(uc => uc.companyId === c.id && uc.academicYear === currentAcademicYear);
+        const existing = yearC.find(enCours) || (stageAccepte(currentAcademicYear) ? yearC[0] : null);
+        const ancien = yearC.find(uc => !enCours(uc));
         const accepted = stageAccepte(currentAcademicYear);
         const tr = document.createElement('tr');
         tr.className = "hover:bg-blue-50/40 transition-colors group duration-150 align-top";
@@ -767,7 +769,7 @@
               ? `<span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-semibold text-xs border ${STATES[existing.status].cls}"><i data-lucide="check" class="w-4 h-4"></i> ${STATES[existing.status].label} (${currentAcademicYear})</span>`
               : accepted
               ? `<span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-50 text-slate-400 font-semibold text-xs border border-slate-200" title="Stage déjà accepté"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Stage déjà accepté</span>`
-              : `<button onclick="openContactDrawer('${c.id}')" class="contact-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white font-semibold text-xs border border-blue-200/60 transition-all duration-200 shadow-sm active:scale-95"><i data-lucide="send" class="w-3.5 h-3.5"></i> Prendre contact</button>`
+              : `${ancien ? `<div class="text-[11px] text-slate-400 mb-1">Contact précédent : ${STATES[ancien.status].label}</div>` : ''}<button onclick="openContactDrawer('${c.id}')" class="contact-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white font-semibold text-xs border border-blue-200/60 transition-all duration-200 shadow-sm active:scale-95"><i data-lucide="send" class="w-3.5 h-3.5"></i> Prendre contact</button>`
             }
           </td>
         `;
@@ -900,6 +902,7 @@
       const company = companies.find(c => c.id === companyId);
       selectedContactId = companyId;
       if (stageAccepte(currentAcademicYear)) return;
+      if (userContacts.some(uc => uc.companyId === companyId && uc.academicYear === currentAcademicYear && enCours(uc))) return;
       document.getElementById('drawer-company-name').textContent = company.keyword ? `${company.name} (${company.keyword})` : company.name;
 
       const supBox = document.getElementById('drawer-known-supervisors');

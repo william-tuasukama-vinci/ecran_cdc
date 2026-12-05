@@ -77,7 +77,7 @@
             <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600">Unité d'Enseignement (U.E)</span>
             <h2 id="login-ue-title" class="text-xs sm:text-sm font-extrabold text-slate-900">BINV2160-1 Analyse et modélisation - Cahier des charges</h2>
           </div>
-          <span id="login-ue-year" class="self-start sm:self-auto px-2.5 py-0.5 bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-extrabold rounded-full">2024-2025</span>
+          <span id="login-ue-year" class="self-start sm:self-auto px-2.5 py-0.5 bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-extrabold rounded-full">2026-2027</span>
         </div>
 
         <p id="login-ue-extract" class="text-[11px] text-slate-600 leading-relaxed">
@@ -159,7 +159,7 @@
           <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
           <span>Gestion Administrative</span>
         </div>
-        <span class="current-year-label text-amber-400 font-mono font-bold">2024-2025</span>
+        <span class="current-year-label text-amber-400 font-mono font-bold">2026-2027</span>
       </div>
     </aside>
 
@@ -171,9 +171,10 @@
         <div class="flex items-center gap-2.5">
           <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">Année académique :</span>
           <select id="admin-year-select" onchange="changeAdminYear(this.value)" class="bg-amber-50 border border-amber-200 text-amber-800 font-extrabold text-xs rounded-xl px-3 py-2 focus:outline-none">
-            <option value="2024-2025" selected>2024-2025</option>
+            <option value="2023-2024">2023-2024</option>
+            <option value="2024-2025">2024-2025</option>
             <option value="2025-2026">2025-2026</option>
-            <option value="2026-2027">2026-2027</option>
+            <option value="2026-2027" selected>2026-2027</option>
           </select>
         </div>
 
@@ -213,7 +214,7 @@
   </div>
 
   <script>
-    let currentYear = '2024-2025';
+    let currentYear = '2026-2027';
     let activeTab = 'students';
     let selectedStudentId = null;
     let userRoleFilter = 'all';
@@ -241,102 +242,43 @@
         title: 'BINV2160-1 Analyse et modélisation - Cahier des charges',
         extract: 'Cohorte 2026-2027 : prospection, entretiens et validation administrative des stages.',
         planning: [
-          { date: '25/09', label: 'Séance d’introduction' },
-          { date: '20/11', label: 'État d’avancement et plan d’attaque' }
+          { date: '25/09', label: 'Présentation' },
+          { date: '16/10', label: 'Feedback sur la correction CV (lettres de motivation sur base volontaire)' },
+          { date: '20/11', label: "Q&R - Etat de la recherche - plan d'attaque" },
+          { date: '11/12', label: 'Présentation pour préparer le travail du 2ème quadri.' }
         ]
       }
     };
 
-    let usersList = [
-      { id: 'u1', nom: 'Lehmann', prenom: 'Brigitte', role: 'Professeur', academicYear: '', email: 'Brigitte.Lehmann@vinci.be', phone: '', address: '', firstLogin: '18/08/24' },
-      { id: 'u2', nom: 'Ledent', prenom: 'Emile', role: 'Professeur', academicYear: '', email: 'Emile.Ledent@vinci.be', phone: '', address: '', firstLogin: '18/08/24' },
-      { id: 'u3', nom: 'Lancaster', prenom: 'Annouck', role: 'Administratif', academicYear: '', email: 'Annouck.Lancaster@vinci.be', phone: '', address: '', firstLogin: '10/10/24' },
-      { id: 'u4', nom: 'Skile', prenom: 'Elie', role: 'Etudiant', academicYear: '2024-2025', email: 'Elie.Skile@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
-      { id: 'u5', nom: 'Ilot', prenom: 'Basile', role: 'Etudiant', academicYear: '2024-2025', email: 'Basile.Ilot@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
-      { id: 'u6', nom: 'Frilot', prenom: 'Basile', role: 'Etudiant', academicYear: '2024-2025', email: 'Basile.Frilot@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
-      { id: 'u7', nom: 'Dito', prenom: 'Arnaud', role: 'Etudiant', academicYear: '2024-2025', email: 'Arnaud.Dito@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
-      { id: 'u8', nom: 'Dilo', prenom: 'Arnaud', role: 'Etudiant', academicYear: '2024-2025', email: 'Arnaud.Dilo@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
-      { id: 'u9', nom: 'Dilot', prenom: 'Cédric', role: 'Etudiant', academicYear: '2024-2025', email: 'Cedric.Dilot@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
-      { id: 'u10', nom: 'Linot', prenom: 'Auristelle', role: 'Etudiant', academicYear: '2024-2025', email: 'Auristelle.Linot@student.vinci.be', phone: '', address: '', firstLogin: '25/09/24' },
-      { id: 'u11', nom: 'Demoulin', prenom: 'Jeremy', role: 'Etudiant', academicYear: '2025-2026', email: 'Jeremy.Demoulin@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
-      { id: 'u12', nom: 'Moulin', prenom: 'Arthur', role: 'Etudiant', academicYear: '2025-2026', email: 'Arthur.Moulin@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
-      { id: 'u13', nom: 'Moulin', prenom: 'Hugo', role: 'Etudiant', academicYear: '2025-2026', email: 'Hugo.Moulin@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
-      { id: 'u14', nom: 'Mile', prenom: 'Aurèle', role: 'Etudiant', academicYear: '2025-2026', email: 'Aurèle.Mile@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
-      { id: 'u15', nom: 'Mile', prenom: 'Frank', role: 'Etudiant', academicYear: '2025-2026', email: 'Frank.Mile@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
-      { id: 'u16', nom: 'Dumoulin', prenom: 'Basile', role: 'Etudiant', academicYear: '2025-2026', email: 'Basile.Dumoulin@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
-      { id: 'u17', nom: 'Dumoulin', prenom: 'Axel', role: 'Etudiant', academicYear: '2025-2026', email: 'Axel.Dumoulin@student.vinci.be', phone: '', address: '', firstLogin: '26/09/25' },
-      { id: 'u18', nom: 'Delo', prenom: 'Caroline', role: 'Etudiant', academicYear: '2026-2027', email: 'Caroline.Delo@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
-      { id: 'u19', nom: 'Skile', prenom: 'Achille', role: 'Etudiant', academicYear: '2026-2027', email: 'Achille.Skile@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
-      { id: 'u20', nom: 'Bode', prenom: 'Gaëlle', role: 'Etudiant', academicYear: '2026-2027', email: 'Gaelle.Bode@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
-      { id: 'u21', nom: 'Line', prenom: 'Caroline', role: 'Etudiant', academicYear: '2026-2027', email: 'Caroline.Line@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
-      { id: 'u22', nom: 'Frilot', prenom: 'Gaëlle', role: 'Etudiant', academicYear: '2026-2027', email: 'Gaelle.Frilot@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
-      { id: 'u23', nom: 'Frilot', prenom: 'Basile', role: 'Etudiant', academicYear: '2026-2027', email: 'Basile.Frilot26@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
-      { id: 'u24', nom: 'Dumoulin', prenom: 'Basile', role: 'Etudiant', academicYear: '2026-2027', email: 'Basile.Dumoulin26@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' },
-      { id: 'u25', nom: 'Le', prenom: 'Théophile', role: 'Etudiant', academicYear: '2026-2027', email: 'Theophile.Le@student.vinci.be', phone: '', address: '', firstLogin: '25/09/26' }
-    ];
+    /* DONNEES-DEBUT : générées par gen_donnees.py depuis le fichier du client (Annexe 2) et la réponse de la professeure du 05/12 */
+const DATA_USERS = [{"id": "u1", "nom": "Lehmann", "prenom": "Brigitte", "role": "Professeur", "academicYear": "", "email": "Brigitte.Lehmann@vinci.be", "firstLogin": "18/08/2024"}, {"id": "u2", "nom": "Ledent", "prenom": "Emile", "role": "Professeur", "academicYear": "", "email": "Emile.Ledent@vinci.be", "firstLogin": "18/08/2024"}, {"id": "u3", "nom": "Lancaster", "prenom": "Annouck", "role": "Administratif", "academicYear": "", "email": "Annouck.Lancaster@vinci.be", "firstLogin": "10/10/2024"}, {"id": "u4", "nom": "Skile", "prenom": "Elle", "role": "Etudiant", "academicYear": "2024-2025", "email": "Elle.Skile@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u5", "nom": "Ilotie", "prenom": "Basile", "role": "Etudiant", "academicYear": "2024-2025", "email": "Basile.Ilotie@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u6", "nom": "Frilot", "prenom": "Basile", "role": "Etudiant", "academicYear": "2024-2025", "email": "Basile.Frilot@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u7", "nom": "Ilot", "prenom": "Basile", "role": "Etudiant", "academicYear": "2024-2025", "email": "Basile.Ilot@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u8", "nom": "Dito", "prenom": "Arnaud", "role": "Etudiant", "academicYear": "2024-2025", "email": "Arnaud.Dito@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u9", "nom": "Dilo", "prenom": "Arnaud", "role": "Etudiant", "academicYear": "2024-2025", "email": "Arnaud.Dilo@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u10", "nom": "Dilot", "prenom": "Cedric", "role": "Etudiant", "academicYear": "2024-2025", "email": "Cedric.Dilot@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u11", "nom": "Linot", "prenom": "Auristelle", "role": "Etudiant", "academicYear": "2024-2025", "email": "Auristelle.Linot@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u12", "nom": "Demoulin", "prenom": "Basile", "role": "Etudiant", "academicYear": "2025-2026", "email": "Basile.Demoulin@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u13", "nom": "Moulin", "prenom": "Arthur", "role": "Etudiant", "academicYear": "2025-2026", "email": "Arthur.Moulin@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u14", "nom": "Moulin", "prenom": "Hugo", "role": "Etudiant", "academicYear": "2025-2026", "email": "Hugo.Moulin@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u15", "nom": "Demoulin", "prenom": "Jeremy", "role": "Etudiant", "academicYear": "2025-2026", "email": "Jeremy.Demoulin@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u16", "nom": "Mile", "prenom": "Aurèle", "role": "Etudiant", "academicYear": "2025-2026", "email": "Aurèle.Mile@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u17", "nom": "Mile", "prenom": "Frank", "role": "Etudiant", "academicYear": "2025-2026", "email": "Frank.Mile@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u18", "nom": "Dumoulin", "prenom": "Basile", "role": "Etudiant", "academicYear": "2025-2026", "email": "Basile.Dumoulin@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u19", "nom": "Dumoulin", "prenom": "Axel", "role": "Etudiant", "academicYear": "2025-2026", "email": "Axel.Dumoulin@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u20", "nom": "Line", "prenom": "Caroline", "role": "Etudiant", "academicYear": "2026-2027", "email": "Caroline.Line@student.vinci.be", "firstLogin": "25/09/2026"}, {"id": "u21", "nom": "Ile", "prenom": "Achille", "role": "Etudiant", "academicYear": "2026-2027", "email": "Achille.Ile@student.vinci.be", "firstLogin": "25/09/2026"}, {"id": "u22", "nom": "Ile", "prenom": "Basile", "role": "Etudiant", "academicYear": "2026-2027", "email": "Basile.Ile@student.vinci.be", "firstLogin": "25/09/2026"}, {"id": "u23", "nom": "Skile", "prenom": "Achille", "role": "Etudiant", "academicYear": "2026-2027", "email": "Achille.Skile@student.vinci.be", "firstLogin": "25/09/2026"}, {"id": "u24", "nom": "Skile", "prenom": "Carole", "role": "Etudiant", "academicYear": "2026-2027", "email": "Carole.Skile@student.vinci.be", "firstLogin": "25/09/2026"}, {"id": "u25", "nom": "Ile", "prenom": "Théophile", "role": "Etudiant", "academicYear": "2026-2027", "email": "Théophile.Ile@student.vinci.be", "firstLogin": "25/09/2026"}];
+const DATA_COMPANIES = [{"id": "1", "name": "Assyst Europe", "keyword": "", "phone": "02.609.25.00", "email": "", "address": "Avenue du Japon, 1/B9", "city": "1420 Braine-l'Alleud", "supervisors": [{"nom": "Assal", "prenom": "Farid", "tel": "0474 39 69 09", "email": "f.assal@assyst-europe.com"}]}, {"id": "2", "name": "AXIS SRL", "keyword": "", "phone": "02 752 17 60", "email": "", "address": "Avenue de l'Hélianthe, 63", "city": "1180 Uccle", "supervisors": [{"nom": "Barn", "prenom": "Henri", "tel": "02 752 17 60", "email": "h.barn@axis.be"}]}, {"id": "3", "name": "Infrabel", "keyword": "", "phone": "02 525 22 11", "email": "", "address": "Rue Bara, 135", "city": "1070 Bruxelles", "supervisors": [{"nom": "Bokiau", "prenom": "Louis", "tel": "0456687765", "email": "louis.bokiau@infrabel.be"}]}, {"id": "4", "name": "La route du papier", "keyword": "", "phone": "02 586 16 65", "email": "hr@laroutedupapier.com", "address": "Avenue des Mimosas, 83", "city": "1150 Woluwe-Saint-Pierre", "supervisors": [{"nom": "Ile", "prenom": "Emile", "tel": "0489 32 16 54", "email": "emile.ile@laroutedupapier.com"}]}, {"id": "5", "name": "LetsBuild", "keyword": "", "phone": "", "email": "hr@letsbuild.be", "address": "Chaussée de Bruxelles, 135A", "city": "1310 La Hulpe", "supervisors": [{"nom": "Dossche", "prenom": "Stéphanie", "tel": "014.54.67.54", "email": "stephanie.dossche@letsbuild.com"}]}, {"id": "6", "name": "Niboo", "keyword": "", "phone": "0487 02 79 13", "email": "", "address": "Boulevard du Souverain, 24", "city": "1170 Watermael-Boisfort", "supervisors": [{"nom": "Lefever", "prenom": "Sam", "tel": "0487 02 79 13", "email": "sam@niboo.com"}]}, {"id": "7", "name": "Sopra Steria", "keyword": "", "phone": "02 566 66 66", "email": "", "address": "Avenue Arnaud Fraiteur, 15/23", "city": "1050 Bruxelles", "supervisors": [{"nom": "Alvarez Corchete", "prenom": "Roberto", "tel": "02.566.60.14", "email": "roberto.alvarez@soprasteria.com"}]}, {"id": "8", "name": "The Bayard Partnership", "keyword": "", "phone": "02 309 52 45", "email": "", "address": "Grauwmeer, 1/57 bte 55", "city": "3001 Leuven", "supervisors": []}, {"id": "9", "name": "Infrabel", "keyword": "I-ICT Ring station", "phone": "02.212.88.88", "email": "", "address": "Rue des deux gares, 82", "city": "1070 Bruxelles", "supervisors": [{"nom": "Cordier", "prenom": "Jean-Claude", "tel": "0456 678 567", "email": "jeanclaude.cordier@INFRABEL.BE"}]}, {"id": "10", "name": "Idealis Consulting", "keyword": "", "phone": "", "email": "hr@idealisconsulting.com", "address": "Fond Jean Pâques, 4", "city": "1348 Louvain-la-Neuve", "supervisors": []}];
+const DATA_CONTACTS = [{"id": "c1", "year": "2024-2025", "studentId": "u4", "studentName": "Elle Skile", "companyId": "4", "companyName": "La route du papier", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "Conservation et restauration d’œuvres d’art", "dateConv": "25/11/2024", "supervisor": "Ile", "firstDay": "05/02/2025", "officeHours": ""}}, {"id": "c2", "year": "2024-2025", "studentId": "u7", "studentName": "Basile Ilot", "companyId": "7", "companyName": "Sopra Steria", "state": "non suivi", "type": "", "reason": "", "stage": null}, {"id": "c3", "year": "2024-2025", "studentId": "u6", "studentName": "Basile Frilot", "companyId": "8", "companyName": "The Bayard Partnership", "state": "refusé", "type": "à distance", "reason": "ne prennent pas de stage", "stage": null}, {"id": "c4", "year": "2024-2025", "studentId": "u8", "studentName": "Arnaud Dito", "companyId": "7", "companyName": "Sopra Steria", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "L'analyste au centre du développement", "dateConv": "17/11/2024", "supervisor": "Alvarez Corchete", "firstDay": "05/02/2025", "officeHours": ""}}, {"id": "c5", "year": "2024-2025", "studentId": "u9", "studentName": "Arnaud Dilo", "companyId": "7", "companyName": "Sopra Steria", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "L'analyste au centre du développement", "dateConv": "17/11/2024", "supervisor": "Alvarez Corchete", "firstDay": "05/02/2025", "officeHours": ""}}, {"id": "c6", "year": "2024-2025", "studentId": "u10", "studentName": "Cedric Dilot", "companyId": "1", "companyName": "Assyst Europe", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "ERP : Microsoft Dynamics 366", "dateConv": "23/11/2024", "supervisor": "Assal", "firstDay": "05/02/2025", "officeHours": ""}}, {"id": "c7", "year": "2024-2025", "studentId": "u10", "studentName": "Cedric Dilot", "companyId": "7", "companyName": "Sopra Steria", "state": "refusé", "type": "dans l'entreprise", "reason": "Choix autre étudiant", "stage": null}, {"id": "c8", "year": "2024-2025", "studentId": "u11", "studentName": "Auristelle Linot", "companyId": "3", "companyName": "Infrabel", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "Entretien des rails", "dateConv": "22/11/2024", "supervisor": "Hibo", "firstDay": "06/02/2025", "officeHours": ""}}, {"id": "c9", "year": "2024-2025", "studentId": "u11", "studentName": "Auristelle Linot", "companyId": "7", "companyName": "Sopra Steria", "state": "suspendu", "type": "", "reason": "", "stage": null}, {"id": "c10", "year": "2024-2025", "studentId": "u11", "studentName": "Auristelle Linot", "companyId": "6", "companyName": "Niboo", "state": "refusé", "type": "à distance", "reason": "Choix autre étudiant", "stage": null}, {"id": "c11", "year": "2025-2026", "studentId": "u15", "studentName": "Jeremy Demoulin", "companyId": "1", "companyName": "Assyst Europe", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "CRM : Microsoft Dynamics 365 For Sales", "dateConv": "23/11/2025", "supervisor": "Assal", "firstDay": "04/02/2026", "officeHours": ""}}, {"id": "c12", "year": "2025-2026", "studentId": "u13", "studentName": "Arthur Moulin", "companyId": "2", "companyName": "AXIS SRL", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "Un métier : chef de projet", "dateConv": "19/10/2025", "supervisor": "Barn", "firstDay": "29/01/2026", "officeHours": ""}}, {"id": "c13", "year": "2025-2026", "studentId": "u14", "studentName": "Hugo Moulin", "companyId": "2", "companyName": "AXIS SRL", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "Un métier : chef de projet", "dateConv": "19/10/2025", "supervisor": "Barn", "firstDay": "29/01/2026", "officeHours": ""}}, {"id": "c14", "year": "2025-2026", "studentId": "u16", "studentName": "Aurèle Mile", "companyId": "2", "companyName": "AXIS SRL", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "Un métier : chef de projet", "dateConv": "19/10/2025", "supervisor": "Barn", "firstDay": "29/01/2026", "officeHours": ""}}, {"id": "c15", "year": "2025-2026", "studentId": "u17", "studentName": "Frank Mile", "companyId": "2", "companyName": "AXIS SRL", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "Un métier : chef de projet", "dateConv": "19/10/2025", "supervisor": "Barn", "firstDay": "29/01/2026", "officeHours": ""}}, {"id": "c16", "year": "2025-2026", "studentId": "u18", "studentName": "Basile Dumoulin", "companyId": "2", "companyName": "AXIS SRL", "state": "refusé", "type": "dans l'entreprise", "reason": "Entretien n'a pas eu lieu", "stage": null}, {"id": "c17", "year": "2025-2026", "studentId": "u18", "studentName": "Basile Dumoulin", "companyId": "6", "companyName": "Niboo", "state": "refusé", "type": "dans l'entreprise", "reason": "Entretien n'a pas eu lieu", "stage": null}, {"id": "c18", "year": "2025-2026", "studentId": "u18", "studentName": "Basile Dumoulin", "companyId": "7", "companyName": "Sopra Steria", "state": "refusé", "type": "à distance", "reason": "Entretien n'a pas eu lieu", "stage": null}, {"id": "c19", "year": "2025-2026", "studentId": "u19", "studentName": "Axel Dumoulin", "companyId": "7", "companyName": "Sopra Steria", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "sBMS project - Java Development", "dateConv": "17/10/2025", "supervisor": "Alvarez Corchete", "firstDay": "04/02/2026", "officeHours": ""}}, {"id": "c20", "year": "2025-2026", "studentId": "u6", "studentName": "Basile Frilot", "companyId": "7", "companyName": "Sopra Steria", "state": "refusé", "type": "à distance", "reason": "Choix autre étudiant", "stage": null}, {"id": "c21", "year": "2025-2026", "studentId": "u7", "studentName": "Basile Ilot", "companyId": "7", "companyName": "Sopra Steria", "state": "refusé", "type": "à distance", "reason": "Choix autre étudiant", "stage": null}, {"id": "c22", "year": "2026-2027", "studentId": "u24", "studentName": "Carole Skile", "companyId": "5", "companyName": "LetsBuild", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "Un ERP : Odoo", "dateConv": "09/10/2026", "supervisor": "Dossche", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c23", "year": "2026-2027", "studentId": "u21", "studentName": "Achille Ile", "companyId": "7", "companyName": "Sopra Steria", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "sBMS project - a complex environment", "dateConv": "08/10/2026", "supervisor": "Alvarez Corchete", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c24", "year": "2026-2027", "studentId": "u21", "studentName": "Achille Ile", "companyId": "6", "companyName": "Niboo", "state": "refusé", "type": "à distance", "reason": "N'ont pas accepté d'avoir un entretien", "stage": null}, {"id": "c25", "year": "2026-2027", "studentId": "u22", "studentName": "Basile Ile", "companyId": "1", "companyName": "Assyst Europe", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "CRM : Microsoft Dynamics 365 For Sales", "dateConv": "12/10/2026", "supervisor": "Assal", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c26", "year": "2026-2027", "studentId": "u22", "studentName": "Basile Ile", "companyId": "5", "companyName": "LetsBuild", "state": "suspendu", "type": "à distance", "reason": "", "stage": null}, {"id": "c27", "year": "2026-2027", "studentId": "u22", "studentName": "Basile Ile", "companyId": "7", "companyName": "Sopra Steria", "state": "suspendu", "type": "", "reason": "", "stage": null}, {"id": "c28", "year": "2026-2027", "studentId": "u22", "studentName": "Basile Ile", "companyId": "6", "companyName": "Niboo", "state": "refusé", "type": "dans l'entreprise", "reason": "ne prennent qu'un seul étudiant", "stage": null}, {"id": "c29", "year": "2026-2027", "studentId": "u20", "studentName": "Caroline Line", "companyId": "6", "companyName": "Niboo", "state": "refusé", "type": "à distance", "reason": "Pas d’affinité avec le l’ERP Odoo", "stage": null}, {"id": "c30", "year": "2026-2027", "studentId": "u20", "studentName": "Caroline Line", "companyId": "7", "companyName": "Sopra Steria", "state": "non suivi", "type": "", "reason": "", "stage": null}, {"id": "c31", "year": "2026-2027", "studentId": "u20", "studentName": "Caroline Line", "companyId": "5", "companyName": "LetsBuild", "state": "pris", "type": "à distance", "reason": "", "stage": null}, {"id": "c32", "year": "2026-2027", "studentId": "u25", "studentName": "Théophile Ile", "companyId": "7", "companyName": "Sopra Steria", "state": "suspendu", "type": "", "reason": "", "stage": null}, {"id": "c33", "year": "2026-2027", "studentId": "u25", "studentName": "Théophile Ile", "companyId": "6", "companyName": "Niboo", "state": "suspendu", "type": "", "reason": "", "stage": null}, {"id": "c34", "year": "2026-2027", "studentId": "u25", "studentName": "Théophile Ile", "companyId": "5", "companyName": "LetsBuild", "state": "suspendu", "type": "", "reason": "", "stage": null}, {"id": "c35", "year": "2026-2027", "studentId": "u25", "studentName": "Théophile Ile", "companyId": "9", "companyName": "Infrabel I-ICT Ring station", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "", "dateConv": "09/10/2026", "supervisor": "Cordier Jean-Claude", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c36", "year": "2026-2027", "studentId": "u23", "studentName": "Achille Skile", "companyId": "7", "companyName": "Sopra Steria", "state": "initié", "type": "", "reason": "", "stage": null}, {"id": "c37", "year": "2026-2027", "studentId": "u5", "studentName": "Basile Ilotie", "companyId": "9", "companyName": "Infrabel I-ICT Ring station", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "", "dateConv": "09/10/2026", "supervisor": "Cordier Jean-Claude", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c38", "year": "2026-2027", "studentId": "u7", "studentName": "Basile Ilot", "companyId": "9", "companyName": "Infrabel I-ICT Ring station", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "", "dateConv": "09/10/2026", "supervisor": "Cordier Jean-Claude", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c39", "year": "2026-2027", "studentId": "u6", "studentName": "Basile Frilot", "companyId": "4", "companyName": "La route du papier", "state": "non suivi", "type": "à distance", "reason": "", "stage": null}, {"id": "c40", "year": "2026-2027", "studentId": "u6", "studentName": "Basile Frilot", "companyId": "4", "companyName": "La route du papier", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "", "dateConv": "24/11/2026", "supervisor": "Ile", "firstDay": "03/02/2027", "officeHours": "non"}}, {"id": "c41", "year": "2026-2027", "studentId": "u6", "studentName": "Basile Frilot", "companyId": "3", "companyName": "Infrabel", "state": "non suivi", "type": "", "reason": "", "stage": null}, {"id": "c42", "year": "2026-2027", "studentId": "u6", "studentName": "Basile Frilot", "companyId": "6", "companyName": "Niboo", "state": "refusé", "type": "à distance", "reason": "ne prennent qu'un seul étudiant", "stage": null}, {"id": "c43", "year": "2026-2027", "studentId": "u18", "studentName": "Basile Dumoulin", "companyId": "3", "companyName": "Infrabel", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "Sécurité & Bien-être des équipes", "dateConv": "24/11/2026", "supervisor": "Bokiau", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c44", "year": "2026-2027", "studentId": "u18", "studentName": "Basile Dumoulin", "companyId": "5", "companyName": "LetsBuild", "state": "suspendu", "type": "à distance", "reason": "", "stage": null}, {"id": "c45", "year": "2026-2027", "studentId": "u18", "studentName": "Basile Dumoulin", "companyId": "7", "companyName": "Sopra Steria", "state": "suspendu", "type": "dans l'entreprise", "reason": "", "stage": null}];
+const DATA_NOTIFS = [{"id": "n1", "contactId": "c40", "date": "24/11/2026", "read": false}];
+const DATA_STATS = [{"year": "2023-2024", "found": 105, "notFound": 10, "total": 115}, {"year": "2024-2025", "found": 125, "notFound": 3, "total": 128}, {"year": "2025-2026", "found": 100, "notFound": 2, "total": 102}, {"year": "2026-2027", "found": 8, "notFound": 99, "total": 107}];
+/* DONNEES-FIN */
 
-    const companies = [
-      { id: '1', name: 'Assyst Europe', city: "1420 Braine-l'Alleud", supervisors: [{ nom: 'Assal', prenom: 'Farid', tel: '0474 39 69 09', email: 'f.assal@assyst-europe.com' }] },
-      { id: '2', name: 'AXIS SRL', city: '1180 Uccle', supervisors: [{ nom: 'Barn', prenom: 'Henri', tel: '02 752 17 60', email: 'h.barn@axis.be' }] },
-      { id: '3', name: 'Infrabel', city: '1070 Bruxelles', supervisors: [{ nom: 'Cordier', prenom: 'Jean-Claude', tel: '0456 678 567', email: 'jeanclaude.cordier@INFRABEL.BE' }, { nom: 'Bokiau', prenom: 'Louis', tel: '0456687765', email: 'louis.bokiau@infrabel.be' }] },
-      { id: '4', name: 'La route du papier', city: '1150 Woluwe-Saint-Pierre', supervisors: [{ nom: 'Ile', prenom: 'Emile', tel: '0489 32 16 54', email: 'emile.ile@laroutedupapier.com' }] },
-      { id: '5', name: 'LetsBuild', city: '1310 La Hulpe', supervisors: [{ nom: 'Dossche', prenom: 'Stéphanie', tel: '014.54.67.54', email: 'stephanie.dossche@letsbuild.com' }] },
-      { id: '6', name: 'Niboo', city: '1170 Watermael-Boitsfort', supervisors: [{ nom: 'Lefever', prenom: 'Sam', tel: '0487 02 79 13', email: 'sam@niboo.com' }] },
-      { id: '7', name: 'Sopra Steria', city: '1050 Bruxelles', supervisors: [{ nom: 'Alvarez Corchete', prenom: 'Roberto', tel: '02.566.60.14', email: 'roberto.alvarez@soprasteria.com' }] }
-    ];
-
-    let contactsData = [
-      // === 2024-2025 ===
-      { id: 'c1', studentEmail: 'Elie.Skile@student.vinci.be', studentName: 'Elie Skile', year: '2024-2025', companyName: 'La route du papier', contactType: 'À distance', subject: 'Conservation et restauration d’œuvres d’art', supervisor: 'Ile', status: 'accepté', dateConv: '25/11/24', startDate: '5/02/25', offHours: '' },
-      { id: 'c2', studentEmail: 'Basile.Ilot@student.vinci.be', studentName: 'Basile Ilot', year: '2024-2025', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'non suivi', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c3', studentEmail: 'Basile.Frilot@student.vinci.be', studentName: 'Basile Frilot', year: '2024-2025', companyName: 'The Bayard Partnership', contactType: '-', subject: '-', supervisor: '-', status: 'refusé (ne prennent pas de stage)', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c4', studentEmail: 'Arnaud.Dito@student.vinci.be', studentName: 'Arnaud Dito', year: '2024-2025', companyName: 'Sopra Steria', contactType: 'Dans l’entreprise', subject: "L'analyste au centre du développement", supervisor: 'Alvarez Corchete', status: 'accepté', dateConv: '17/11/24', startDate: '5/02/25', offHours: '' },
-      { id: 'c5', studentEmail: 'Arnaud.Dilo@student.vinci.be', studentName: 'Arnaud Dilo', year: '2024-2025', companyName: 'Sopra Steria', contactType: 'Dans l’entreprise', subject: "L'analyste au centre du développement", supervisor: 'Alvarez Corchete', status: 'accepté', dateConv: '17/11/24', startDate: '5/02/25', offHours: '' },
-      { id: 'c6', studentEmail: 'Cedric.Dilot@student.vinci.be', studentName: 'Cédric Dilot', year: '2024-2025', companyName: 'Assyst Europe', contactType: 'Dans l’entreprise', subject: 'ERP : Microsoft Dynamics 366', supervisor: 'Assal', status: 'accepté', dateConv: '23/11/24', startDate: '5/02/25', offHours: '' },
-      { id: 'c7', studentEmail: 'Cedric.Dilot@student.vinci.be', studentName: 'Cédric Dilot', year: '2024-2025', companyName: 'Sopra Steria', contactType: 'Dans l’entreprise', subject: '-', supervisor: '-', status: 'refusé (Choix autre étudiant)', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c8', studentEmail: 'Auristelle.Linot@student.vinci.be', studentName: 'Auristelle Linot', year: '2024-2025', companyName: 'Infrabel', contactType: 'À distance', subject: 'Entretien des rails', supervisor: 'Niboo', status: 'accepté', dateConv: '22/11/24', startDate: '6/02/25', offHours: '' },
-      { id: 'c9', studentEmail: 'Auristelle.Linot@student.vinci.be', studentName: 'Auristelle Linot', year: '2024-2025', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'suspendu', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c10', studentEmail: 'Auristelle.Linot@student.vinci.be', studentName: 'Auristelle Linot', year: '2024-2025', companyName: 'Niboo', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (Choix autre étudiant)', dateConv: '', startDate: '', offHours: '' },
-
-      // === 2025-2026 ===
-      { id: 'c11', studentEmail: 'Jeremy.Demoulin@student.vinci.be', studentName: 'Jeremy Demoulin', year: '2025-2026', companyName: 'Assyst Europe', contactType: 'À distance', subject: 'CRM : Microsoft Dynamics 365 For Sales', supervisor: 'Assal', status: 'accepté', dateConv: '23/11/25', startDate: '4/02/26', offHours: '' },
-      { id: 'c12', studentEmail: 'Arthur.Moulin@student.vinci.be', studentName: 'Arthur Moulin', year: '2025-2026', companyName: 'AXIS SRL', contactType: 'Dans l’entreprise', subject: 'Un métier : chef de projet', supervisor: 'Barn', status: 'accepté', dateConv: '19/10/25', startDate: '29/01/26', offHours: '' },
-      { id: 'c13', studentEmail: 'Hugo.Moulin@student.vinci.be', studentName: 'Hugo Moulin', year: '2025-2026', companyName: 'AXIS SRL', contactType: 'Dans l’entreprise', subject: 'Un métier : chef de projet', supervisor: 'Barn', status: 'accepté', dateConv: '19/10/25', startDate: '29/01/26', offHours: '' },
-      { id: 'c14', studentEmail: 'Aurèle.Mile@student.vinci.be', studentName: 'Aurèle Mile', year: '2025-2026', companyName: 'AXIS SRL', contactType: 'À distance', subject: 'Un métier : chef de projet', supervisor: 'Barn', status: 'accepté', dateConv: '19/10/25', startDate: '29/01/26', offHours: '' },
-      { id: 'c15', studentEmail: 'Frank.Mile@student.vinci.be', studentName: 'Frank Mile', year: '2025-2026', companyName: 'AXIS SRL', contactType: 'À distance', subject: 'Un métier : chef de projet', supervisor: 'Barn', status: 'accepté', dateConv: '19/10/25', startDate: '29/01/26', offHours: '' },
-      { id: 'c16', studentEmail: 'Basile.Dumoulin@student.vinci.be', studentName: 'Basile Dumoulin', year: '2025-2026', companyName: 'AXIS SRL', contactType: 'Dans l’entreprise', subject: '-', supervisor: '-', status: 'refusé (Entretien n’a pas eu lieu)', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c17', studentEmail: 'Basile.Dumoulin@student.vinci.be', studentName: 'Basile Dumoulin', year: '2025-2026', companyName: 'Niboo', contactType: 'Dans l’entreprise', subject: '-', supervisor: '-', status: 'refusé (Entretien n’a pas eu lieu)', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c18', studentEmail: 'Basile.Dumoulin@student.vinci.be', studentName: 'Basile Dumoulin', year: '2025-2026', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (Entretien n’a pas eu lieu)', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c19', studentEmail: 'Axel.Dumoulin@student.vinci.be', studentName: 'Axel Dumoulin', year: '2025-2026', companyName: 'Sopra Steria', contactType: 'À distance', subject: 'sDMS project - Java Development', supervisor: 'Alvarez Corchete', status: 'accepté', dateConv: '17/10/25', startDate: '4/02/26', offHours: '' },
-      { id: 'c20', studentEmail: 'Basile.Frilot@student.vinci.be', studentName: 'Basile Frilot', year: '2025-2026', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (Choix autre étudiant)', dateConv: '', startDate: '', offHours: '' },
-
-      // === 2026-2027 ===
-      { id: 'c21', studentEmail: 'Basile.Ilot@student.vinci.be', studentName: 'Basile Ilot', year: '2026-2027', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (Choix autre étudiant)', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c22', studentEmail: 'Caroline.Delo@student.vinci.be', studentName: 'Caroline Delo', year: '2026-2027', companyName: 'LetsBuild', contactType: 'À distance', subject: 'Un ERP : Odoo', supervisor: 'Dossche', status: 'accepté', dateConv: '9/10/26', startDate: '2/02/27', offHours: 'oui' },
-      { id: 'c23', studentEmail: 'Achille.Skile@student.vinci.be', studentName: 'Achille Skile', year: '2026-2027', companyName: 'Sopra Steria', contactType: 'Dans l’entreprise', subject: 'sDMS project - a complete environment', supervisor: 'Alvarez Corchete', status: 'accepté', dateConv: '2/10/26', startDate: '2/02/27', offHours: 'oui' },
-      { id: 'c24', studentEmail: 'Achille.Skile@student.vinci.be', studentName: 'Achille Skile', year: '2026-2027', companyName: 'Niboo', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (N’ont pas accepté d’avoir un étudiant)', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c25', studentEmail: 'Gaelle.Bode@student.vinci.be', studentName: 'Gaëlle Bode', year: '2026-2027', companyName: 'Assyst Europe', contactType: 'À distance', subject: 'CRM : Microsoft Dynamics 365 For Sales', supervisor: 'Assal', status: 'accepté', dateConv: '12/10/26', startDate: '3/02/27', offHours: 'oui' },
-      { id: 'c26', studentEmail: 'Gaelle.Bode@student.vinci.be', studentName: 'Gaëlle Bode', year: '2026-2027', companyName: 'LetsBuild', contactType: 'À distance', subject: '-', supervisor: '-', status: 'suspendu', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c27', studentEmail: 'Gaelle.Bode@student.vinci.be', studentName: 'Gaëlle Bode', year: '2026-2027', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'suspendu', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c28', studentEmail: 'Gaelle.Bode@student.vinci.be', studentName: 'Gaëlle Bode', year: '2026-2027', companyName: 'Niboo', contactType: 'Dans l’entreprise', subject: '-', supervisor: '-', status: 'refusé (ne prennent pas de stage cette année)', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c29', studentEmail: 'Caroline.Line@student.vinci.be', studentName: 'Caroline Line', year: '2026-2027', companyName: 'Niboo', contactType: 'Dans l’entreprise', subject: '-', supervisor: '-', status: 'refusé (Pas d’intérêt avec l’ERP Odoo)', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c30', studentEmail: 'Caroline.Line@student.vinci.be', studentName: 'Caroline Line', year: '2026-2027', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'non suivi', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c31', studentEmail: 'Caroline.Line@student.vinci.be', studentName: 'Caroline Line', year: '2026-2027', companyName: 'LetsBuild', contactType: 'À distance', subject: '-', supervisor: '-', status: 'pris', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c32', studentEmail: 'Theophile.Le@student.vinci.be', studentName: 'Théophile Le', year: '2026-2027', companyName: 'Sopra Steria', contactType: '-', subject: '-', supervisor: '-', status: 'suspendu', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c33', studentEmail: 'Theophile.Le@student.vinci.be', studentName: 'Théophile Le', year: '2026-2027', companyName: 'Niboo', contactType: '-', subject: '-', supervisor: '-', status: 'suspendu', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c34', studentEmail: 'Theophile.Le@student.vinci.be', studentName: 'Théophile Le', year: '2026-2027', companyName: 'LetsBuild', contactType: '-', subject: '-', supervisor: '-', status: 'suspendu', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c35', studentEmail: 'Theophile.Le@student.vinci.be', studentName: 'Théophile Le', year: '2026-2027', companyName: 'Infrabel ICT Ying Station', contactType: 'À distance', subject: '-', supervisor: 'Cordier Jean-Claude', status: 'accepté', dateConv: '9/10/26', startDate: '2/02/27', offHours: 'oui' },
-      { id: 'c36', studentEmail: 'Achille.Skile@student.vinci.be', studentName: 'Achille Skile', year: '2026-2027', companyName: 'Sopra Steria', contactType: 'À distance', subject: '-', supervisor: '-', status: 'pris', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c37', studentEmail: 'Gaelle.Frilot@student.vinci.be', studentName: 'Gaëlle Frilot', year: '2026-2027', companyName: 'Assyst Europe', contactType: 'À distance', subject: '-', supervisor: 'Assal', status: 'accepté', dateConv: '9/10/26', startDate: '2/02/27', offHours: 'oui' },
-      { id: 'c38', studentEmail: 'Basile.Frilot26@student.vinci.be', studentName: 'Basile Frilot', year: '2026-2027', companyName: 'Infrabel ICT Ying Station', contactType: 'À distance', subject: '-', supervisor: 'Cordier Jean-Claude', status: 'accepté', dateConv: '9/10/26', startDate: '2/02/27', offHours: 'oui' },
-      { id: 'c39', studentEmail: 'Basile.Frilot26@student.vinci.be', studentName: 'Basile Frilot', year: '2026-2027', companyName: 'La route du papier', contactType: 'À distance', subject: 'Sujet stage : -', supervisor: 'Ile Emile', status: 'accepté', dateConv: '24/11/2026', startDate: '22/02/2027', offHours: 'en dehors des heures de bureau' },
-      { id: 'c40', studentEmail: 'Basile.Frilot26@student.vinci.be', studentName: 'Basile Frilot', year: '2026-2027', companyName: 'Infrabel', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (suivi de contact)', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c41', studentEmail: 'Basile.Frilot26@student.vinci.be', studentName: 'Basile Frilot', year: '2026-2027', companyName: 'Niboo', contactType: 'À distance', subject: '-', supervisor: '-', status: 'refusé (choix entre plusieurs étudiants)', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c42', studentEmail: 'Basile.Frilot26@student.vinci.be', studentName: 'Basile Frilot', year: '2026-2027', companyName: 'La route du papier', contactType: 'À distance', subject: 'Nouveauté : Base des données', supervisor: 'Cordier Jean-Claude', status: 'accepté', dateConv: '24/11/2026', startDate: '15/02/2027', offHours: 'pendant les heures de bureau' },
-      { id: 'c43', studentEmail: 'Basile.Dumoulin26@student.vinci.be', studentName: 'Basile Dumoulin', year: '2026-2027', companyName: 'Infrabel', contactType: 'À distance', subject: '-', supervisor: '-', status: 'pris', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c44', studentEmail: 'Basile.Dumoulin26@student.vinci.be', studentName: 'Basile Dumoulin', year: '2026-2027', companyName: 'LetsBuild', contactType: 'À distance', subject: '-', supervisor: '-', status: 'pris', dateConv: '', startDate: '', offHours: '' },
-      { id: 'c45', studentEmail: 'Basile.Dumoulin26@student.vinci.be', studentName: 'Basile Dumoulin', year: '2026-2027', companyName: 'Sopra Steria', contactType: 'Dans l’entreprise', subject: '-', supervisor: '-', status: 'pris', dateConv: '', startDate: '', offHours: '' }
-    ];
+    const supName = (companyId, nom) => {
+      const c = DATA_COMPANIES.find(x => x.id === companyId);
+      const sp = c && c.supervisors.find(x => x.nom === nom || `${x.nom} ${x.prenom}` === nom);
+      return sp ? `${sp.nom} ${sp.prenom}` : (nom || '-');
+    };
+    const HB = { oui: 'heures de bureau', non: 'hors heures de bureau' };
+    let usersList = DATA_USERS.map(u => ({ ...u, role: u.role }));
+    const companies = DATA_COMPANIES;
+    const companyLabel = c => c.keyword ? `${c.name} (${c.keyword})` : c.name;
+    function toRow(c) {
+      const u = usersList.find(x => x.id === c.studentId);
+      const st = c.stage;
+      return {
+        ...c, studentEmail: u.email, status: c.state + (c.reason ? ` (${c.reason})` : ''),
+        contactType: c.type ? c.type[0].toUpperCase() + c.type.slice(1) : '-',
+        subject: st ? (st.subject || '-') : '-', supervisor: st ? supName(c.companyId, st.supervisor) : '-',
+        dateConv: st ? st.dateConv : '', startDate: st ? st.firstDay : '', offHours: st ? (HB[st.officeHours] || '') : ''
+      };
+    }
+    let contactsData = DATA_CONTACTS.map(toRow);
+    const enCours = c => c.state === 'initié' || c.state === 'pris';
 
     document.addEventListener('DOMContentLoaded', () => {
       renderLoginPlanning();
@@ -345,7 +287,7 @@
     });
 
     function renderLoginPlanning() {
-      const ue = ueInfoByYear[currentYear] || ueInfoByYear['2024-2025'];
+      const ue = ueInfoByYear[currentYear] || ueInfoByYear['2026-2027'];
       document.getElementById('login-ue-title').textContent = ue.title;
       document.getElementById('login-ue-year').textContent = currentYear;
       document.getElementById('login-ue-extract').textContent = ue.extract;
@@ -434,9 +376,10 @@
 
     function renderStudentsTab(container, q) {
       const students = usersList.filter(u => {
-        if (u.role !== 'Etudiant' || u.academicYear !== currentYear) return false;
+        if (u.role !== 'Etudiant') return false;
+        if (u.academicYear !== currentYear && !contactsData.some(c => c.studentId === u.id && c.year === currentYear)) return false;
         if (!q) return true;
-        const stContacts = contactsData.filter(c => c.studentEmail === u.email && c.year === currentYear);
+        const stContacts = contactsData.filter(c => c.studentId === u.id && c.year === currentYear);
         const contactsText = stContacts.map(c => `${c.companyName} ${c.subject} ${c.supervisor} ${c.status} ${c.contactType || ''} ${c.startDate || ''}`).join(' ');
         return `${u.nom} ${u.prenom} ${u.email} ${u.phone || ''} ${u.address || ''} ${contactsText}`.toLowerCase().includes(q);
       });
@@ -444,12 +387,12 @@
       container.innerHTML = `
         <div>
           <h1 class="text-2xl font-extrabold text-slate-900">Étudiants, contacts & stages (${currentYear})</h1>
-          <p class="text-xs text-slate-500 mt-1">Consultez tous les contacts et stages de chaque étudiant. Cliquez sur le nom d'un étudiant pour ouvrir son profil et modifier ou ajouter ses données personnelles.</p>
+          <p class="text-xs text-slate-500 mt-1">Le stage et les contacts de chaque étudiant de l'année. La fiche d'un étudiant permet d'encoder à sa place.</p>
         </div>
 
         <div class="space-y-4">
           ${students.length ? students.map(st => {
-            const stContacts = contactsData.filter(c => c.studentEmail === st.email && c.year === currentYear);
+            const stContacts = contactsData.filter(c => c.studentId === st.id && c.year === currentYear);
             const acceptedStages = stContacts.filter(c => (c.status || '').toLowerCase().startsWith('accept'));
 
             return `
@@ -465,28 +408,28 @@
                     <span class="text-slate-400">· 1ère connexion : ${st.firstLogin}</span>
                   </div>
                   <button onclick="openStudentProfile('${st.id}')" class="self-start lg:self-auto px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-600 text-amber-800 hover:text-white border border-amber-200 hover:border-amber-600 font-bold transition-colors flex items-center gap-1.5">
-                    <i data-lucide="user-cog" class="w-3.5 h-3.5"></i> Profil & encodage données
+                    <i data-lucide="user-cog" class="w-3.5 h-3.5"></i> Fiche & encodage à sa place
                   </button>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   <div>
-                    <p class="font-bold text-slate-700 mb-1.5">Stage(s) accepté(s) (${acceptedStages.length}) :</p>
+                    <p class="font-bold text-slate-700 mb-1.5">Stage accepté :</p>
                     ${acceptedStages.length
                       ? `<div class="space-y-2">
                            ${acceptedStages.map(acc => `
                              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
                                <div class="font-bold text-slate-900">${acc.companyName} <span class="text-[10px] font-normal text-slate-500">(${acc.contactType || '-'})</span></div>
-                               <div class="text-slate-700">${acc.subject || '-'}</div>
+                               <div class="text-slate-700">Sujet : ${acc.subject || '-'}</div>
                                <div class="text-[11px] text-slate-600">Resp. : <strong>${acc.supervisor || '-'}</strong> · Conv. : <strong>${acc.dateConv || '-'}</strong> · Début : <strong>${acc.startDate || '-'}</strong></div>
-                               ${acc.offHours ? `<div class="text-[10px] text-emerald-800 font-semibold">Horaires / bureau : ${acc.offHours}</div>` : ''}
+                               ${acc.offHours ? `<div class="text-[10px] ${acc.offHours.startsWith('hors') ? 'text-rose-700' : 'text-emerald-800'} font-semibold">Pendant les heures de bureau : ${acc.offHours.startsWith('hors') ? 'non' : 'oui'}</div>` : ''}
                              </div>
                            `).join('')}
                          </div>`
                       : `<p class="text-slate-400 italic">Aucun stage accepté sur ${currentYear}.</p>`}
                   </div>
                   <div>
-                    <p class="font-bold text-slate-700 mb-1.5">Tous les contacts pris (${stContacts.length}) :</p>
+                    <p class="font-bold text-slate-700 mb-1.5">Contacts de l'année (${stContacts.length}) :</p>
                     ${stContacts.length
                       ? `<ul class="space-y-1.5">
                            ${stContacts.map(ct => `
@@ -513,143 +456,157 @@
       `;
     }
 
+    // Fiche d'un étudiant : le membre de l'équipe administrative encode à sa place (fonctionnalité 20)
+    let pendingAction = null;
+    const STATE_BTN = {
+      'initié': [['pris', 'Contact pris'], ['refusé', 'Refusé'], ['non suivi', 'Ne plus suivre']],
+      'pris': [['accepté', 'Stage accepté'], ['refusé', 'Refusé'], ['non suivi', 'Ne plus suivre']]
+    };
+    function refreshRow(row) { Object.assign(row, toRow(row)); }
+
     function renderStudentProfileTab(container) {
       const student = usersList.find(u => u.id === selectedStudentId);
-      if (!student) {
-        activeTab = 'students';
-        return renderActiveTab();
-      }
-
-      const stContacts = contactsData.filter(c => c.studentEmail === student.email);
-      const acceptedStages = stContacts.filter(c => (c.status || '').toLowerCase().startsWith('accept'));
+      if (!student) { activeTab = 'students'; return renderActiveTab(); }
+      const all = contactsData.filter(c => c.studentId === student.id);
+      const yearC = all.filter(c => c.year === currentYear);
+      const acc = yearC.find(c => c.state === 'accepté');
+      const libres = companies.filter(co => !yearC.some(c => c.companyId === co.id && enCours(c)));
+      const act = pendingAction && yearC.find(c => c.id === pendingAction.id);
 
       container.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Fiche profil étudiant</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Fiche de l'étudiant</span>
             <h1 class="text-2xl font-extrabold text-slate-900">${student.nom} ${student.prenom}</h1>
           </div>
-          <button onclick="switchTab('students')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-2">
-            <i data-lucide="arrow-left" class="w-4 h-4"></i> Retour à Étudiants & Stages
+          <button onclick="pendingAction=null; switchTab('students')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-2">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Retour à la liste des étudiants
           </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <form onsubmit="saveStudentData(event, '${student.id}')" class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 space-y-4 text-xs shadow-sm">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 space-y-4 text-xs shadow-sm">
             <h2 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-              <i data-lucide="user-cog" class="w-4 h-4 text-amber-600"></i> Modifier ou ajouter les données de l'étudiant
+              <i data-lucide="user-cog" class="w-4 h-4 text-amber-600"></i> Encoder à la place de l'étudiant (${currentYear})
             </h2>
+            <p class="text-slate-500">Les mêmes actions que l'étudiant, enregistrées pour lui.</p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Nom</label>
-                <input id="st-nom" value="${escapeAttr(student.nom)}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-900 font-semibold" />
-              </div>
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Prénom</label>
-                <input id="st-prenom" value="${escapeAttr(student.prenom)}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-900 font-semibold" />
-              </div>
-            </div>
+            ${acc ? `
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                <strong>Stage accepté chez ${acc.companyName}</strong> : plus aucun contact ne peut être initié cette année.
+              </div>` : `
+              <div class="flex flex-wrap items-end gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="flex-1 min-w-[220px]">
+                  <label class="block font-bold text-slate-700 mb-1">Initier un contact avec</label>
+                  <select id="adm-new-company" class="w-full bg-white border border-slate-200 rounded-xl p-2.5">
+                    ${libres.map(co => `<option value="${co.id}">${companyLabel(co)}</option>`).join('')}
+                  </select>
+                </div>
+                <button onclick="adminInitiate('${student.id}')" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold flex items-center gap-2">
+                  <i data-lucide="send" class="w-4 h-4"></i> Initier le contact
+                </button>
+              </div>`}
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Adresse mail</label>
-                <input id="st-email" type="email" value="${escapeAttr(student.email)}" required class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-blue-700 font-medium" />
-              </div>
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Téléphone</label>
-                <input id="st-phone" type="text" value="${escapeAttr(student.phone || '')}" placeholder="ex: 0470 12 34 56" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800" />
-              </div>
+            <div class="space-y-2">
+              ${yearC.length ? yearC.map(ct => `
+                <div class="p-3 rounded-xl border ${act && act.id === ct.id ? 'border-amber-400 bg-amber-50/40' : 'border-slate-200 bg-white'}">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span class="font-bold text-slate-900">${ct.companyName}</span>
+                      <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${statusBadgeClass(ct.status)}">${ct.state}</span>
+                      <div class="text-[11px] text-slate-500 mt-0.5">${[ct.type && 'Rencontre : ' + ct.type, ct.reason && 'Raison du refus : ' + ct.reason, ct.stage && 'Resp. : ' + ct.supervisor, ct.stage && 'Début : ' + ct.startDate].filter(Boolean).join(' · ')}</div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${(STATE_BTN[ct.state] || []).map(([k, l]) => `
+                        <button onclick="pendingAction={id:'${ct.id}',kind:'${k}'}; renderActiveTab();" class="px-2.5 py-1.5 rounded-lg font-semibold border ${k === 'accepté' ? 'bg-emerald-600 text-white border-emerald-600' : k === 'refusé' ? 'bg-white text-rose-700 border-rose-200' : k === 'pris' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200'}">${l}</button>`).join('')}
+                    </div>
+                  </div>
+                  ${act && act.id === ct.id ? actionForm(ct, pendingAction.kind) : ''}
+                </div>`).join('') : '<p class="text-slate-400 italic">Aucun contact cette année.</p>'}
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div class="sm:col-span-2">
-                <label class="block font-bold text-slate-700 mb-1">Adresse postale</label>
-                <input id="st-address" type="text" value="${escapeAttr(student.address || '')}" placeholder="Rue, numéro, code postal, ville" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800" />
-              </div>
-              <div>
-                <label class="block font-bold text-slate-700 mb-1">Année académique</label>
-                <select id="st-year" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 font-semibold">
-                  <option value="2024-2025" ${student.academicYear === '2024-2025' ? 'selected' : ''}>2024-2025</option>
-                  <option value="2025-2026" ${student.academicYear === '2025-2026' ? 'selected' : ''}>2025-2026</option>
-                  <option value="2026-2027" ${student.academicYear === '2026-2027' ? 'selected' : ''}>2026-2027</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="pt-2">
-              <button type="submit" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold flex items-center gap-2">
-                <i data-lucide="save" class="w-4 h-4"></i> Enregistrer les données de l'étudiant
-              </button>
-            </div>
-          </form>
+          </div>
 
           <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 text-xs shadow-sm">
-            <h2 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-3">Informations & démarches</h2>
+            <h2 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-3">Données du domaine Vinci</h2>
             <div class="space-y-2 text-slate-700">
-              <p><strong>Rôle :</strong> ${student.role}</p>
-              <p><strong>Cohorte :</strong> ${student.academicYear || '-'}</p>
-              <p><strong>Email :</strong> <span class="text-blue-600">${student.email || '-'}</span></p>
-              <p><strong>Téléphone :</strong> ${student.phone || '<span class="italic text-slate-400">Non renseigné</span>'}</p>
-              <p><strong>Adresse :</strong> ${student.address || '<span class="italic text-slate-400">Non renseignée</span>'}</p>
+              <p><strong>E-mail :</strong> <span class="text-blue-600">${student.email}</span></p>
+              <p><strong>Stage prévu en :</strong> ${student.academicYear || '-'}</p>
               <p><strong>1ère connexion :</strong> ${student.firstLogin || '-'}</p>
             </div>
-
             <div class="pt-3 border-t border-slate-100">
-              <h3 class="font-bold text-slate-800 mb-2">Stage(s) accepté(s) (${acceptedStages.length})</h3>
-              ${acceptedStages.length
-                ? `<div class="space-y-2">
-                     ${acceptedStages.map(acc => `
-                       <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-                         <div class="font-bold text-slate-900">${acc.companyName} <span class="text-[10px] font-mono text-slate-500">(${acc.year})</span></div>
-                         <div class="text-slate-700 mt-0.5">${acc.subject || '-'}</div>
-                         <div class="text-[11px] text-slate-500 mt-1">Resp. : ${acc.supervisor || '-'} · Conv. : ${acc.dateConv || '-'} · Début : ${acc.startDate || '-'}</div>
-                       </div>
-                     `).join('')}
-                   </div>`
-                : `<p class="text-slate-400 italic">Aucun stage accepté.</p>`}
-            </div>
-
-            <div class="pt-3 border-t border-slate-100">
-              <h3 class="font-bold text-slate-800 mb-2">Historique des contacts (${stContacts.length})</h3>
-              ${stContacts.length ? `
-                <ul class="space-y-1.5">
-                  ${stContacts.map(ct => `
-                    <li class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                      <div class="font-bold text-slate-900">${ct.companyName} <span class="text-[10px] font-mono text-slate-400">(${ct.year})</span></div>
-                      <div class="text-[11px] text-slate-600">${ct.subject || '-'} · <span class="font-semibold text-blue-700">${ct.status}</span></div>
-                    </li>
-                  `).join('')}
-                </ul>
-              ` : `<p class="text-slate-400 italic">Aucune démarche enregistrée.</p>`}
+              <h3 class="font-bold text-slate-800 mb-2">Historique de toutes les années (${all.length})</h3>
+              <ul class="space-y-1.5">
+                ${all.map(ct => `
+                  <li class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="font-bold text-slate-900">${ct.companyName} <span class="text-[10px] font-mono text-slate-400">(${ct.year})</span></div>
+                    <div class="text-[11px] text-slate-600"><span class="font-semibold text-blue-700">${ct.status}</span>${ct.stage && ct.subject !== '-' ? ' · ' + ct.subject : ''}</div>
+                  </li>`).join('')}
+              </ul>
             </div>
           </div>
         </div>
       `;
     }
 
-    function saveStudentData(e, studentId) {
-      e.preventDefault();
-      const student = usersList.find(u => u.id === studentId);
-      if (!student) return;
+    function actionForm(ct, kind) {
+      const box = inner => `<div class="mt-3 pt-3 border-t border-amber-200 space-y-3">${inner}
+        <div class="flex gap-2"><button onclick="adminConfirm()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold">Enregistrer</button>
+        <button onclick="pendingAction=null; renderActiveTab();" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 font-semibold">Annuler</button></div></div>`;
+      const inp = 'w-full bg-white border border-slate-200 rounded-xl p-2';
+      if (kind === 'pris') return box(`<label class="block font-bold text-slate-700">La rencontre a eu lieu
+          <select id="adm-type" class="${inp} mt-1"><option>dans l'entreprise</option><option>à distance</option></select></label>`);
+      if (kind === 'refusé') return box(`<label class="block font-bold text-slate-700">Raison du refus (obligatoire)
+          <textarea id="adm-reason" rows="2" class="${inp} mt-1"></textarea></label>`);
+      if (kind === 'non suivi') return box(`<p class="text-slate-600">Le contact passera à l'état « non suivi ».</p>`);
+      const co = companies.find(c => c.id === ct.companyId);
+      const sups = co.supervisors.map(s => `<option value="${s.nom}">${s.nom} ${s.prenom}</option>`).join('');
+      return box(`<p class="font-bold text-slate-800">Création du stage : les 8 questions</p>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="font-semibold text-slate-700">1. Seul étudiant dans la société ?<select id="aq-seul" class="${inp} mt-1"><option>oui</option><option>non</option></select></label>
+          <label class="font-semibold text-slate-700">2. Société<input class="${inp} mt-1 bg-slate-50" value="${escapeAttr(ct.companyName)}" readonly></label>
+          <label class="font-semibold text-slate-700">3. Premier jour du stage<input id="aq-jour" type="date" class="${inp} mt-1"></label>
+          <label class="font-semibold text-slate-700">4. Téléphone en cas de problème<input id="aq-tel" class="${inp} mt-1"></label>
+          <label class="font-semibold text-slate-700">5. Responsable<select id="aq-resp" class="${inp} mt-1">${sups}<option value="">+ Nouveau responsable</option></select></label>
+          <label class="font-semibold text-slate-700">6. E-mail du responsable<input id="aq-mail" class="${inp} mt-1" value="${escapeAttr((co.supervisors[0] || {}).email || '')}"></label>
+          <label class="font-semibold text-slate-700 col-span-2">7. Sujet du stage<input id="aq-sujet" class="${inp} mt-1"></label>
+          <label class="font-semibold text-slate-700 col-span-2">8. Le stage a-t-il lieu en semaine, aux heures de bureau ?<select id="aq-hb" class="${inp} mt-1"><option value="oui">oui</option><option value="non">non (notification au professeur)</option></select></label>
+        </div>`);
+    }
 
-      const oldEmail = student.email;
-      student.nom = document.getElementById('st-nom').value.trim();
-      student.prenom = document.getElementById('st-prenom').value.trim();
-      student.email = document.getElementById('st-email').value.trim();
-      student.phone = document.getElementById('st-phone').value.trim();
-      student.address = document.getElementById('st-address').value.trim();
-      student.academicYear = document.getElementById('st-year').value;
-
-      contactsData.forEach(c => {
-        if (c.studentEmail === oldEmail) {
-          c.studentEmail = student.email;
-          c.studentName = `${student.prenom} ${student.nom}`;
-        }
-      });
-
+    function adminInitiate(studentId) {
+      const co = companies.find(c => c.id === document.getElementById('adm-new-company').value);
+      const u = usersList.find(x => x.id === studentId);
+      const row = { id: 'c' + Date.now(), year: currentYear, studentId, studentName: `${u.prenom} ${u.nom}`, companyId: co.id,
+        companyName: co.name + (co.keyword ? ' ' + co.keyword : ''), state: 'initié', type: '', reason: '', stage: null };
+      contactsData.push(toRow(row));
       renderActiveTab();
-      showToast(`Données mises à jour pour ${student.nom} ${student.prenom}.`);
+      showToast(`Contact initié avec ${companyLabel(co)} pour ${u.prenom} ${u.nom}.`);
+    }
+
+    function adminConfirm() {
+      const row = contactsData.find(c => c.id === pendingAction.id);
+      const kind = pendingAction.kind;
+      if (kind === 'pris') row.type = document.getElementById('adm-type').value;
+      if (kind === 'refusé') {
+        const reason = document.getElementById('adm-reason').value.trim();
+        if (!reason) { showToast('La raison du refus est obligatoire.', 'info'); return; }
+        row.reason = reason;
+      }
+      let msg = `Contact ${row.companyName} : ${kind}.`;
+      if (kind === 'accepté') {
+        const hb = document.getElementById('aq-hb').value;
+        row.stage = { subject: document.getElementById('aq-sujet').value.trim(), dateConv: '', supervisor: document.getElementById('aq-resp').value,
+          firstDay: document.getElementById('aq-jour').value.split('-').reverse().join('/'), officeHours: hb };
+        let n = 0;
+        contactsData.forEach(c => { if (c.studentId === row.studentId && c.year === row.year && c.id !== row.id && enCours(c)) { c.state = 'suspendu'; refreshRow(c); n++; } });
+        if (hb === 'non') DATA_NOTIFS.push({ id: 'n' + Date.now(), contactId: row.id, date: new Date().toLocaleDateString('fr-BE'), read: false });
+        msg = `Stage créé chez ${row.companyName}. ${n} autre(s) contact(s) suspendu(s)${hb === 'non' ? ' ; notification envoyée au professeur' : ''}.`;
+      }
+      row.state = kind;
+      refreshRow(row);
+      pendingAction = null;
+      renderActiveTab();
+      showToast(msg);
     }
 
     function renderUeTab(container) {
@@ -757,7 +714,7 @@
       companies.forEach(c => {
         (c.supervisors || []).forEach(s => {
           const text = `${s.nom} ${s.prenom} ${c.name} ${c.city} ${s.tel} ${s.email}`.toLowerCase();
-          if (!q || text.includes(q)) list.push({ company: c.name, city: c.city, ...s });
+          if (!q || text.includes(q)) list.push({ company: companyLabel(c), city: c.city, ...s });
         });
       });
 
@@ -799,7 +756,7 @@
           <p><strong>Nom :</strong> Lancaster Annouck</p>
           <p><strong>Email :</strong> <span class="text-blue-600">Annouck.Lancaster@vinci.be</span></p>
           <p><strong>Rôle :</strong> Administratif</p>
-          <p><strong>Date de première connexion :</strong> 10/10/24</p>
+          <p><strong>Date de première connexion :</strong> 10/10/2024</p>
         </div>
       `;
     }

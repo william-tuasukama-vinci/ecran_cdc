@@ -76,14 +76,14 @@
         <span>Se connecter en tant que Professeur</span>
       </button>
 
-      <!-- Encart U.E & Planning 2024-2025 -->
+      <!-- Encart U.E & Planning 2026-2027 -->
       <div class="w-full bg-slate-50 rounded-2xl p-4 sm:p-5 text-left border border-slate-200 space-y-3 mb-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600">Unité d'Enseignement (U.E)</span>
             <h2 class="text-xs sm:text-sm font-extrabold text-slate-900">BINV2160-1 Analyse et modélisation - Cahier des charges</h2>
           </div>
-          <span class="self-start sm:self-auto px-2.5 py-0.5 bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-extrabold rounded-full">2024-2025</span>
+          <span class="self-start sm:self-auto px-2.5 py-0.5 bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-extrabold rounded-full">2026-2027</span>
         </div>
 
         <div class="overflow-x-auto">
@@ -179,7 +179,7 @@
           <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
           <span>Supervision Académique</span>
         </div>
-        <span class="current-year-label text-indigo-400 font-mono font-bold">2024-2025</span>
+        <span class="current-year-label text-indigo-400 font-mono font-bold">2026-2027</span>
       </div>
     </aside>
 
@@ -191,9 +191,10 @@
         <div class="flex items-center gap-2.5">
           <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">Année académique :</span>
           <select id="prof-academic-year-select" onchange="changeProfAcademicYear(this.value)" class="bg-indigo-50 border border-indigo-200 text-indigo-700 font-extrabold text-xs rounded-xl px-3 py-2 focus:outline-none">
-            <option value="2024-2025" selected>2024-2025</option>
+            <option value="2023-2024">2023-2024</option>
+            <option value="2024-2025">2024-2025</option>
             <option value="2025-2026">2025-2026</option>
-            <option value="2026-2027">2026-2027</option>
+            <option value="2026-2027" selected>2026-2027</option>
           </select>
         </div>
 
@@ -234,19 +235,19 @@
         <div id="view-dashboard" class="space-y-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Tableau de bord des stages (<span class="current-year-label">2024-2025</span>)</h1>
+              <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Tableau de bord des stages (<span class="current-year-label">2026-2027</span>)</h1>
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-card-glow flex items-center justify-between">
               <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Stages acceptés</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Étudiants ayant trouvé un stage</span>
                 <div class="flex items-baseline gap-2 mt-2">
                   <span id="kpi-students-found" class="text-3xl font-extrabold text-slate-900">5</span>
                   <span id="kpi-students-ratio" class="text-xs font-semibold text-emerald-600">/ 7 étudiants (71,4%)</span>
                 </div>
-                <p class="text-[11px] text-slate-500 mt-1">Année académique <span class="current-year-label font-bold">2024-2025</span></p>
+                <p class="text-[11px] text-slate-500 mt-1">Année académique <span class="current-year-label font-bold">2026-2027</span></p>
               </div>
               <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
                 <i data-lucide="user-check" class="w-6 h-6"></i>
@@ -260,7 +261,7 @@
                   <span id="kpi-companies-accepted" class="text-3xl font-extrabold text-blue-600">4</span>
                   <span class="text-xs font-semibold text-slate-500">sur 10 entreprises</span>
                 </div>
-                <p class="text-[11px] text-blue-600 font-semibold mt-1">Consulter l'annuaire (<span class="current-year-label">2024-2025</span>) →</p>
+                <p class="text-[11px] text-blue-600 font-semibold mt-1">Consulter l'annuaire (<span class="current-year-label">2026-2027</span>) →</p>
               </div>
               <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
                 <i data-lucide="building-2" class="w-6 h-6"></i>
@@ -282,6 +283,11 @@
             </div>
           </div>
 
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-4"><i data-lucide="pie-chart" class="w-4 h-4 text-emerald-600"></i> <span>Étudiants avec et sans stage (<span class="current-year-label">2026-2027</span>)</span></h2>
+            <div id="year-chart" class="flex items-center gap-10"></div>
+          </div>
+
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
@@ -296,11 +302,10 @@
                 <thead>
                   <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-bold">
                     <th class="py-3.5 px-4">Année académique</th>
-                    <th class="py-3.5 px-4">Étudiants inscrits</th>
-                    <th class="py-3.5 px-4">Contacts encodés</th>
-                    <th class="py-3.5 px-4">Stages acceptés</th>
-                    <th class="py-3.5 px-4">Entreprises d'accueil</th>
-                    <th class="py-3.5 px-4">Taux de placement</th>
+                    <th class="py-3.5 px-4">Avec un stage</th>
+                    <th class="py-3.5 px-4">Sans stage</th>
+                    <th class="py-3.5 px-4">Total</th>
+                    <th class="py-3.5 px-4">Répartition</th>
                   </tr>
                 </thead>
                 <tbody id="stats-years-tbody" class="divide-y divide-slate-100"></tbody>
@@ -314,7 +319,7 @@
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
-                Entreprises & Responsables (<span class="current-year-label">2024-2025</span>)
+                <span>Entreprises & Responsables (<span class="current-year-label">2026-2027</span>)</span>
                 <span id="prof-companies-count" class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-600 border border-blue-100">10 entreprises</span>
               </h1>
               <p class="text-xs text-slate-500 mt-1">Toutes les entreprises, leurs responsables, les stages acceptés et les contacts pris sur l'année sélectionnée.</p>
@@ -343,7 +348,7 @@
                     <th class="py-4 px-3">Adresse & Ville</th>
                     <th class="py-4 px-3">Tél / Email</th>
                     <th class="py-4 px-4">Responsable(s) référencé(s)</th>
-                    <th class="py-4 px-3">Statut (<span class="current-year-label">2024-2025</span>)</th>
+                    <th class="py-4 px-3">Statut (<span class="current-year-label">2026-2027</span>)</th>
                     <th class="py-4 px-5 text-right">Suivi</th>
                   </tr>
                 </thead>
@@ -361,7 +366,7 @@
                 Annuaire des utilisateurs HE Vinci
                 <span id="prof-all-users-count" class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">25 utilisateurs</span>
               </h1>
-              <p class="text-xs text-slate-500 mt-1">Liste des professeurs, membres administratifs et étudiants (2024-2025, 2025-2026 et 2026-2027).</p>
+              <p class="text-xs text-slate-500 mt-1">Liste des professeurs, membres administratifs et étudiants (toutes les années).</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2" id="prof-user-role-filters">
@@ -392,9 +397,9 @@
         <div id="view-notifications" class="hidden space-y-6 max-w-5xl">
           <div class="border-b border-slate-200 pb-4">
             <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
-              <i data-lucide="moon" class="w-6 h-6 text-rose-600"></i> Notifications — Stages hors heures de bureau (<span class="current-year-label">2024-2025</span>)
+              <i data-lucide="moon" class="w-6 h-6 text-rose-600"></i> Notifications — Stages hors heures de bureau
             </h1>
-            <p class="text-xs text-slate-500 mt-1">Liste des stages effectués uniquement en dehors des heures de bureau pour l'année sélectionnée.</p>
+            <p class="text-xs text-slate-500 mt-1">Une notification est créée quand l'étudiant répond « non » à la question 8 (stage en semaine, aux heures de bureau). Les non lues apparaissent en premier ; cliquer sur une notification l'ouvre et la marque comme lue.</p>
           </div>
           <div id="offhours-list-container" class="space-y-3"></div>
         </div>
@@ -472,7 +477,7 @@
     <aside id="company-detail-drawer" class="fixed top-0 right-0 h-full w-full max-w-2xl bg-white z-50 shadow-2xl flex flex-col drawer-closed transition-transform duration-300 ease-out border-l border-slate-100">
       <div class="p-6 bg-navy-900 text-white flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-electric-400">Fiche entreprise (<span class="current-year-label">2024-2025</span>)</span>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-electric-400">Fiche entreprise (<span class="current-year-label">2026-2027</span>)</span>
           <h3 id="drawer-comp-name" class="font-bold text-lg mt-0.5">Nom Entreprise</h3>
         </div>
         <button onclick="closeCompanyDetailDrawer()" class="p-2 rounded-xl bg-white/10 text-white hover:bg-white/20">
@@ -487,192 +492,31 @@
   </div>
 
   <script>
-    let currentProfAcademicYear = '2024-2025';
+    let currentProfAcademicYear = '2026-2027';
 
-    const allUsersList = [
-      { nom: 'Lehmann', prenom: 'Brigitte', role: 'Professeur', academicYear: '', email: 'Brigitte.Lehmann@vinci.be', firstLogin: '18/08/24' },
-      { nom: 'Ledent', prenom: 'Emile', role: 'Professeur', academicYear: '', email: 'Emile.Ledent@vinci.be', firstLogin: '18/08/24' },
-      { nom: 'Lancaster', prenom: 'Annouck', role: 'Administratif', academicYear: '', email: 'Annouck.Lancaster@vinci.be', firstLogin: '10/10/24' },
-      { nom: 'Skile', prenom: 'Elie', role: 'Etudiant', academicYear: '2024-2025', email: 'Elie.Skile@student.vinci.be', firstLogin: '25/09/24' },
-      { nom: 'Ilot', prenom: 'Basile', role: 'Etudiant', academicYear: '2024-2025', email: 'Basile.Ilot@student.vinci.be', firstLogin: '25/09/24' },
-      { nom: 'Frilot', prenom: 'Basile', role: 'Etudiant', academicYear: '2024-2025', email: 'Basile.Frilot@student.vinci.be', firstLogin: '25/09/24' },
-      { nom: 'Dito', prenom: 'Arnaud', role: 'Etudiant', academicYear: '2024-2025', email: 'Arnaud.Dito@student.vinci.be', firstLogin: '25/09/24' },
-      { nom: 'Dilo', prenom: 'Arnaud', role: 'Etudiant', academicYear: '2024-2025', email: 'Arnaud.Dilo@student.vinci.be', firstLogin: '25/09/24' },
-      { nom: 'Dilot', prenom: 'Cédric', role: 'Etudiant', academicYear: '2024-2025', email: 'Cedric.Dilot@student.vinci.be', firstLogin: '25/09/24' },
-      { nom: 'Linot', prenom: 'Auristelle', role: 'Etudiant', academicYear: '2024-2025', email: 'Auristelle.Linot@student.vinci.be', firstLogin: '25/09/24' },
-      { nom: 'Demoulin', prenom: 'Jeremy', role: 'Etudiant', academicYear: '2025-2026', email: 'Jeremy.Demoulin@student.vinci.be', firstLogin: '26/09/25' },
-      { nom: 'Moulin', prenom: 'Arthur', role: 'Etudiant', academicYear: '2025-2026', email: 'Arthur.Moulin@student.vinci.be', firstLogin: '26/09/25' },
-      { nom: 'Moulin', prenom: 'Hugo', role: 'Etudiant', academicYear: '2025-2026', email: 'Hugo.Moulin@student.vinci.be', firstLogin: '26/09/25' },
-      { nom: 'Mile', prenom: 'Aurèle', role: 'Etudiant', academicYear: '2025-2026', email: 'Aurèle.Mile@student.vinci.be', firstLogin: '26/09/25' },
-      { nom: 'Mile', prenom: 'Frank', role: 'Etudiant', academicYear: '2025-2026', email: 'Frank.Mile@student.vinci.be', firstLogin: '26/09/25' },
-      { nom: 'Dumoulin', prenom: 'Basile', role: 'Etudiant', academicYear: '2025-2026', email: 'Basile.Dumoulin@student.vinci.be', firstLogin: '26/09/25' },
-      { nom: 'Dumoulin', prenom: 'Axel', role: 'Etudiant', academicYear: '2025-2026', email: 'Axel.Dumoulin@student.vinci.be', firstLogin: '26/09/25' },
-      { nom: 'Delo', prenom: 'Caroline', role: 'Etudiant', academicYear: '2026-2027', email: 'Caroline.Delo@student.vinci.be', firstLogin: '25/09/26' },
-      { nom: 'Skile', prenom: 'Achille', role: 'Etudiant', academicYear: '2026-2027', email: 'Achille.Skile@student.vinci.be', firstLogin: '25/09/26' },
-      { nom: 'Bode', prenom: 'Gaëlle', role: 'Etudiant', academicYear: '2026-2027', email: 'Gaelle.Bode@student.vinci.be', firstLogin: '25/09/26' },
-      { nom: 'Line', prenom: 'Caroline', role: 'Etudiant', academicYear: '2026-2027', email: 'Caroline.Line@student.vinci.be', firstLogin: '25/09/26' },
-      { nom: 'Frilot', prenom: 'Gaëlle', role: 'Etudiant', academicYear: '2026-2027', email: 'Gaelle.Frilot@student.vinci.be', firstLogin: '25/09/26' },
-      { nom: 'Frilot', prenom: 'Basile', role: 'Etudiant', academicYear: '2026-2027', email: 'Basile.Frilot26@student.vinci.be', firstLogin: '25/09/26' },
-      { nom: 'Dumoulin', prenom: 'Basile', role: 'Etudiant', academicYear: '2026-2027', email: 'Basile.Dumoulin26@student.vinci.be', firstLogin: '25/09/26' },
-      { nom: 'Le', prenom: 'Théophile', role: 'Etudiant', academicYear: '2026-2027', email: 'Theophile.Le@student.vinci.be', firstLogin: '25/09/26' }
-    ];
+    /* DONNEES-DEBUT : générées par gen_donnees.py depuis le fichier du client (Annexe 2) et la réponse de la professeure du 05/12 */
+const DATA_USERS = [{"id": "u1", "nom": "Lehmann", "prenom": "Brigitte", "role": "Professeur", "academicYear": "", "email": "Brigitte.Lehmann@vinci.be", "firstLogin": "18/08/2024"}, {"id": "u2", "nom": "Ledent", "prenom": "Emile", "role": "Professeur", "academicYear": "", "email": "Emile.Ledent@vinci.be", "firstLogin": "18/08/2024"}, {"id": "u3", "nom": "Lancaster", "prenom": "Annouck", "role": "Administratif", "academicYear": "", "email": "Annouck.Lancaster@vinci.be", "firstLogin": "10/10/2024"}, {"id": "u4", "nom": "Skile", "prenom": "Elle", "role": "Etudiant", "academicYear": "2024-2025", "email": "Elle.Skile@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u5", "nom": "Ilotie", "prenom": "Basile", "role": "Etudiant", "academicYear": "2024-2025", "email": "Basile.Ilotie@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u6", "nom": "Frilot", "prenom": "Basile", "role": "Etudiant", "academicYear": "2024-2025", "email": "Basile.Frilot@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u7", "nom": "Ilot", "prenom": "Basile", "role": "Etudiant", "academicYear": "2024-2025", "email": "Basile.Ilot@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u8", "nom": "Dito", "prenom": "Arnaud", "role": "Etudiant", "academicYear": "2024-2025", "email": "Arnaud.Dito@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u9", "nom": "Dilo", "prenom": "Arnaud", "role": "Etudiant", "academicYear": "2024-2025", "email": "Arnaud.Dilo@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u10", "nom": "Dilot", "prenom": "Cedric", "role": "Etudiant", "academicYear": "2024-2025", "email": "Cedric.Dilot@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u11", "nom": "Linot", "prenom": "Auristelle", "role": "Etudiant", "academicYear": "2024-2025", "email": "Auristelle.Linot@student.vinci.be", "firstLogin": "25/09/2024"}, {"id": "u12", "nom": "Demoulin", "prenom": "Basile", "role": "Etudiant", "academicYear": "2025-2026", "email": "Basile.Demoulin@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u13", "nom": "Moulin", "prenom": "Arthur", "role": "Etudiant", "academicYear": "2025-2026", "email": "Arthur.Moulin@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u14", "nom": "Moulin", "prenom": "Hugo", "role": "Etudiant", "academicYear": "2025-2026", "email": "Hugo.Moulin@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u15", "nom": "Demoulin", "prenom": "Jeremy", "role": "Etudiant", "academicYear": "2025-2026", "email": "Jeremy.Demoulin@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u16", "nom": "Mile", "prenom": "Aurèle", "role": "Etudiant", "academicYear": "2025-2026", "email": "Aurèle.Mile@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u17", "nom": "Mile", "prenom": "Frank", "role": "Etudiant", "academicYear": "2025-2026", "email": "Frank.Mile@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u18", "nom": "Dumoulin", "prenom": "Basile", "role": "Etudiant", "academicYear": "2025-2026", "email": "Basile.Dumoulin@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u19", "nom": "Dumoulin", "prenom": "Axel", "role": "Etudiant", "academicYear": "2025-2026", "email": "Axel.Dumoulin@student.vinci.be", "firstLogin": "26/09/2025"}, {"id": "u20", "nom": "Line", "prenom": "Caroline", "role": "Etudiant", "academicYear": "2026-2027", "email": "Caroline.Line@student.vinci.be", "firstLogin": "25/09/2026"}, {"id": "u21", "nom": "Ile", "prenom": "Achille", "role": "Etudiant", "academicYear": "2026-2027", "email": "Achille.Ile@student.vinci.be", "firstLogin": "25/09/2026"}, {"id": "u22", "nom": "Ile", "prenom": "Basile", "role": "Etudiant", "academicYear": "2026-2027", "email": "Basile.Ile@student.vinci.be", "firstLogin": "25/09/2026"}, {"id": "u23", "nom": "Skile", "prenom": "Achille", "role": "Etudiant", "academicYear": "2026-2027", "email": "Achille.Skile@student.vinci.be", "firstLogin": "25/09/2026"}, {"id": "u24", "nom": "Skile", "prenom": "Carole", "role": "Etudiant", "academicYear": "2026-2027", "email": "Carole.Skile@student.vinci.be", "firstLogin": "25/09/2026"}, {"id": "u25", "nom": "Ile", "prenom": "Théophile", "role": "Etudiant", "academicYear": "2026-2027", "email": "Théophile.Ile@student.vinci.be", "firstLogin": "25/09/2026"}];
+const DATA_COMPANIES = [{"id": "1", "name": "Assyst Europe", "keyword": "", "phone": "02.609.25.00", "email": "", "address": "Avenue du Japon, 1/B9", "city": "1420 Braine-l'Alleud", "supervisors": [{"nom": "Assal", "prenom": "Farid", "tel": "0474 39 69 09", "email": "f.assal@assyst-europe.com"}]}, {"id": "2", "name": "AXIS SRL", "keyword": "", "phone": "02 752 17 60", "email": "", "address": "Avenue de l'Hélianthe, 63", "city": "1180 Uccle", "supervisors": [{"nom": "Barn", "prenom": "Henri", "tel": "02 752 17 60", "email": "h.barn@axis.be"}]}, {"id": "3", "name": "Infrabel", "keyword": "", "phone": "02 525 22 11", "email": "", "address": "Rue Bara, 135", "city": "1070 Bruxelles", "supervisors": [{"nom": "Bokiau", "prenom": "Louis", "tel": "0456687765", "email": "louis.bokiau@infrabel.be"}]}, {"id": "4", "name": "La route du papier", "keyword": "", "phone": "02 586 16 65", "email": "hr@laroutedupapier.com", "address": "Avenue des Mimosas, 83", "city": "1150 Woluwe-Saint-Pierre", "supervisors": [{"nom": "Ile", "prenom": "Emile", "tel": "0489 32 16 54", "email": "emile.ile@laroutedupapier.com"}]}, {"id": "5", "name": "LetsBuild", "keyword": "", "phone": "", "email": "hr@letsbuild.be", "address": "Chaussée de Bruxelles, 135A", "city": "1310 La Hulpe", "supervisors": [{"nom": "Dossche", "prenom": "Stéphanie", "tel": "014.54.67.54", "email": "stephanie.dossche@letsbuild.com"}]}, {"id": "6", "name": "Niboo", "keyword": "", "phone": "0487 02 79 13", "email": "", "address": "Boulevard du Souverain, 24", "city": "1170 Watermael-Boisfort", "supervisors": [{"nom": "Lefever", "prenom": "Sam", "tel": "0487 02 79 13", "email": "sam@niboo.com"}]}, {"id": "7", "name": "Sopra Steria", "keyword": "", "phone": "02 566 66 66", "email": "", "address": "Avenue Arnaud Fraiteur, 15/23", "city": "1050 Bruxelles", "supervisors": [{"nom": "Alvarez Corchete", "prenom": "Roberto", "tel": "02.566.60.14", "email": "roberto.alvarez@soprasteria.com"}]}, {"id": "8", "name": "The Bayard Partnership", "keyword": "", "phone": "02 309 52 45", "email": "", "address": "Grauwmeer, 1/57 bte 55", "city": "3001 Leuven", "supervisors": []}, {"id": "9", "name": "Infrabel", "keyword": "I-ICT Ring station", "phone": "02.212.88.88", "email": "", "address": "Rue des deux gares, 82", "city": "1070 Bruxelles", "supervisors": [{"nom": "Cordier", "prenom": "Jean-Claude", "tel": "0456 678 567", "email": "jeanclaude.cordier@INFRABEL.BE"}]}, {"id": "10", "name": "Idealis Consulting", "keyword": "", "phone": "", "email": "hr@idealisconsulting.com", "address": "Fond Jean Pâques, 4", "city": "1348 Louvain-la-Neuve", "supervisors": []}];
+const DATA_CONTACTS = [{"id": "c1", "year": "2024-2025", "studentId": "u4", "studentName": "Elle Skile", "companyId": "4", "companyName": "La route du papier", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "Conservation et restauration d’œuvres d’art", "dateConv": "25/11/2024", "supervisor": "Ile", "firstDay": "05/02/2025", "officeHours": ""}}, {"id": "c2", "year": "2024-2025", "studentId": "u7", "studentName": "Basile Ilot", "companyId": "7", "companyName": "Sopra Steria", "state": "non suivi", "type": "", "reason": "", "stage": null}, {"id": "c3", "year": "2024-2025", "studentId": "u6", "studentName": "Basile Frilot", "companyId": "8", "companyName": "The Bayard Partnership", "state": "refusé", "type": "à distance", "reason": "ne prennent pas de stage", "stage": null}, {"id": "c4", "year": "2024-2025", "studentId": "u8", "studentName": "Arnaud Dito", "companyId": "7", "companyName": "Sopra Steria", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "L'analyste au centre du développement", "dateConv": "17/11/2024", "supervisor": "Alvarez Corchete", "firstDay": "05/02/2025", "officeHours": ""}}, {"id": "c5", "year": "2024-2025", "studentId": "u9", "studentName": "Arnaud Dilo", "companyId": "7", "companyName": "Sopra Steria", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "L'analyste au centre du développement", "dateConv": "17/11/2024", "supervisor": "Alvarez Corchete", "firstDay": "05/02/2025", "officeHours": ""}}, {"id": "c6", "year": "2024-2025", "studentId": "u10", "studentName": "Cedric Dilot", "companyId": "1", "companyName": "Assyst Europe", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "ERP : Microsoft Dynamics 366", "dateConv": "23/11/2024", "supervisor": "Assal", "firstDay": "05/02/2025", "officeHours": ""}}, {"id": "c7", "year": "2024-2025", "studentId": "u10", "studentName": "Cedric Dilot", "companyId": "7", "companyName": "Sopra Steria", "state": "refusé", "type": "dans l'entreprise", "reason": "Choix autre étudiant", "stage": null}, {"id": "c8", "year": "2024-2025", "studentId": "u11", "studentName": "Auristelle Linot", "companyId": "3", "companyName": "Infrabel", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "Entretien des rails", "dateConv": "22/11/2024", "supervisor": "Hibo", "firstDay": "06/02/2025", "officeHours": ""}}, {"id": "c9", "year": "2024-2025", "studentId": "u11", "studentName": "Auristelle Linot", "companyId": "7", "companyName": "Sopra Steria", "state": "suspendu", "type": "", "reason": "", "stage": null}, {"id": "c10", "year": "2024-2025", "studentId": "u11", "studentName": "Auristelle Linot", "companyId": "6", "companyName": "Niboo", "state": "refusé", "type": "à distance", "reason": "Choix autre étudiant", "stage": null}, {"id": "c11", "year": "2025-2026", "studentId": "u15", "studentName": "Jeremy Demoulin", "companyId": "1", "companyName": "Assyst Europe", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "CRM : Microsoft Dynamics 365 For Sales", "dateConv": "23/11/2025", "supervisor": "Assal", "firstDay": "04/02/2026", "officeHours": ""}}, {"id": "c12", "year": "2025-2026", "studentId": "u13", "studentName": "Arthur Moulin", "companyId": "2", "companyName": "AXIS SRL", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "Un métier : chef de projet", "dateConv": "19/10/2025", "supervisor": "Barn", "firstDay": "29/01/2026", "officeHours": ""}}, {"id": "c13", "year": "2025-2026", "studentId": "u14", "studentName": "Hugo Moulin", "companyId": "2", "companyName": "AXIS SRL", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "Un métier : chef de projet", "dateConv": "19/10/2025", "supervisor": "Barn", "firstDay": "29/01/2026", "officeHours": ""}}, {"id": "c14", "year": "2025-2026", "studentId": "u16", "studentName": "Aurèle Mile", "companyId": "2", "companyName": "AXIS SRL", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "Un métier : chef de projet", "dateConv": "19/10/2025", "supervisor": "Barn", "firstDay": "29/01/2026", "officeHours": ""}}, {"id": "c15", "year": "2025-2026", "studentId": "u17", "studentName": "Frank Mile", "companyId": "2", "companyName": "AXIS SRL", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "Un métier : chef de projet", "dateConv": "19/10/2025", "supervisor": "Barn", "firstDay": "29/01/2026", "officeHours": ""}}, {"id": "c16", "year": "2025-2026", "studentId": "u18", "studentName": "Basile Dumoulin", "companyId": "2", "companyName": "AXIS SRL", "state": "refusé", "type": "dans l'entreprise", "reason": "Entretien n'a pas eu lieu", "stage": null}, {"id": "c17", "year": "2025-2026", "studentId": "u18", "studentName": "Basile Dumoulin", "companyId": "6", "companyName": "Niboo", "state": "refusé", "type": "dans l'entreprise", "reason": "Entretien n'a pas eu lieu", "stage": null}, {"id": "c18", "year": "2025-2026", "studentId": "u18", "studentName": "Basile Dumoulin", "companyId": "7", "companyName": "Sopra Steria", "state": "refusé", "type": "à distance", "reason": "Entretien n'a pas eu lieu", "stage": null}, {"id": "c19", "year": "2025-2026", "studentId": "u19", "studentName": "Axel Dumoulin", "companyId": "7", "companyName": "Sopra Steria", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "sBMS project - Java Development", "dateConv": "17/10/2025", "supervisor": "Alvarez Corchete", "firstDay": "04/02/2026", "officeHours": ""}}, {"id": "c20", "year": "2025-2026", "studentId": "u6", "studentName": "Basile Frilot", "companyId": "7", "companyName": "Sopra Steria", "state": "refusé", "type": "à distance", "reason": "Choix autre étudiant", "stage": null}, {"id": "c21", "year": "2025-2026", "studentId": "u7", "studentName": "Basile Ilot", "companyId": "7", "companyName": "Sopra Steria", "state": "refusé", "type": "à distance", "reason": "Choix autre étudiant", "stage": null}, {"id": "c22", "year": "2026-2027", "studentId": "u24", "studentName": "Carole Skile", "companyId": "5", "companyName": "LetsBuild", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "Un ERP : Odoo", "dateConv": "09/10/2026", "supervisor": "Dossche", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c23", "year": "2026-2027", "studentId": "u21", "studentName": "Achille Ile", "companyId": "7", "companyName": "Sopra Steria", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "sBMS project - a complex environment", "dateConv": "08/10/2026", "supervisor": "Alvarez Corchete", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c24", "year": "2026-2027", "studentId": "u21", "studentName": "Achille Ile", "companyId": "6", "companyName": "Niboo", "state": "refusé", "type": "à distance", "reason": "N'ont pas accepté d'avoir un entretien", "stage": null}, {"id": "c25", "year": "2026-2027", "studentId": "u22", "studentName": "Basile Ile", "companyId": "1", "companyName": "Assyst Europe", "state": "accepté", "type": "dans l'entreprise", "reason": "", "stage": {"subject": "CRM : Microsoft Dynamics 365 For Sales", "dateConv": "12/10/2026", "supervisor": "Assal", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c26", "year": "2026-2027", "studentId": "u22", "studentName": "Basile Ile", "companyId": "5", "companyName": "LetsBuild", "state": "suspendu", "type": "à distance", "reason": "", "stage": null}, {"id": "c27", "year": "2026-2027", "studentId": "u22", "studentName": "Basile Ile", "companyId": "7", "companyName": "Sopra Steria", "state": "suspendu", "type": "", "reason": "", "stage": null}, {"id": "c28", "year": "2026-2027", "studentId": "u22", "studentName": "Basile Ile", "companyId": "6", "companyName": "Niboo", "state": "refusé", "type": "dans l'entreprise", "reason": "ne prennent qu'un seul étudiant", "stage": null}, {"id": "c29", "year": "2026-2027", "studentId": "u20", "studentName": "Caroline Line", "companyId": "6", "companyName": "Niboo", "state": "refusé", "type": "à distance", "reason": "Pas d’affinité avec le l’ERP Odoo", "stage": null}, {"id": "c30", "year": "2026-2027", "studentId": "u20", "studentName": "Caroline Line", "companyId": "7", "companyName": "Sopra Steria", "state": "non suivi", "type": "", "reason": "", "stage": null}, {"id": "c31", "year": "2026-2027", "studentId": "u20", "studentName": "Caroline Line", "companyId": "5", "companyName": "LetsBuild", "state": "pris", "type": "à distance", "reason": "", "stage": null}, {"id": "c32", "year": "2026-2027", "studentId": "u25", "studentName": "Théophile Ile", "companyId": "7", "companyName": "Sopra Steria", "state": "suspendu", "type": "", "reason": "", "stage": null}, {"id": "c33", "year": "2026-2027", "studentId": "u25", "studentName": "Théophile Ile", "companyId": "6", "companyName": "Niboo", "state": "suspendu", "type": "", "reason": "", "stage": null}, {"id": "c34", "year": "2026-2027", "studentId": "u25", "studentName": "Théophile Ile", "companyId": "5", "companyName": "LetsBuild", "state": "suspendu", "type": "", "reason": "", "stage": null}, {"id": "c35", "year": "2026-2027", "studentId": "u25", "studentName": "Théophile Ile", "companyId": "9", "companyName": "Infrabel I-ICT Ring station", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "", "dateConv": "09/10/2026", "supervisor": "Cordier Jean-Claude", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c36", "year": "2026-2027", "studentId": "u23", "studentName": "Achille Skile", "companyId": "7", "companyName": "Sopra Steria", "state": "initié", "type": "", "reason": "", "stage": null}, {"id": "c37", "year": "2026-2027", "studentId": "u5", "studentName": "Basile Ilotie", "companyId": "9", "companyName": "Infrabel I-ICT Ring station", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "", "dateConv": "09/10/2026", "supervisor": "Cordier Jean-Claude", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c38", "year": "2026-2027", "studentId": "u7", "studentName": "Basile Ilot", "companyId": "9", "companyName": "Infrabel I-ICT Ring station", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "", "dateConv": "09/10/2026", "supervisor": "Cordier Jean-Claude", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c39", "year": "2026-2027", "studentId": "u6", "studentName": "Basile Frilot", "companyId": "4", "companyName": "La route du papier", "state": "non suivi", "type": "à distance", "reason": "", "stage": null}, {"id": "c40", "year": "2026-2027", "studentId": "u6", "studentName": "Basile Frilot", "companyId": "4", "companyName": "La route du papier", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "", "dateConv": "24/11/2026", "supervisor": "Ile", "firstDay": "03/02/2027", "officeHours": "non"}}, {"id": "c41", "year": "2026-2027", "studentId": "u6", "studentName": "Basile Frilot", "companyId": "3", "companyName": "Infrabel", "state": "non suivi", "type": "", "reason": "", "stage": null}, {"id": "c42", "year": "2026-2027", "studentId": "u6", "studentName": "Basile Frilot", "companyId": "6", "companyName": "Niboo", "state": "refusé", "type": "à distance", "reason": "ne prennent qu'un seul étudiant", "stage": null}, {"id": "c43", "year": "2026-2027", "studentId": "u18", "studentName": "Basile Dumoulin", "companyId": "3", "companyName": "Infrabel", "state": "accepté", "type": "à distance", "reason": "", "stage": {"subject": "Sécurité & Bien-être des équipes", "dateConv": "24/11/2026", "supervisor": "Bokiau", "firstDay": "03/02/2027", "officeHours": "oui"}}, {"id": "c44", "year": "2026-2027", "studentId": "u18", "studentName": "Basile Dumoulin", "companyId": "5", "companyName": "LetsBuild", "state": "suspendu", "type": "à distance", "reason": "", "stage": null}, {"id": "c45", "year": "2026-2027", "studentId": "u18", "studentName": "Basile Dumoulin", "companyId": "7", "companyName": "Sopra Steria", "state": "suspendu", "type": "dans l'entreprise", "reason": "", "stage": null}];
+const DATA_NOTIFS = [{"id": "n1", "contactId": "c40", "date": "24/11/2026", "read": false}];
+const DATA_STATS = [{"year": "2023-2024", "found": 105, "notFound": 10, "total": 115}, {"year": "2024-2025", "found": 125, "notFound": 3, "total": 128}, {"year": "2025-2026", "found": 100, "notFound": 2, "total": 102}, {"year": "2026-2027", "found": 8, "notFound": 99, "total": 107}];
+/* DONNEES-FIN */
+    const allUsersList = DATA_USERS;
 
     let selectedProfUserRoleFilter = 'all';
 
-    const academicYearsStats = [
-      { year: '2024-2025', isCurrent: false, studentsTotal: 7, contactsTotal: 10, studentsFound: 5, companiesHosting: 4, rate: '71,4%', barWidth: '71%' },
-      { year: '2025-2026', isCurrent: false, studentsTotal: 8, contactsTotal: 10, studentsFound: 6, companiesHosting: 3, rate: '75,0%', barWidth: '75%' },
-      { year: '2026-2027', isCurrent: true, studentsTotal: 8, contactsTotal: 25, studentsFound: 7, companiesHosting: 5, rate: '87,5%', barWidth: '88%' }
-    ];
-
-    const companiesWithHistory = [
-      {
-        id: '1', name: 'Assyst Europe', keyword: '', city: "1420 Braine-l'Alleud", address: 'Avenue du Japon, 1/B9', phone: '02.609.25.00', email: '',
-        supervisors: [{ nom: 'Assal', prenom: 'Farid', tel: '0474 39 69 09', email: 'f.assal@assyst-europe.com' }],
-        acceptedStages: [
-          { year: '2024-2025', student: 'Cédric Dilot', subject: 'ERP : Microsoft Dynamics 366', supervisor: 'Assal', dateConv: '23/11/24', firstDay: '5/02/25', offHours: '' },
-          { year: '2025-2026', student: 'Jeremy Demoulin', subject: 'CRM : Microsoft Dynamics 365 For Sales', supervisor: 'Assal', dateConv: '23/11/25', firstDay: '4/02/26', offHours: '' },
-          { year: '2026-2027', student: 'Gaëlle Bode', subject: 'CRM : Microsoft Dynamics 365 For Sales', supervisor: 'Assal', dateConv: '12/10/26', firstDay: '3/02/27', offHours: 'oui' },
-          { year: '2026-2027', student: 'Gaëlle Frilot', subject: '-', supervisor: 'Assal', dateConv: '9/10/26', firstDay: '2/02/27', offHours: 'oui' }
-        ],
-        contactsTaken: [
-          { year: '2024-2025', student: 'Cédric Dilot', type: "Dans l'entreprise", subject: 'ERP : Microsoft Dynamics 366', status: 'accepté', offHours: '' },
-          { year: '2025-2026', student: 'Jeremy Demoulin', type: 'À distance', subject: 'CRM : Microsoft Dynamics 365 For Sales', status: 'accepté', offHours: '' },
-          { year: '2026-2027', student: 'Gaëlle Bode', type: 'À distance', subject: 'CRM : Microsoft Dynamics 365 For Sales', status: 'accepté', offHours: 'oui' },
-          { year: '2026-2027', student: 'Gaëlle Frilot', type: 'À distance', subject: '-', status: 'accepté', offHours: 'oui' }
-        ]
-      },
-      {
-        id: '2', name: 'AXIS SRL', keyword: '', city: '1180 Uccle', address: "Avenue de l'Hélianthe, 63", phone: '02 752 17 60', email: '',
-        supervisors: [{ nom: 'Barn', prenom: 'Henri', tel: '02 752 17 60', email: 'h.barn@axis.be' }],
-        acceptedStages: [
-          { year: '2025-2026', student: 'Arthur Moulin', subject: 'Un métier : chef de projet', supervisor: 'Barn', dateConv: '19/10/25', firstDay: '29/01/26', offHours: '' },
-          { year: '2025-2026', student: 'Hugo Moulin', subject: 'Un métier : chef de projet', supervisor: 'Barn', dateConv: '19/10/25', firstDay: '29/01/26', offHours: '' },
-          { year: '2025-2026', student: 'Aurèle Mile', subject: 'Un métier : chef de projet', supervisor: 'Barn', dateConv: '19/10/25', firstDay: '29/01/26', offHours: '' },
-          { year: '2025-2026', student: 'Frank Mile', subject: 'Un métier : chef de projet', supervisor: 'Barn', dateConv: '19/10/25', firstDay: '29/01/26', offHours: '' }
-        ],
-        contactsTaken: [
-          { year: '2025-2026', student: 'Arthur Moulin', type: "Dans l'entreprise", subject: 'Un métier : chef de projet', status: 'accepté', offHours: '' },
-          { year: '2025-2026', student: 'Hugo Moulin', type: "Dans l'entreprise", subject: 'Un métier : chef de projet', status: 'accepté', offHours: '' },
-          { year: '2025-2026', student: 'Aurèle Mile', type: 'À distance', subject: 'Un métier : chef de projet', status: 'accepté', offHours: '' },
-          { year: '2025-2026', student: 'Frank Mile', type: 'À distance', subject: 'Un métier : chef de projet', status: 'accepté', offHours: '' },
-          { year: '2025-2026', student: 'Basile Dumoulin', type: "Dans l'entreprise", subject: '-', status: "refusé (Entretien n'a pas eu lieu)", offHours: '' }
-        ]
-      },
-      {
-        id: '3', name: 'Infrabel', keyword: '', city: '1070 Bruxelles', address: 'Rue Bara, 135', phone: '02 525 22 11', email: '',
-        supervisors: [
-          { nom: 'Cordier', prenom: 'Jean-Claude', tel: '0456 678 567', email: 'jeanclaude.cordier@INFRABEL.BE' },
-          { nom: 'Bokiau', prenom: 'Louis', tel: '0456687765', email: 'louis.bokiau@infrabel.be' }
-        ],
-        acceptedStages: [
-          { year: '2024-2025', student: 'Auristelle Linot', subject: 'Entretien des rails', supervisor: 'Niboo', dateConv: '22/11/24', firstDay: '6/02/25', offHours: '' }
-        ],
-        contactsTaken: [
-          { year: '2024-2025', student: 'Auristelle Linot', type: 'À distance', subject: 'Entretien des rails', status: 'accepté', offHours: '' },
-          { year: '2026-2027', student: 'Basile Frilot', type: 'À distance', subject: '-', status: 'refusé (suivi de contact)', offHours: '' },
-          { year: '2026-2027', student: 'Basile Dumoulin', type: 'À distance', subject: '-', status: 'pris', offHours: '' }
-        ]
-      },
-      {
-        id: '4', name: 'La route du papier', keyword: '', city: '1150 Woluwe-Saint-Pierre', address: 'Avenue des Mimosas, 83', phone: '02 586 16 65', email: 'hr@laroutedupapier.com',
-        supervisors: [{ nom: 'Ile', prenom: 'Emile', tel: '0489 32 16 54', email: 'emile.ile@laroutedupapier.com' }],
-        acceptedStages: [
-          { year: '2024-2025', student: 'Elie Skile', subject: 'Conservation et restauration d’œuvres d’art', supervisor: 'Ile', dateConv: '25/11/24', firstDay: '5/02/25', offHours: '' },
-          { year: '2026-2027', student: 'Basile Frilot', subject: '-', supervisor: 'Ile Emile', dateConv: '24/11/2026', firstDay: '22/02/2027', offHours: 'en dehors des heures de bureau' },
-          { year: '2026-2027', student: 'Basile Frilot', subject: 'Nouveauté : Base des données', supervisor: 'Cordier Jean-Claude', dateConv: '24/11/2026', firstDay: '15/02/2027', offHours: 'pendant les heures de bureau' }
-        ],
-        contactsTaken: [
-          { year: '2024-2025', student: 'Elie Skile', type: 'À distance', subject: 'Conservation et restauration d’œuvres d’art', status: 'accepté', offHours: '' },
-          { year: '2026-2027', student: 'Basile Frilot', type: 'À distance', subject: '-', status: 'accepté', offHours: 'en dehors des heures de bureau' },
-          { year: '2026-2027', student: 'Basile Frilot', type: 'À distance', subject: 'Nouveauté : Base des données', status: 'accepté', offHours: 'pendant les heures de bureau' }
-        ]
-      },
-      {
-        id: '5', name: 'LetsBuild', keyword: '', city: '1310 La Hulpe', address: 'Chaussée de Bruxelles, 135A', phone: '', email: 'hr@letsbuild.be',
-        supervisors: [{ nom: 'Dossche', prenom: 'Stéphanie', tel: '014.54.67.54', email: 'stephanie.dossche@letsbuild.com' }],
-        acceptedStages: [
-          { year: '2026-2027', student: 'Caroline Delo', subject: 'Un ERP : Odoo', supervisor: 'Dossche', dateConv: '9/10/26', firstDay: '2/02/27', offHours: 'oui' }
-        ],
-        contactsTaken: [
-          { year: '2026-2027', student: 'Caroline Delo', type: 'À distance', subject: 'Un ERP : Odoo', status: 'accepté', offHours: 'oui' },
-          { year: '2026-2027', student: 'Gaëlle Bode', type: 'À distance', subject: '-', status: 'suspendu', offHours: '' },
-          { year: '2026-2027', student: 'Caroline Line', type: 'À distance', subject: '-', status: 'pris', offHours: '' },
-          { year: '2026-2027', student: 'Théophile Le', type: '-', subject: '-', status: 'suspendu', offHours: '' },
-          { year: '2026-2027', student: 'Basile Dumoulin', type: 'À distance', subject: '-', status: 'pris', offHours: '' }
-        ]
-      },
-      {
-        id: '6', name: 'Niboo', keyword: '', city: '1170 Watermael-Boitsfort', address: 'Boulevard du Souverain, 24', phone: '0487 02 79 13', email: '',
-        supervisors: [{ nom: 'Lefever', prenom: 'Sam', tel: '0487 02 79 13', email: 'sam@niboo.com' }],
-        acceptedStages: [],
-        contactsTaken: [
-          { year: '2024-2025', student: 'Auristelle Linot', type: 'À distance', subject: '-', status: 'refusé (Choix autre étudiant)', offHours: '' },
-          { year: '2025-2026', student: 'Basile Dumoulin', type: "Dans l'entreprise", subject: '-', status: "refusé (Entretien n'a pas eu lieu)", offHours: '' },
-          { year: '2026-2027', student: 'Achille Skile', type: 'À distance', subject: '-', status: "refusé (N'ont pas accepté d'avoir un étudiant)", offHours: '' },
-          { year: '2026-2027', student: 'Gaëlle Bode', type: "Dans l'entreprise", subject: '-', status: 'refusé (ne prennent pas de stage cette année)', offHours: '' },
-          { year: '2026-2027', student: 'Caroline Line', type: "Dans l'entreprise", subject: '-', status: "refusé (Pas d'intérêt avec l'ERP Odoo)", offHours: '' },
-          { year: '2026-2027', student: 'Théophile Le', type: '-', subject: '-', status: 'suspendu', offHours: '' },
-          { year: '2026-2027', student: 'Basile Frilot', type: 'À distance', subject: '-', status: 'refusé (choix entre plusieurs étudiants)', offHours: '' }
-        ]
-      },
-      {
-        id: '7', name: 'Sopra Steria', keyword: '', city: '1050 Bruxelles', address: 'Avenue Arnaud Fraiteur, 15/23', phone: '02 566 66 66', email: '',
-        supervisors: [{ nom: 'Alvarez Corchete', prenom: 'Roberto', tel: '02.566.60.14', email: 'roberto.alvarez@soprasteria.com' }],
-        acceptedStages: [
-          { year: '2024-2025', student: 'Arnaud Dito', subject: "L'analyste au centre du développement", supervisor: 'Alvarez Corchete', dateConv: '17/11/24', firstDay: '5/02/25', offHours: '' },
-          { year: '2024-2025', student: 'Arnaud Dilo', subject: "L'analyste au centre du développement", supervisor: 'Alvarez Corchete', dateConv: '17/11/24', firstDay: '5/02/25', offHours: '' },
-          { year: '2025-2026', student: 'Axel Dumoulin', subject: 'sBMS project - Java Development', supervisor: 'Alvarez Corchete', dateConv: '17/10/25', firstDay: '4/02/26', offHours: '' },
-          { year: '2026-2027', student: 'Achille Skile', subject: 'sDMS project - a complete environment', supervisor: 'Alvarez Corchete', dateConv: '2/10/26', firstDay: '2/02/27', offHours: 'oui' }
-        ],
-        contactsTaken: [
-          { year: '2024-2025', student: 'Basile Ilot', type: 'À distance', subject: '-', status: 'non suivi', offHours: '' },
-          { year: '2024-2025', student: 'Arnaud Dito', type: "Dans l'entreprise", subject: "L'analyste au centre du développement", status: 'accepté', offHours: '' },
-          { year: '2024-2025', student: 'Arnaud Dilo', type: "Dans l'entreprise", subject: "L'analyste au centre du développement", status: 'accepté', offHours: '' },
-          { year: '2024-2025', student: 'Cédric Dilot', type: "Dans l'entreprise", subject: '-', status: 'refusé (Choix autre étudiant)', offHours: '' },
-          { year: '2024-2025', student: 'Auristelle Linot', type: 'À distance', subject: '-', status: 'suspendu', offHours: '' },
-          { year: '2025-2026', student: 'Basile Dumoulin', type: 'À distance', subject: '-', status: "refusé (Entretien n'a pas eu lieu)", offHours: '' },
-          { year: '2025-2026', student: 'Axel Dumoulin', type: 'À distance', subject: 'sBMS project - Java Development', status: 'accepté', offHours: '' },
-          { year: '2025-2026', student: 'Basile Frilot', type: 'À distance', subject: '-', status: 'refusé (Choix autre étudiant)', offHours: '' },
-          { year: '2026-2027', student: 'Basile Ilot', type: 'À distance', subject: '-', status: 'refusé (Choix autre étudiant)', offHours: '' },
-          { year: '2026-2027', student: 'Achille Skile', type: "Dans l'entreprise", subject: 'sDMS project - a complete environment', status: 'accepté', offHours: 'oui' },
-          { year: '2026-2027', student: 'Gaëlle Bode', type: 'À distance', subject: '-', status: 'suspendu', offHours: '' },
-          { year: '2026-2027', student: 'Caroline Line', type: 'À distance', subject: '-', status: 'non suivi', offHours: '' },
-          { year: '2026-2027', student: 'Théophile Le', type: '-', subject: '-', status: 'suspendu', offHours: '' },
-          { year: '2026-2027', student: 'Achille Skile', type: 'À distance', subject: '-', status: 'pris', offHours: '' },
-          { year: '2026-2027', student: 'Basile Dumoulin', type: "Dans l'entreprise", subject: '-', status: 'pris', offHours: '' }
-        ]
-      },
-      {
-        id: '8', name: 'The Bayard Partnership', keyword: '', city: '3001 Leuven', address: 'Grauwmeer, 1/57 bte 55', phone: '02 309 52 45', email: '',
-        supervisors: [],
-        acceptedStages: [],
-        contactsTaken: [
-          { year: '2024-2025', student: 'Basile Frilot', type: '-', subject: '-', status: 'refusé (ne prennent pas de stage)', offHours: '' }
-        ]
-      },
-      {
-        id: '9', name: 'Infrabel ICT Ying Station', keyword: 'I-ICT Ring station', city: '1070 Bruxelles', address: 'Rue des deux gares, 82', phone: '02.212.88.88', email: '',
-        supervisors: [
-          { nom: 'Cordier', prenom: 'Jean-Claude', tel: '0456 678 567', email: 'jeanclaude.cordier@INFRABEL.BE' },
-          { nom: 'Bokiau', prenom: 'Louis', tel: '0456687765', email: 'louis.bokiau@infrabel.be' }
-        ],
-        acceptedStages: [
-          { year: '2026-2027', student: 'Théophile Le', subject: '-', supervisor: 'Cordier Jean-Claude', dateConv: '9/10/26', firstDay: '2/02/27', offHours: 'oui' },
-          { year: '2026-2027', student: 'Basile Frilot', subject: '-', supervisor: 'Cordier Jean-Claude', dateConv: '9/10/26', firstDay: '2/02/27', offHours: 'oui' }
-        ],
-        contactsTaken: [
-          { year: '2026-2027', student: 'Théophile Le', type: 'À distance', subject: '-', status: 'accepté', offHours: 'oui' },
-          { year: '2026-2027', student: 'Basile Frilot', type: 'À distance', subject: '-', status: 'accepté', offHours: 'oui' }
-        ]
-      },
-      {
-        id: '10', name: 'Idealis Consulting', keyword: '', city: '1348 Louvain-la-Neuve', address: 'Fond Jean Pâques, 4', phone: '', email: 'hr@idealisconsulting.com',
-        supervisors: [],
-        acceptedStages: [],
-        contactsTaken: []
-      }
-    ];
+    const academicYearsStats = DATA_STATS;
+    const supFull = (co, nom) => { const sp = co.supervisors.find(x => x.nom === nom || `${x.nom} ${x.prenom}` === nom); return sp ? `${sp.nom} ${sp.prenom}` : (nom || '-'); };
+    const HB = { oui: 'oui', non: 'non' };
+    const companiesWithHistory = DATA_COMPANIES.map(co => {
+      const cts = DATA_CONTACTS.filter(c => c.companyId === co.id);
+      return { ...co,
+        acceptedStages: cts.filter(c => c.state === 'accepté').map(c => ({ year: c.year, student: c.studentName, subject: c.stage.subject || '-',
+          supervisor: supFull(co, c.stage.supervisor), dateConv: c.stage.dateConv, firstDay: c.stage.firstDay,
+          offHours: ({ oui: 'pendant les heures de bureau', non: 'hors des heures de bureau' })[c.stage.officeHours] || '' })),
+        contactsTaken: cts.map(c => ({ year: c.year, student: c.studentName, type: c.type || '-', subject: c.stage ? (c.stage.subject || '-') : '-',
+          status: c.state + (c.reason ? ` (${c.reason})` : ''), offHours: '' })) };
+    });
 
     let currentCompanyFilter = 'all';
 
@@ -682,59 +526,48 @@
       lucide.createIcons();
     });
 
-    function isStrictlyOffHours(value) {
-      const normalized = (value || '').trim().toLowerCase();
-      return normalized === 'oui' || normalized === 'en dehors des heures de bureau';
+    function notifItems() {
+      return DATA_NOTIFS.map(n => {
+        const c = DATA_CONTACTS.find(x => x.id === n.contactId);
+        const co = DATA_COMPANIES.find(x => x.id === c.companyId);
+        return { ...n, c, company: co.keyword ? `${co.name} (${co.keyword})` : co.name, supervisor: supFull(co, c.stage.supervisor) };
+      }).sort((a, b) => a.read - b.read);
     }
 
-    function getOffHoursItemsForYear(year) {
-      const items = [];
-      companiesWithHistory.forEach(c => {
-        c.acceptedStages.forEach(st => {
-          if (st.year === year && isStrictlyOffHours(st.offHours)) {
-            items.push({
-              company: c.name,
-              student: st.student,
-              subject: st.subject,
-              supervisor: st.supervisor,
-              dateConv: st.dateConv,
-              firstDay: st.firstDay,
-              offHours: st.offHours
-            });
-          }
-        });
-      });
-      return items;
+    function openNotification(id) {
+      const n = DATA_NOTIFS.find(x => x.id === id);
+      n.read = true; n.open = !n.open;
+      renderOffHoursNotifications();
     }
 
     function renderOffHoursNotifications() {
-      const items = getOffHoursItemsForYear(currentProfAcademicYear);
+      const items = notifItems();
       const badge = document.getElementById('offhours-badge');
-      if (badge) badge.textContent = items.length;
-
+      if (badge) badge.textContent = items.filter(n => !n.read).length;
       const container = document.getElementById('offhours-list-container');
       if (!container) return;
-
       if (!items.length) {
-        container.innerHTML = `
-          <div class="bg-white p-6 rounded-2xl border border-slate-200 text-xs text-slate-500 italic">
-            Aucun stage hors heures de bureau enregistré pour l'année ${currentProfAcademicYear}.
-          </div>
-        `;
+        container.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-xs text-slate-500 italic">Aucune notification.</div>`;
         return;
       }
-
       container.innerHTML = items.map(it => `
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div class="space-y-1">
-            <div class="font-extrabold text-sm text-slate-900">${it.student} — <span class="text-blue-600">${it.company}</span></div>
-            <div class="text-slate-600">Sujet : ${it.subject || '-'} · Resp. : ${it.supervisor || '-'} · Conv. : ${it.dateConv || '-'} · Début : ${it.firstDay || '-'}</div>
+        <div onclick="openNotification('${it.id}')" class="cursor-pointer bg-white p-5 rounded-2xl border ${it.read ? 'border-slate-200' : 'border-rose-300 ring-1 ring-rose-200'} shadow-sm text-xs space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full ${it.read ? 'bg-slate-300' : 'bg-rose-500'}"></span>
+              <div>
+                <div class="font-extrabold text-sm text-slate-900">${it.c.studentName} — <span class="text-blue-600">${it.company}</span></div>
+                <div class="text-slate-500">Stage ${it.c.year} hors des heures de bureau · notification du ${it.date}</div>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold self-start sm:self-center ${it.read ? 'bg-slate-100 text-slate-500 border border-slate-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">${it.read ? 'Lue' : 'Non lue'}</span>
           </div>
-          <span class="px-3 py-1 rounded-full text-[11px] font-bold self-start sm:self-center bg-rose-50 text-rose-700 border border-rose-200">
-            Hors heures de bureau (${it.offHours})
-          </span>
-        </div>
-      `).join('');
+          ${it.open ? `<div class="ml-5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 space-y-1">
+              <div><strong>Étudiant :</strong> ${it.c.studentName} · ${(DATA_USERS.find(u => u.id === it.c.studentId) || {}).email || ''}</div>
+              <div><strong>Responsable :</strong> ${it.supervisor} · <strong>Premier jour :</strong> ${it.c.stage.firstDay} · <strong>Convention :</strong> ${it.c.stage.dateConv || '-'}</div>
+              <div><strong>Sujet :</strong> ${it.c.stage.subject || '-'}</div>
+            </div>` : ''}
+        </div>`).join('');
     }
 
     function updateUserCountsUI() {
@@ -779,7 +612,7 @@
       renderDashboardStats();
       renderProfCompaniesTable(document.getElementById('prof-company-search').value);
       renderOffHoursNotifications();
-      showToast(`Affichage conditionné sur l'année ${year}`);
+      showToast(`Année académique : ${year}`);
     }
 
     function loginAsProfessor() {
@@ -873,37 +706,39 @@
     }
 
     function renderDashboardStats() {
-      const currentStat = academicYearsStats.find(s => s.year === currentProfAcademicYear) || academicYearsStats[0];
-      const acceptedCompaniesCount = companiesWithHistory.filter(c => c.acceptedStages.some(st => st.year === currentProfAcademicYear)).length;
-
-      document.getElementById('kpi-students-found').textContent = currentStat.studentsFound;
-      document.getElementById('kpi-students-ratio').textContent = `/ ${currentStat.studentsTotal} étudiants (${currentStat.rate})`;
+      const st = academicYearsStats.find(s => s.year === currentProfAcademicYear) || academicYearsStats[academicYearsStats.length - 1];
+      const pct = v => (100 * v / st.total).toLocaleString('fr-BE', { maximumFractionDigits: 1 });
+      const acceptedCompaniesCount = companiesWithHistory.filter(c => c.acceptedStages.some(s => s.year === currentProfAcademicYear)).length;
+      document.getElementById('kpi-students-found').textContent = st.found;
+      document.getElementById('kpi-students-ratio').textContent = `/ ${st.total} étudiants (${pct(st.found)} %)`;
       document.getElementById('kpi-companies-accepted').textContent = acceptedCompaniesCount;
-
+      // diagramme de l'année choisie (fonctionnalité 26)
+      const a = 2 * Math.PI * 70, part = a * st.found / st.total;
+      document.getElementById('year-chart').innerHTML = `
+        <svg width="190" height="190" viewBox="0 0 190 190">
+          <circle cx="95" cy="95" r="70" fill="none" stroke="#fda4af" stroke-width="34"/>
+          <circle cx="95" cy="95" r="70" fill="none" stroke="#10b981" stroke-width="34" stroke-dasharray="${part} ${a}" transform="rotate(-90 95 95)"/>
+          <text x="95" y="92" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">${st.found}</text>
+          <text x="95" y="114" text-anchor="middle" font-size="12" fill="#64748b">sur ${st.total}</text>
+        </svg>
+        <div class="space-y-3 text-sm">
+          <div class="flex items-center gap-2.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500"></span><strong>${st.found}</strong> avec un stage (${pct(st.found)} %)</div>
+          <div class="flex items-center gap-2.5"><span class="w-3.5 h-3.5 rounded bg-rose-300"></span><strong>${st.notFound}</strong> sans stage (${pct(st.notFound)} %)</div>
+          <div class="text-xs text-slate-500">${st.total} étudiants doivent faire leur stage en ${st.year}.</div>
+        </div>`;
       const tbody = document.getElementById('stats-years-tbody');
       tbody.innerHTML = '';
-
-      academicYearsStats.forEach(st => {
-        const isSelected = st.year === currentProfAcademicYear;
+      academicYearsStats.forEach(s => {
+        const sel = s.year === currentProfAcademicYear;
         const tr = document.createElement('tr');
-        tr.className = isSelected ? 'bg-blue-50/50 font-medium' : 'hover:bg-slate-50/70';
+        tr.className = sel ? 'bg-blue-50/50 font-medium' : 'hover:bg-slate-50/70';
+        const w = Math.round(100 * s.found / s.total);
         tr.innerHTML = `
-          <td class="py-4 px-4 font-bold ${isSelected ? 'text-blue-700' : 'text-slate-800'} flex items-center gap-2">
-            ${st.year} ${st.isCurrent ? '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[10px]">Courante</span>' : ''}
-          </td>
-          <td class="py-4 px-4 font-semibold text-slate-800">${st.studentsTotal}</td>
-          <td class="py-4 px-4 text-slate-600">${st.contactsTotal} lignes</td>
-          <td class="py-4 px-4 font-bold text-emerald-700">${st.studentsFound} stages</td>
-          <td class="py-4 px-4 text-slate-700">${st.companiesHosting} entreprises</td>
-          <td class="py-4 px-4">
-            <div class="flex items-center gap-2">
-              <div class="w-24 bg-slate-200 rounded-full h-2">
-                <div class="${isSelected ? 'bg-emerald-500' : 'bg-blue-600'} h-2 rounded-full" style="width: ${st.barWidth}"></div>
-              </div>
-              <span class="font-bold text-slate-800">${st.rate}</span>
-            </div>
-          </td>
-        `;
+          <td class="py-4 px-4 font-bold ${sel ? 'text-blue-700' : 'text-slate-800'}">${s.year} ${s.year === '2026-2027' ? '<span class="ml-1 px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[10px]">Courante</span>' : ''}</td>
+          <td class="py-4 px-4 font-bold text-emerald-700">${s.found}</td>
+          <td class="py-4 px-4 text-rose-700">${s.notFound}</td>
+          <td class="py-4 px-4 font-semibold text-slate-800">${s.total}</td>
+          <td class="py-4 px-4"><div class="w-40 bg-rose-200 rounded-full h-2"><div class="bg-emerald-500 h-2 rounded-full" style="width:${w}%"></div></div></td>`;
         tbody.appendChild(tr);
       });
     }
