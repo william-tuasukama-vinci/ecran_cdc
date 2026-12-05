@@ -135,7 +135,7 @@
     <aside class="sidebar w-80 lg:w-96 bg-navy-900 flex flex-col p-6 lg:p-7 relative z-20 border-r border-slate-800/40 select-none flex-shrink-0">
       <div class="absolute -top-10 -left-10 w-48 h-48 bg-blue-600/20 rounded-full glow-bg pointer-events-none"></div>
 
-      <div class="logo flex items-center gap-3.5 mb-8 relative z-10 cursor-pointer" onclick="switchTab('entreprises')">
+      <div class="logo flex items-center gap-3.5 mb-8 relative z-10 cursor-pointer" onclick="switchTab('contacts')">
         <div class="logo-icon-wrapper w-12 h-12 bg-gradient-to-br from-electric-500 to-electric-700 rounded-2xl flex items-center justify-center shadow-neon">
           <i data-lucide="box" class="logo-icon w-7 h-7 text-white"></i>
         </div>
@@ -155,16 +155,16 @@
       </div>
 
       <nav class="sidebar-menu flex flex-col gap-3 z-10">
-        <button id="nav-entreprises" onclick="switchTab('entreprises')" class="menu-item glass-sidebar-item active w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-base font-semibold text-slate-300 hover:text-white text-left">
+        <button id="nav-contacts" onclick="switchTab('contacts')" class="menu-item glass-sidebar-item active w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-base font-semibold text-slate-300 hover:text-white text-left">
+          <i data-lucide="layout-dashboard" class="w-5 h-5 text-electric-400"></i>
+          <span class="flex-1">Mon suivi</span>
+          <span id="active-contacts-badge" class="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-bold px-2.5 py-0.5 rounded-full">1</span>
+        </button>
+
+        <button id="nav-entreprises" onclick="switchTab('entreprises')" class="menu-item glass-sidebar-item w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-base font-semibold text-slate-400 hover:text-white text-left">
           <i data-lucide="building-2" class="w-5 h-5 text-electric-400"></i>
           <span class="flex-1">Entreprises & Contacts</span>
           <span id="company-count-badge" class="badge bg-gradient-to-r from-electric-500 to-electric-700 text-white text-xs font-bold px-3 py-1 rounded-full">10</span>
-        </button>
-
-        <button id="nav-contacts" onclick="switchTab('contacts')" class="menu-item glass-sidebar-item w-full flex items-center gap-3.5 px-4 py-3.5 rounded-xl text-base font-semibold text-slate-400 hover:text-white text-left">
-          <i data-lucide="phone-call" class="w-5 h-5"></i>
-          <span class="flex-1">Mes démarches & Suivi</span>
-          <span id="active-contacts-badge" class="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-bold px-2.5 py-0.5 rounded-full">1</span>
         </button>
 
         <button onclick="openAddModal()" class="menu-item btn-add-company w-full flex items-center gap-3.5 px-4 py-4 mt-2 rounded-xl bg-gradient-to-r from-electric-600 to-electric-700 hover:from-electric-500 hover:to-electric-600 text-white text-base font-bold shadow-neon">
@@ -178,7 +178,7 @@
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>Domaine Vinci actif</span>
         </div>
-        <span class="current-year-label text-blue-400 font-mono font-bold text-sm">2024-2025</span>
+        <span class="current-year-label text-blue-400 font-mono font-bold text-sm">2026-2027</span>
       </div>
     </aside>
 
@@ -190,9 +190,9 @@
         <div class="flex items-center gap-3">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500 hidden sm:inline">Année académique :</span>
           <select id="academic-year-select" onchange="changeAcademicYear(this.value)" class="bg-blue-50 border border-blue-200 text-blue-700 font-extrabold text-sm rounded-xl px-4 py-2.5 focus:outline-none">
-            <option value="2024-2025" selected>2024-2025</option>
+            <option value="2024-2025">2024-2025</option>
             <option value="2025-2026">2025-2026</option>
-            <option value="2026-2027">2026-2027</option>
+            <option value="2026-2027" selected>2026-2027</option>
           </select>
         </div>
 
@@ -203,7 +203,7 @@
                 ES
               </div>
               <div class="hidden sm:flex flex-col text-left pr-1">
-                <span id="topbar-user-name" class="text-sm font-bold text-slate-800 leading-none">Elie Skile</span>
+                <span id="topbar-user-name" class="text-sm font-bold text-slate-800 leading-none">Elle Skile</span>
                 <span class="text-xs text-blue-600 font-semibold mt-1">Étudiant</span>
               </div>
               <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 hidden sm:block"></i>
@@ -211,8 +211,8 @@
 
             <div id="profile-dropdown" class="hidden absolute right-0 mt-3 w-72 bg-white rounded-2xl shadow-xl border border-slate-100 p-2.5 z-50">
               <div class="px-3.5 py-2.5 border-b border-slate-100 mb-1">
-                <p class="text-sm font-bold text-slate-800">Skile Elie</p>
-                <p class="text-xs text-blue-600 font-semibold">Elie.Skile@student.vinci.be</p>
+                <p class="text-sm font-bold text-slate-800">Skile Elle</p>
+                <p class="text-xs text-blue-600 font-semibold">Elle.Skile@student.vinci.be</p>
               </div>
               <button onclick="switchTab('profile'); toggleDropdown('profile-dropdown');" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-sm font-semibold text-blue-600 hover:bg-blue-50 rounded-xl transition-colors text-left">
                 <i data-lucide="user" class="w-4 h-4"></i> Mon Profil & Données
@@ -230,7 +230,7 @@
       <div class="flex-1 p-8 overflow-y-auto">
 
         <!-- Vue 1 : Annuaire des entreprises & Responsables -->
-        <div id="view-entreprises" class="space-y-6">
+        <div id="view-entreprises" class="hidden space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3 flex-wrap">
               Liste des entreprises & Responsables
@@ -244,6 +244,8 @@
               <button onclick="filterByCity('La Hulpe')" class="city-filter px-4 py-2 rounded-xl text-sm font-medium bg-white border border-slate-200 text-slate-600">La Hulpe</button>
             </div>
           </div>
+
+          <div id="accepted-banner" class="hidden flex items-center gap-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm rounded-xl px-4 py-3"></div>
 
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card-glow overflow-hidden">
             <div class="overflow-x-auto">
@@ -265,24 +267,35 @@
         </div>
 
         <!-- Vue 2 : Contacts & Suivi -->
-        <div id="view-contacts" class="hidden space-y-8">
+        <div id="view-contacts" class="space-y-8">
           <div class="flex items-center justify-between border-b border-slate-200 pb-4">
             <div>
-              <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">Contacts & Suivi (<span class="current-year-label">2024-2025</span>)</h1>
-              <p class="text-sm text-slate-500 mt-1">Démarches enregistrées sur votre profil étudiant (Elie Skile).</p>
+              <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">Mon suivi (<span class="current-year-label">2026-2027</span>)</h1>
+              <p class="text-sm text-slate-500 mt-1">Votre profil, votre stage et tous vos contacts de l'année.</p>
             </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-extrabold text-lg flex items-center justify-center">ES</div>
+              <div>
+                <p class="text-lg font-bold text-slate-900">Skile Elle</p>
+                <p class="text-sm text-slate-500">Étudiant · Bloc 2 · <span class="current-year-label">2026-2027</span></p>
+                <p class="text-xs font-semibold text-emerald-700 mt-1">Stage d'observation à faire cette année</p>
+              </div>
+            </div>
+            <div id="stage-summary" class="xl:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6"></div>
           </div>
 
           <div>
             <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-              <i data-lucide="phone-call" class="w-5 h-5 text-blue-600"></i> Actions sur les contacts en cours (<span class="current-year-label">2024-2025</span>)
-            </h2>
+              <i data-lucide="phone-call" class="w-5 h-5 text-blue-600"></i> <span>Mes contacts (<span class="current-year-label">2026-2027</span>)</span></h2>
             <div id="contacts-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mt-4"></div>
           </div>
 
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-              <i data-lucide="history" class="w-5 h-5 text-blue-600"></i> Historique complet des contacts (<span class="current-year-label">2024-2025</span>)
+              <i data-lucide="history" class="w-5 h-5 text-blue-600"></i> Historique de mes contacts (toutes les années)
             </h2>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-sm">
@@ -290,10 +303,9 @@
                   <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-xs font-bold">
                     <th class="py-3.5 px-4">Année</th>
                     <th class="py-3.5 px-4">Entreprise</th>
-                    <th class="py-3.5 px-4">Responsable</th>
-                    <th class="py-3.5 px-4">Statut</th>
-                    <th class="py-3.5 px-4">Type de rencontre</th>
-                    <th class="py-3.5 px-4">Sujet / Détails</th>
+                    <th class="py-3.5 px-4">État</th>
+                    <th class="py-3.5 px-4">Rencontre</th>
+                    <th class="py-3.5 px-4">Raison du refus / sujet du stage</th>
                   </tr>
                 </thead>
                 <tbody id="contacts-history-table-body" class="divide-y divide-slate-100"></tbody>
@@ -313,7 +325,7 @@
               <button onclick="saveProfileQuickEdit()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold flex items-center gap-2 transition-colors">
                 <i data-lucide="save" class="w-4 h-4"></i> Enregistrer
               </button>
-              <button onclick="switchTab('entreprises')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold flex items-center gap-2 transition-colors">
+              <button onclick="switchTab('contacts')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold flex items-center gap-2 transition-colors">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i> Retour au tableau
               </button>
             </div>
@@ -324,10 +336,10 @@
               ES
             </div>
             <div>
-              <h2 id="profile-header-name" class="text-2xl font-bold text-slate-900">Skile Elie</h2>
+              <h2 id="profile-header-name" class="text-2xl font-bold text-slate-900">Skile Elle</h2>
               <div class="flex items-center gap-2 mt-1 flex-wrap">
                 <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-600 border border-blue-100 font-semibold text-xs">Étudiant</span>
-                <span class="text-sm text-slate-500">· Haute École Léonard de Vinci · 2024-2025</span>
+                <span class="text-sm text-slate-500">· Haute École Léonard de Vinci · 2026-2027</span>
               </div>
             </div>
           </div>
@@ -339,15 +351,15 @@
               </h3>
               <div>
                 <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">Nom & Prénom</label>
-                <input type="text" id="edit-profile-name" value="Skile Elie" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800">
+                <input type="text" id="edit-profile-name" value="Skile Elle" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800">
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Adresse de courriel (Domaine Vinci)</label>
-                <p class="text-sm font-medium text-blue-600">Elie.Skile@student.vinci.be</p>
+                <p class="text-sm font-medium text-blue-600">Elle.Skile@student.vinci.be</p>
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Rôle & Cohorte</label>
-                <p class="text-sm font-semibold text-slate-800">Étudiant · 2024-2025</p>
+                <p class="text-sm font-semibold text-slate-800">Étudiant · 2026-2027</p>
               </div>
             </div>
 
@@ -375,7 +387,7 @@
     <aside id="contact-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-white z-50 shadow-2xl flex flex-col drawer-closed transition-transform duration-300 ease-out border-l border-slate-100">
       <div class="p-6 bg-navy-900 text-white flex items-center justify-between">
         <div>
-          <span class="text-xs font-bold uppercase text-electric-400">Année <span class="current-year-label">2024-2025</span></span>
+          <span class="text-xs font-bold uppercase text-electric-400">Année <span class="current-year-label">2026-2027</span></span>
           <h3 id="drawer-company-name" class="font-bold text-lg">Nom Entreprise</h3>
         </div>
         <button onclick="closeContactDrawer()" class="text-white/80 hover:text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
@@ -383,23 +395,10 @@
       <form onsubmit="initiateContact(event)" class="p-6 flex-1 flex flex-col justify-between space-y-5 text-sm">
         <div class="space-y-4">
           <div id="drawer-known-supervisors" class="bg-blue-50/80 border border-blue-200/70 rounded-xl p-3.5 text-sm space-y-1.5"></div>
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nom du contact référent *</label>
-            <input type="text" id="drawer-contact-person" list="referent-suggestions" required placeholder="ex: Ile Emile" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm">
-            <datalist id="referent-suggestions">
-              <option value="Dossche Stéphanie">
-              <option value="Alvarez Corchete Roberto">
-              <option value="Assal Farid">
-              <option value="Ile Emile">
-              <option value="Cordier Jean-Claude">
-              <option value="Barn Henri">
-              <option value="Lefever Sam">
-              <option value="Bokiau Louis">
-            </datalist>
-          </div>
-          <div>
-            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Sujet de stage *</label>
-            <textarea id="drawer-subject" required rows="3" placeholder="Décrivez le sujet de stage..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm resize-none"></textarea>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 space-y-2">
+            <p class="font-bold text-slate-900">Vous avez contacté cette entreprise ?</p>
+            <p>Le contact sera créé à l'état <strong>« initié »</strong> pour l'année <strong class="current-year-label">2026-2027</strong>. Vous le suivrez ensuite dans « Mon suivi ».</p>
+            <p class="text-xs text-slate-500">Une entreprise ne peut être contactée qu'une fois par année académique. Le sujet du stage sera demandé lorsque le stage sera accepté.</p>
           </div>
         </div>
         <div class="pt-4 border-t border-slate-100 flex gap-3">
@@ -411,7 +410,8 @@
 
     <div id="meeting-modal" class="fixed inset-0 bg-navy-950/60 backdrop-blur-md z-50 flex items-center justify-center p-4 modal-closed transition-all duration-300">
       <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl space-y-4">
-        <h3 class="font-bold text-lg text-slate-900">Signaler une rencontre / Entretien</h3>
+        <h3 class="font-bold text-lg text-slate-900">Le contact est pris</h3>
+        <p class="text-sm text-slate-500">Vous avez rencontré l'entreprise. Où la rencontre a-t-elle eu lieu ?</p>
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">Lieu de la rencontre</label>
           <select id="meeting-location-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm">
@@ -427,15 +427,54 @@
     </div>
 
     <div id="accept-stage-modal" class="fixed inset-0 bg-navy-950/60 backdrop-blur-md z-50 flex items-center justify-center p-4 modal-closed transition-all duration-300">
-      <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl space-y-4">
-        <h3 class="font-bold text-lg text-slate-900">Valider l'acceptation du stage</h3>
-        <div class="space-y-3">
-          <input type="text" id="supervisor-name" required placeholder="Nom du responsable *" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm">
-          <textarea id="stage-final-subject" required rows="2" placeholder="Sujet final *" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm resize-none"></textarea>
+      <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl overflow-hidden">
+        <div class="p-5 bg-navy-900 text-white">
+          <h3 class="font-bold text-lg">Le stage est accepté : créer le stage</h3>
+          <p class="text-xs text-slate-300 mt-0.5">Répondez aux questions suivantes. Les champs marqués d'un astérisque sont obligatoires.</p>
         </div>
-        <div class="flex gap-3 pt-2">
+        <div class="p-6 grid grid-cols-2 gap-x-6 gap-y-3.5 text-sm">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">1. À votre avis, êtes-vous le seul étudiant en stage d'observation dans cette société ? *</label>
+            <select id="q-seul" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5"><option>Oui</option><option>Non</option><option>Je ne sais pas</option></select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">2. Nom de la société (repris du contact accepté)</label>
+            <input type="text" id="q-societe" readonly class="w-full bg-slate-100 border border-slate-200 rounded-xl p-2.5 text-slate-600">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">3. Date de votre premier jour de stage *</label>
+            <input type="date" id="q-premier-jour" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">4. Téléphone de la société en cas de problème (absence pour maladie…) *</label>
+            <input type="text" id="q-tel" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">5. Responsable du stage (tel qu'indiqué sur la convention) *</label>
+            <select id="q-responsable" onchange="toggleNewSupervisor()" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5"></select>
+            <div id="q-nouveau-resp" class="hidden grid grid-cols-2 gap-2 mt-2">
+              <input type="text" id="q-resp-nom" placeholder="Nom *" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <input type="text" id="q-resp-prenom" placeholder="Prénom *" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <input type="text" id="q-resp-tel" placeholder="Téléphone" class="col-span-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">6. E-mail du responsable *</label>
+            <input type="email" id="q-resp-email" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">7. Sujet du stage (à compléter plus tard si vous ne le connaissez pas)</label>
+            <textarea id="stage-final-subject" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 resize-none"></textarea>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">8. Confirmez que votre stage a lieu en semaine, aux heures de bureau *</label>
+            <select id="q-heures-bureau" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5"><option value="oui">Oui, en semaine aux heures de bureau</option><option value="non">Non</option></select>
+            <p class="text-xs text-slate-500 mt-1">Si vous répondez « non », le professeur reçoit une notification.</p>
+          </div>
+        </div>
+        <div class="px-6 pb-6 flex gap-3">
           <button onclick="closeAcceptStageModal()" class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-semibold">Annuler</button>
-          <button onclick="confirmStageAcceptance()" class="flex-1 py-3 rounded-xl bg-emerald-600 text-white text-sm font-semibold">Confirmer</button>
+          <button onclick="confirmStageAcceptance()" class="flex-1 py-3 rounded-xl bg-emerald-600 text-white text-sm font-semibold">Confirmer le stage</button>
         </div>
       </div>
     </div>
@@ -444,11 +483,9 @@
       <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl space-y-4">
         <h3 class="font-bold text-lg text-slate-900">Indiquer un refus</h3>
         <div>
-          <select id="refusal-reason" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm mb-2">
-            <option value="Entretien n'a pas eu lieu">Entretien n'a pas eu lieu</option>
-            <option value="Choix autre étudiant">Choix autre étudiant</option>
-            <option value="ne prennent pas de stage">ne prennent pas de stage</option>
-          </select>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Raison du refus *</label>
+          <textarea id="refusal-reason" required rows="3" placeholder="ex. : l'entreprise a choisi un autre étudiant" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm resize-none mb-1"></textarea>
+          <p class="text-xs text-slate-500">La raison est visible par les professeurs dans l'historique de l'entreprise.</p>
         </div>
         <div class="flex gap-3 pt-2">
           <button onclick="closeRefuseModal()" class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-semibold">Annuler</button>
@@ -506,7 +543,7 @@
   </div>
 
   <script>
-    let currentAcademicYear = '2024-2025';
+    let currentAcademicYear = '2026-2027';
 
     let companies = [
       {
@@ -580,17 +617,22 @@
     ];
 
     let userContacts = [
-      {
-        id: 'c1', academicYear: '2024-2025', companyId: '4', companyName: 'La route du papier', person: 'Ile Emile',
-        subject: 'Conservation et restauration d’œuvres d’art', status: 'accepte', locationType: 'A distance',
-        refusalReason: '', refusalDetails: ''
-      },
-      {
-        id: 'c2', academicYear: '2026-2027', companyId: '7', companyName: 'Sopra Steria', person: 'Alvarez Corchete Roberto',
-        subject: 'Contact initié (2026-2027)', status: 'initie', locationType: '',
-        refusalReason: '', refusalDetails: ''
-      }
+      { id: 'c0', academicYear: '2025-2026', companyId: '4', companyName: 'La route du papier', status: 'non_suivi', locationType: '', refusalReason: '', stage: null },
+      { id: 'c1', academicYear: '2026-2027', companyId: '7', companyName: 'Sopra Steria', status: 'initie', locationType: '', refusalReason: '', stage: null },
+      { id: 'c2', academicYear: '2026-2027', companyId: '5', companyName: 'LetsBuild', status: 'pris', locationType: "Dans l'entreprise", refusalReason: '', stage: null },
+      { id: 'c3', academicYear: '2026-2027', companyId: '6', companyName: 'Niboo', status: 'refuse', locationType: 'A distance', refusalReason: 'Choix autre étudiant', stage: null }
     ];
+
+    const STATES = {
+      initie:    { label: 'Initié',    cls: 'bg-blue-50 text-blue-600 border-blue-200' },
+      pris:      { label: 'Pris',      cls: 'bg-amber-50 text-amber-600 border-amber-200' },
+      accepte:   { label: 'Accepté',   cls: 'bg-emerald-50 text-emerald-600 border-emerald-200' },
+      refuse:    { label: 'Refusé',    cls: 'bg-rose-50 text-rose-600 border-rose-200' },
+      non_suivi: { label: 'Non suivi', cls: 'bg-slate-100 text-slate-500 border-slate-200' },
+      suspendu:  { label: 'Suspendu',  cls: 'bg-slate-100 text-slate-500 border-slate-200' }
+    };
+    const enCours = c => c.status === 'initie' || c.status === 'pris';
+    const stageAccepte = year => userContacts.find(c => c.academicYear === year && c.status === 'accepte');
 
     let selectedContactId = null;
     let selectedCityFilter = 'all';
@@ -608,7 +650,7 @@
         mainApp.classList.remove('hidden');
         setTimeout(() => mainApp.classList.remove('opacity-0'), 50);
         renderTable();
-        renderContactsView();
+        switchTab('contacts');
         setupSearch();
       }, 400);
     }
@@ -673,10 +715,15 @@
       });
 
       document.getElementById('company-count-badge').textContent = filtered.length;
+      const acc = stageAccepte(currentAcademicYear);
+      const banner = document.getElementById('accepted-banner');
+      banner.classList.toggle('hidden', !acc);
+      if (acc) banner.innerHTML = `<i data-lucide="badge-check" class="w-5 h-5 text-emerald-600 flex-shrink-0"></i><span>Votre stage ${currentAcademicYear} chez <strong>${acc.companyName}</strong> est accepté : vous ne pouvez plus initier de nouveau contact cette année.</span>`;
       document.getElementById('results-count').textContent = `${filtered.length} entreprise${filtered.length > 1 ? 's' : ''}`;
 
       filtered.forEach((c) => {
-        const isInitiated = userContacts.some(uc => uc.companyId === c.id && uc.academicYear === currentAcademicYear);
+        const existing = userContacts.find(uc => uc.companyId === c.id && uc.academicYear === currentAcademicYear);
+        const accepted = stageAccepte(currentAcademicYear);
         const tr = document.createElement('tr');
         tr.className = "hover:bg-blue-50/40 transition-colors group duration-150 align-top";
 
@@ -716,8 +763,10 @@
           </td>
           <td class="py-4 px-4 min-w-[260px]">${supervisorsHtml}</td>
           <td class="py-4 px-5 text-right whitespace-nowrap">
-            ${isInitiated
-              ? `<span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-50 text-emerald-700 font-semibold text-xs border border-emerald-200"><i data-lucide="check" class="w-4 h-4"></i> Initié (${currentAcademicYear})</span>`
+            ${existing
+              ? `<span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-semibold text-xs border ${STATES[existing.status].cls}"><i data-lucide="check" class="w-4 h-4"></i> ${STATES[existing.status].label} (${currentAcademicYear})</span>`
+              : accepted
+              ? `<span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-50 text-slate-400 font-semibold text-xs border border-slate-200" title="Stage déjà accepté"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Stage déjà accepté</span>`
               : `<button onclick="openContactDrawer('${c.id}')" class="contact-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white font-semibold text-xs border border-blue-200/60 transition-all duration-200 shadow-sm active:scale-95"><i data-lucide="send" class="w-3.5 h-3.5"></i> Prendre contact</button>`
             }
           </td>
@@ -727,78 +776,98 @@
       lucide.createIcons();
     }
 
+    function badge(c) {
+      const st = STATES[c.status];
+      return `<span class="${st.cls} border px-3 py-1 rounded-full font-bold text-xs">${st.label}</span>`;
+    }
+
+    function renderStageSummary() {
+      const box = document.getElementById('stage-summary');
+      const acc = stageAccepte(currentAcademicYear);
+      if (!acc) {
+        box.innerHTML = `<p class="text-xs font-bold uppercase text-slate-400 mb-2">Mon stage ${currentAcademicYear}</p>
+          <p class="text-sm text-slate-600">Pas encore de stage accepté. Contacts en cours : <strong>${userContacts.filter(c => c.academicYear === currentAcademicYear && enCours(c)).length}</strong>.</p>
+          <button onclick="switchTab('entreprises')" class="mt-3 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold">Contacter une entreprise</button>`;
+        return;
+      }
+      const st = acc.stage;
+      box.innerHTML = `<div class="flex items-center justify-between mb-3"><p class="text-xs font-bold uppercase text-slate-400">Mon stage ${currentAcademicYear}</p>${badge(acc)}</div>
+        <div class="grid grid-cols-3 gap-4 text-sm">
+          <div><p class="text-xs text-slate-400">Entreprise</p><p class="font-bold text-slate-900">${acc.companyName}</p></div>
+          <div><p class="text-xs text-slate-400">Responsable</p><p class="font-semibold text-slate-800">${st.responsable}</p><p class="text-xs text-blue-600">${st.email}</p></div>
+          <div><p class="text-xs text-slate-400">Premier jour</p><p class="font-semibold text-slate-800">${st.premierJour}</p></div>
+          <div class="col-span-2"><label class="text-xs text-slate-400">Sujet du stage</label>
+            <input type="text" value="${escapeAttr(st.sujet)}" onchange="updateStage('${acc.id}','sujet',this.value)" placeholder="À compléter" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-sm"></div>
+          <div><label class="text-xs text-slate-400">Signature de la convention</label>
+            <input type="date" value="${st.dateSignature}" onchange="updateStage('${acc.id}','dateSignature',this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-sm"></div>
+        </div>`;
+    }
+
+    function updateStage(id, champ, valeur) {
+      const c = userContacts.find(x => x.id === id);
+      c.stage[champ] = valeur;
+      renderContactsView();
+      showToast('Stage mis à jour');
+    }
+
     function renderContactsView() {
       const container = document.getElementById('contacts-list');
       const historyTable = document.getElementById('contacts-history-table-body');
       container.innerHTML = '';
       historyTable.innerHTML = '';
+      renderStageSummary();
 
-      const filteredContacts = userContacts.filter(c => c.academicYear === currentAcademicYear);
+      const yearContacts = userContacts.filter(c => c.academicYear === currentAcademicYear);
+      document.getElementById('active-contacts-badge').textContent = yearContacts.filter(enCours).length;
 
-      document.getElementById('active-contacts-badge').textContent = filteredContacts.filter(c => c.status !== 'refuse' && c.status !== 'suspendu').length;
-
-      filteredContacts.forEach(c => {
+      yearContacts.forEach(c => {
         const card = document.createElement('div');
         card.className = "bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4";
-
-        let statusBadge = '';
-        if (c.status === 'initie') statusBadge = '<span class="bg-blue-50 text-blue-600 border border-blue-200 px-3 py-1 rounded-full font-bold text-xs">Initié</span>';
-        else if (c.status === 'pris') statusBadge = '<span class="bg-amber-50 text-amber-600 border border-amber-200 px-3 py-1 rounded-full font-bold text-xs">Pris</span>';
-        else if (c.status === 'rencontre') statusBadge = `<span class="bg-indigo-50 text-indigo-600 border border-indigo-200 px-3 py-1 rounded-full font-bold text-xs">Rencontre (${c.locationType})</span>`;
-        else if (c.status === 'accepte') statusBadge = '<span class="bg-emerald-50 text-emerald-600 border border-emerald-200 px-3 py-1 rounded-full font-bold text-xs">Accepté</span>';
-        else if (c.status === 'refuse') statusBadge = '<span class="bg-rose-50 text-rose-600 border border-rose-200 px-3 py-1 rounded-full font-bold text-xs">Refusé</span>';
-        else if (c.status === 'suspendu') statusBadge = '<span class="bg-slate-100 text-slate-500 border border-slate-200 px-3 py-1 rounded-full font-bold text-xs">Suspendu</span>';
+        let actions = '';
+        if (c.status === 'initie') actions = `
+              <button onclick="openMeetingModal('${c.id}')" class="px-3 py-1.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-700 font-semibold">Contact pris</button>
+              <button onclick="openRefuseModal('${c.id}')" class="px-3 py-1.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold">Refusé</button>`;
+        if (c.status === 'pris') actions = `
+              <button onclick="openAcceptStageModal('${c.id}')" class="px-3 py-1.5 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white font-semibold">Stage accepté</button>
+              <button onclick="openRefuseModal('${c.id}')" class="px-3 py-1.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold">Refusé</button>`;
+        if (enCours(c)) actions += `
+              <button onclick="unfollowContact('${c.id}')" class="ml-auto text-slate-500 hover:text-slate-800 font-medium flex items-center gap-1"><i data-lucide="eye-off" class="w-4 h-4"></i> Ne plus suivre</button>`;
+        const info = {
+          initie: 'Vous avez contacté l\'entreprise.',
+          pris: `Rencontre : ${c.locationType}.`,
+          accepte: 'Le stage est créé : voir « Mon stage ».',
+          refuse: `Raison : ${c.refusalReason}`,
+          non_suivi: 'Vous ne suivez plus ce contact.',
+          suspendu: 'Suspendu automatiquement : un autre contact a été accepté.'
+        }[c.status];
 
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="font-bold text-slate-900 text-base">${c.companyName}</span>
-              ${statusBadge}
+              ${badge(c)}
             </div>
-            <p class="text-sm text-slate-600 mb-1">Référent : <span class="font-bold text-slate-800">${c.person || '-'}</span></p>
-            <p class="text-sm text-slate-500 mb-3">Type : <span class="font-semibold text-slate-700">${c.locationType || '-'}</span></p>
-            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Sujet de stage :</label>
-            <input type="text" value="${escapeAttr(c.subject)}" onchange="quickUpdateSubject('${c.id}', this.value)" placeholder="À compléter..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none">
-            ${c.refusalReason ? `<p class="text-sm text-rose-600 mt-2 bg-rose-50 p-2.5 rounded-lg">Raison refus : ${c.refusalReason}</p>` : ''}
+            <p class="text-sm ${c.status === 'refuse' ? 'text-rose-600 bg-rose-50 p-2.5 rounded-lg' : 'text-slate-600'}">${info}</p>
           </div>
-
-          <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs">
-            ${c.status !== 'accepte' && c.status !== 'refuse' && c.status !== 'suspendu' ? `
-              <button onclick="updateContactStatus('${c.id}', 'pris')" class="px-3 py-1.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Pris</button>
-              <button onclick="openMeetingModal('${c.id}')" class="px-3 py-1.5 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold">Rencontre</button>
-              <button onclick="openAcceptStageModal('${c.id}')" class="px-3 py-1.5 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white font-semibold">Accepté</button>
-              <button onclick="openRefuseModal('${c.id}')" class="px-3 py-1.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold">Refusé</button>
-            ` : ''}
-            <button onclick="deleteContact('${c.id}')" class="ml-auto text-slate-400 hover:text-rose-600 font-medium flex items-center gap-1">
-              <i data-lucide="trash-2" class="w-4 h-4"></i> Supprimer
-            </button>
-          </div>
+          ${actions ? `<div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">${actions}</div>` : ''}
         `;
         container.appendChild(card);
+      });
 
+      [...userContacts].sort((a, b) => b.academicYear.localeCompare(a.academicYear)).forEach(c => {
         const tr = document.createElement('tr');
         tr.className = "border-b border-slate-100 hover:bg-slate-50/60 transition-colors";
         tr.innerHTML = `
           <td class="py-3.5 px-4 font-mono font-bold text-blue-600">${c.academicYear}</td>
           <td class="py-3.5 px-4 font-bold text-slate-800">${c.companyName}</td>
-          <td class="py-3.5 px-4 font-semibold text-slate-700">${c.person || '-'}</td>
-          <td class="py-3.5 px-4 font-semibold">${c.status.toUpperCase()}</td>
+          <td class="py-3.5 px-4">${badge(c)}</td>
           <td class="py-3.5 px-4 text-slate-500">${c.locationType || '-'}</td>
-          <td class="py-3.5 px-4 text-slate-500">${c.refusalReason ? `refusé (${c.refusalReason})` : (c.subject || '-')}</td>
+          <td class="py-3.5 px-4 text-slate-500">${c.refusalReason || (c.stage ? (c.stage.sujet || 'Sujet à compléter') : '-')}</td>
         `;
         historyTable.appendChild(tr);
       });
 
       lucide.createIcons();
-    }
-
-    function quickUpdateSubject(id, newSubject) {
-      const contact = userContacts.find(c => c.id === id);
-      if (contact) {
-        contact.subject = newSubject;
-        renderContactsView();
-        showToast('Sujet mis à jour instantanément !');
-      }
     }
 
     function saveProfileQuickEdit() {
@@ -830,23 +899,21 @@
     function openContactDrawer(companyId) {
       const company = companies.find(c => c.id === companyId);
       selectedContactId = companyId;
+      if (stageAccepte(currentAcademicYear)) return;
       document.getElementById('drawer-company-name').textContent = company.keyword ? `${company.name} (${company.keyword})` : company.name;
 
       const supBox = document.getElementById('drawer-known-supervisors');
-      const personInput = document.getElementById('drawer-contact-person');
 
       if (company.supervisors && company.supervisors.length > 0) {
         supBox.classList.remove('hidden');
-        supBox.innerHTML = `<span class="font-bold text-blue-800 block">Responsable(s) référencé(s) :</span>` +
+        supBox.innerHTML = `<span class="font-bold text-blue-800 block">Responsables connus de cette entreprise :</span>` +
           company.supervisors.map(s => `
             <div class="text-slate-700">
 - <strong>${s.nom} ${s.prenom}</strong> — ${s.tel} · <a href="mailto:${s.email}" class="text-blue-600 underline">${s.email}</a>
             </div>
           `).join('');
-        personInput.value = `${company.supervisors[0].nom} ${company.supervisors[0].prenom}`;
       } else {
         supBox.classList.add('hidden');
-        personInput.value = '';
       }
 
       document.getElementById('contact-drawer-overlay').classList.remove('opacity-0', 'pointer-events-none');
@@ -863,30 +930,23 @@
     function initiateContact(e) {
       e.preventDefault();
       const company = companies.find(c => c.id === selectedContactId);
-      const hasAcceptedStage = userContacts.some(
-        c => c.academicYear === currentAcademicYear && c.status === 'accepte'
-      );
-
+      if (stageAccepte(currentAcademicYear)) { closeContactDrawer(); return; }
       userContacts.unshift({
-        id: Date.now().toString(),
-        academicYear: currentAcademicYear,
-        companyId: company.id,
-        companyName: company.name,
-        person: document.getElementById('drawer-contact-person').value,
-        subject: document.getElementById('drawer-subject').value,
-        status: hasAcceptedStage ? 'suspendu' : 'initie',
-        locationType: '',
-        refusalReason: '',
-        refusalDetails: ''
+        id: Date.now().toString(), academicYear: currentAcademicYear, companyId: company.id,
+        companyName: company.name, status: 'initie', locationType: '', refusalReason: '', stage: null
       });
       closeContactDrawer();
       renderTable(document.getElementById('search-input')?.value || '');
       renderContactsView();
-      showToast(
-        hasAcceptedStage
-          ? `Contact ajouté en statut suspendu (stage déjà accepté en ${currentAcademicYear})`
-          : `Contact initié pour ${currentAcademicYear} !`
-      );
+      showToast(`Contact initié avec ${company.name} pour ${currentAcademicYear}`);
+    }
+
+    function unfollowContact(id) {
+      const contact = userContacts.find(c => c.id === id);
+      contact.status = 'non_suivi';
+      renderTable(document.getElementById('search-input')?.value || '');
+      renderContactsView();
+      showToast(`Vous ne suivez plus le contact avec ${contact.companyName}`, 'info');
     }
 
     function updateContactStatus(id, newStatus) {
@@ -907,20 +967,33 @@
     }
     function submitMeeting() {
       const contact = userContacts.find(c => c.id === selectedContactId);
-      contact.status = 'rencontre';
+      contact.status = 'pris';
       contact.locationType = document.getElementById('meeting-location-type').value;
       closeMeetingModal();
+      renderTable(document.getElementById('search-input')?.value || '');
       renderContactsView();
-      showToast('Rencontre enregistrée');
+      showToast(`Contact pris avec ${contact.companyName} (${contact.locationType.toLowerCase()})`);
     }
 
     function openAcceptStageModal(id) {
       selectedContactId = id;
       const contact = userContacts.find(c => c.id === id);
-      document.getElementById('supervisor-name').value = contact.person;
-      document.getElementById('stage-final-subject').value = contact.subject;
+      const company = companies.find(c => c.id === contact.companyId);
+      document.getElementById('q-societe').value = company.keyword ? `${company.name} (${company.keyword})` : company.name;
+      document.getElementById('q-tel').value = company.phone;
+      const sel = document.getElementById('q-responsable');
+      sel.innerHTML = company.supervisors.map((s, i) => `<option value="${i}">${s.nom} ${s.prenom}</option>`).join('') +
+        '<option value="new">+ Ajouter un nouveau responsable</option>';
+      toggleNewSupervisor();
       document.getElementById('accept-stage-modal').classList.remove('modal-closed');
       document.getElementById('accept-stage-modal').classList.add('modal-open');
+    }
+    function toggleNewSupervisor() {
+      const contact = userContacts.find(c => c.id === selectedContactId);
+      const company = companies.find(c => c.id === contact.companyId);
+      const v = document.getElementById('q-responsable').value;
+      document.getElementById('q-nouveau-resp').classList.toggle('hidden', v !== 'new');
+      document.getElementById('q-resp-email').value = v === 'new' ? '' : company.supervisors[+v].email;
     }
     function closeAcceptStageModal() {
       document.getElementById('accept-stage-modal').classList.remove('modal-open');
@@ -929,26 +1002,39 @@
     function confirmStageAcceptance() {
       const contact = userContacts.find(c => c.id === selectedContactId);
       if (!contact) return;
-
+      const company = companies.find(c => c.id === contact.companyId);
+      const v = document.getElementById('q-responsable').value;
+      let resp;
+      if (v === 'new') {
+        resp = { nom: document.getElementById('q-resp-nom').value, prenom: document.getElementById('q-resp-prenom').value,
+                 tel: document.getElementById('q-resp-tel').value, email: document.getElementById('q-resp-email').value };
+        company.supervisors.push(resp);
+      } else resp = company.supervisors[+v];
+      const d = document.getElementById('q-premier-jour').value;
       contact.status = 'accepte';
-      contact.person = document.getElementById('supervisor-name').value || contact.person;
-      contact.subject = document.getElementById('stage-final-subject').value;
+      contact.stage = {
+        seulEtudiant: document.getElementById('q-seul').value,
+        premierJour: d ? d.split('-').reverse().join('/') : '-',
+        telProbleme: document.getElementById('q-tel').value,
+        responsable: `${resp.nom} ${resp.prenom}`, email: resp.email,
+        sujet: document.getElementById('stage-final-subject').value,
+        heuresBureau: document.getElementById('q-heures-bureau').value,
+        dateSignature: ''
+      };
 
       let suspendedCount = 0;
       userContacts.forEach(c => {
-        if (c.id !== contact.id && c.academicYear === contact.academicYear && c.status !== 'refuse' && c.status !== 'accepte') {
+        if (c.id !== contact.id && c.academicYear === contact.academicYear && enCours(c)) {
           c.status = 'suspendu';
           suspendedCount++;
         }
       });
 
       closeAcceptStageModal();
+      renderTable(document.getElementById('search-input')?.value || '');
       renderContactsView();
-      showToast(
-        suspendedCount > 0
-          ? `Stage accepté (${contact.academicYear}) — ${suspendedCount} autre(s) contact(s) suspendu(s).`
-          : `Stage accepté (${contact.academicYear}) !`
-      );
+      showToast(`Stage accepté chez ${contact.companyName}` + (suspendedCount ? ` — ${suspendedCount} autre(s) contact(s) suspendu(s)` : '') +
+        (contact.stage.heuresBureau === 'non' ? ' — le professeur est notifié' : ''));
     }
 
     function openRefuseModal(id) {
@@ -965,15 +1051,9 @@
       contact.status = 'refuse';
       contact.refusalReason = document.getElementById('refusal-reason').value;
       closeRefuseModal();
-      renderContactsView();
-      showToast('Refus enregistré', 'info');
-    }
-
-    function deleteContact(id) {
-      userContacts = userContacts.filter(c => c.id !== id);
       renderTable(document.getElementById('search-input')?.value || '');
       renderContactsView();
-      showToast('Contact supprimé', 'info');
+      showToast('Refus enregistré', 'info');
     }
 
     function openAddModal() {
